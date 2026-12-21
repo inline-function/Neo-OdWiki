@@ -1,5 +1,7 @@
 import { useSyncExternalStore } from 'react'
 import type { Locale } from './i18n'
+import { normalizeStorySave } from './story/engine'
+import type { StoryChapterSave, StorySave } from './story/types'
 
 export type FontSize = 'sm' | 'md' | 'lg'
 
@@ -11,6 +13,7 @@ export interface Progress {
   fontSize: FontSize
   reduceMotion: boolean
   locale: Locale
+  story: StorySave
 }
 
 const KEY = 'odw.progress.v1'
@@ -22,6 +25,7 @@ const DEFAULT_PROGRESS: Progress = {
   fontSize: 'md',
   reduceMotion: false,
   locale: 'zh',
+  story: { chapters: {} },
 }
 
 function normalizeLocale(value: unknown): Locale | null {
@@ -43,6 +47,7 @@ function load(): Progress {
       reduceMotion: !!parsed.reduceMotion,
       consent: !!parsed.consent,
       locale: normalizeLocale(queryLang) ?? normalizeLocale(parsed.locale) ?? 'zh',
+      story: normalizeStorySave(parsed.story),
     }
   } catch {
     return { ...DEFAULT_PROGRESS }
@@ -98,8 +103,24 @@ export function toggleArchive(id: string) {
   patchProgress({ archived })
 }
 
+export function saveStoryChapter(chapterId: string, save: StoryChapterSave) {
+  patchProgress({
+    story: { chapters: { ...state.story.chapters, [chapterId]: save } },
+  })
+}
+
+export function resetStoryChapter(chapterId: string) {
+  const chapters = { ...state.story.chapters }
+  delete chapters[chapterId]
+  patchProgress({ story: { chapters } })
+}
+
+export function resetStory() {
+  patchProgress({ story: { chapters: {} } })
+}
+
 export function clearProgress() {
-  state = { ...DEFAULT_PROGRESS, consent: false, locale: state.locale }
+  state = { ...DEFAULT_PROGRESS, consent: false, locale: state.locale, story: { chapters: {} } }
   persist()
   emit()
 }

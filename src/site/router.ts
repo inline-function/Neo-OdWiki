@@ -10,6 +10,7 @@ export type RouteName =
   | 'person'
   | 'settings'
   | 'scene'
+  | 'play'
   | 'notfound'
 
 export interface Route {
@@ -66,6 +67,10 @@ export function parseRoute(hash: string): Route {
       return { name: 'settings', path: withQ('/settings'), query }
     case 'scene':
       return { name: 'scene', id: b ?? 'willow', path: withQ(`/scene/${b ?? 'willow'}`), query }
+    case 'play':
+      return b
+        ? { name: 'play', id: b, path: withQ(`/play/${b}`), query }
+        : { name: 'play', id: 'prologue', path: withQ('/play'), query }
     default:
       return { name: 'notfound', path: withQ('/' + raw), query }
   }

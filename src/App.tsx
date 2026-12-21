@@ -18,6 +18,7 @@ import {
 } from './site/pages'
 import { useRoute, type Route } from './site/router'
 import { SceneRoute } from './site/SceneRoute'
+import { PlayRoute } from './site/story/PlayRoute'
 import { useProgress } from './site/store'
 
 function titleFor(route: Route): string {
@@ -46,6 +47,8 @@ function titleFor(route: Route): string {
       return t('设置 · OverdoseWiki')
     case 'scene':
       return t('柳岸 · 3D 场景 · OverdoseWiki')
+    case 'play':
+      return t('剧情 · OverdoseWiki')
     default:
       return t('404 · OverdoseWiki')
   }
@@ -68,6 +71,10 @@ export default function App() {
   }, [progress.fontSize, progress.reduceMotion])
 
   useEffect(() => {
+    if (route.name === 'play') {
+      setSearchOpen(false)
+      return
+    }
     const onKey = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null
       const typing =
@@ -82,7 +89,7 @@ export default function App() {
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [searchOpen])
+  }, [searchOpen, route.name])
 
   useEffect(() => {
     document.title = titleFor(route)
@@ -91,6 +98,10 @@ export default function App() {
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [route.path])
+
+  if (route.name === 'play') {
+    return <PlayRoute key={route.path} chapterId={route.id ?? 'prologue'} />
+  }
 
   if (route.name === 'scene') return <SceneRoute />
 
