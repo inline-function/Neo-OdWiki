@@ -1,0 +1,1881 @@
+/* ==========================================================================
+   SCP-CN 式维基排版补强（小圈子维基味）
+   ========================================================================== */
+
+/* 顶部标签栏居中 */
+.wiki-tabs-inner {
+  position: relative;
+  justify-content: center;
+}
+
+.tabs-left {
+  margin: 0 auto;
+}
+
+.tabs-path {
+  position: absolute;
+  right: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* 首页顶部：SCP-CN 式红字警告抬头 */
+.front-notice {
+  display: block;
+  margin-top: 10px;
+  padding: 10px 12px 12px;
+  border: 0;
+  border-top: 2px solid var(--red-deep);
+  border-bottom: 2px solid var(--red-deep);
+  background: rgba(242, 217, 207, 0.42);
+  box-shadow: none;
+  text-align: center;
+  color: var(--red-deep);
+}
+
+.fn-kicker {
+  font-family: var(--f12);
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: var(--red);
+}
+
+.fn-title {
+  margin: 3px 0 5px;
+  font-family: var(--p16);
+  font-size: 32px;
+  line-height: 1.25;
+  letter-spacing: 4px;
+  color: var(--red-deep);
+  text-shadow:
+    2px 0 0 rgba(255, 59, 107, 0.28),
+    -2px 0 0 rgba(45, 226, 230, 0.28);
+}
+
+.front-notice p {
+  margin: 0;
+  font-family: var(--p16);
+  font-size: 16px;
+  line-height: 26px;
+  color: var(--ink2);
+}
+
+.front-notice b {
+  background: transparent;
+  color: var(--red-deep);
+  padding: 0;
+}
+
+/* 侧栏：红色菱形项目符号、计数、截断 */
+.side-link::before {
+  content: '◆ ';
+  font-size: 12px;
+  color: var(--red);
+}
+
+.side-link-clip {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.side-link kbd {
+  font-family: var(--f12);
+  font-size: 12px;
+  padding: 0 4px;
+  line-height: 18px;
+}
+
+/* 侧栏：学科引论子菜单 */
+.side-sub {
+  list-style: none;
+  margin: 0 0 4px 12px;
+  padding: 0 0 0 8px;
+  border-left: 2px dotted rgba(23, 21, 31, 0.35);
+}
+
+.side-sub-link {
+  display: block;
+  padding: 1px 4px;
+  color: var(--ink2);
+  font-family: var(--p16);
+  font-size: 16px;
+  line-height: 24px;
+  text-decoration: none;
+}
+
+.side-sub-link::before {
+  content: '· ';
+  color: var(--red);
+}
+
+.side-sub-link:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.side-sub-link.active {
+  background: var(--ink);
+  color: var(--yellow2);
+}
+
+/* 首页：维基式目录面板 */
+.directory-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+
+.wiki-panel {
+  border: 2px solid var(--ink);
+  background: var(--paper3);
+  box-shadow: var(--shadow);
+  padding-bottom: 6px;
+}
+
+.wp-title {
+  margin: 0;
+  padding: 4px 10px;
+  background: var(--red-wash);
+  border-bottom: 2px solid var(--ink);
+  color: var(--red-deep);
+  font-family: var(--p16);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 26px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.wp-title span {
+  font-family: var(--f12);
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: var(--red);
+}
+
+.wp-list {
+  list-style: none;
+  margin: 0;
+  padding: 4px 6px;
+}
+
+.wp-link {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 3px 4px;
+  color: var(--ink);
+  text-decoration: none;
+  font-family: var(--p16);
+  font-size: 16px;
+  line-height: 26px;
+  border-bottom: 1px dotted rgba(23, 21, 31, 0.35);
+}
+
+.wp-list li:last-child .wp-link {
+  border-bottom: 0;
+}
+
+.wp-link:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.wp-code {
+  flex: none;
+  width: 32px;
+  font-family: var(--f12);
+  font-size: 12px;
+  color: var(--red);
+}
+
+.wp-link:hover .wp-code {
+  color: var(--yellow2);
+}
+
+.wp-name {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wp-link:hover .wp-name {
+  text-decoration: underline;
+}
+
+.wp-desc {
+  flex: none;
+  font-family: var(--f12);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.wp-link:hover .wp-desc {
+  color: #b8ae98;
+}
+
+.wp-intro {
+  margin: 6px 10px 4px;
+  font-family: var(--p16);
+  font-size: 16px;
+  line-height: 26px;
+  color: var(--ink2);
+}
+
+.wp-more {
+  display: inline-block;
+  margin: 2px 10px;
+  font-family: var(--p16);
+  font-size: 16px;
+  line-height: 26px;
+  color: var(--blue);
+  text-decoration: underline;
+}
+
+.wp-more:hover {
+  color: var(--red);
+}
+
+@media (max-width: 1020px) {
+  .directory-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* 词条分类筛选 */
+.cat-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 2px;
+}
+
+.cat-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  padding: 2px 9px;
+  border: 2px solid var(--ink);
+  background: var(--paper3);
+  color: var(--ink);
+  font-family: var(--p16);
+  font-size: 16px;
+  line-height: 24px;
+  text-decoration: none;
+  box-shadow: 2px 2px 0 rgba(23, 21, 31, 0.25);
+}
+
+.cat-chip em {
+  font-style: normal;
+  font-family: var(--f12);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.cat-chip:hover {
+  background: var(--paper2);
+}
+
+.cat-chip.active {
+  background: var(--ink);
+  color: var(--yellow2);
+}
+
+.cat-chip.active em {
+  color: #b8ae98;
+}
+
+/* 碎片索引：维基表格头与斑马纹 */
+.frag-head {
+  display: grid;
+  grid-template-columns: 54px 132px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  padding: 4px 6px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--f12);
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.frag-head span:last-child {
+  text-align: right;
+  padding-right: 20px;
+}
+
+.frag-list {
+  border-top: 0;
+}
+
+.frag-row {
+  padding: 7px 6px;
+}
+
+.frag-row:nth-child(even) {
+  background: rgba(23, 21, 31, 0.035);
+}
+
+/* 阅读页：SCP 式右侧页面操作模块 */
+.reader-head {
+  position: relative;
+}
+
+.reader-head::after {
+  content: '';
+  display: block;
+  clear: both;
+}
+
+.rate-module {
+  float: right;
+  width: 150px;
+  margin: 2px 0 10px 14px;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  box-shadow: 3px 3px 0 rgba(23, 21, 31, 0.28);
+}
+
+.rate-title {
+  padding: 2px 8px;
+  background: var(--ink);
+  color: var(--yellow2);
+  font-family: var(--p16);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.rate-btn {
+  display: block;
+  width: 100%;
+  padding: 3px 8px;
+  border: 0;
+  border-top: 1px dashed rgba(23, 21, 31, 0.4);
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--p16);
+  font-size: 16px;
+  line-height: 24px;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.rate-btn:first-of-type {
+  border-top: 0;
+}
+
+.rate-btn:hover {
+  background: var(--ink);
+  color: var(--yellow2);
+}
+
+/* SCP 式引用块：左右红边 */
+.paper-quote {
+  border-left: 3px solid var(--red);
+  border-right: 3px solid var(--red);
+  background: rgba(242, 217, 207, 0.45);
+  padding: 10px 16px;
+  margin: 16px 0;
+}
+
+.paper-quote cite {
+  color: var(--red-deep);
+}
+
+/* 长正文 / 对话体 / 篇末选项 */
+.chat-line {
+  padding-left: 10px;
+  border-left: 2px solid rgba(140, 130, 112, 0.45);
+}
+
+.chat-speaker {
+  margin-right: 10px;
+  color: var(--red-deep);
+}
+
+.chat-line[data-speaker='后藤'] .chat-speaker {
+  color: var(--green);
+}
+
+.chat-line[data-speaker='彼岸境'] .chat-speaker {
+  color: var(--blue);
+}
+
+.chat-line[data-speaker='彩加'] .chat-speaker {
+  color: var(--rose);
+}
+
+.chat-line[data-speaker='彩加姐姐'] .chat-speaker,
+.chat-line[data-speaker='群友'] .chat-speaker {
+  color: var(--muted);
+}
+
+.choice-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  margin: 22px 0 8px;
+  padding-top: 14px;
+  border-top: 2px dashed var(--line);
+}
+
+.choice-opt {
+  display: inline-block;
+  padding: 0 6px;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  box-shadow: 2px 2px 0 rgba(23, 21, 31, 0.25);
+  font-family: var(--p16);
+  font-size: 16px;
+  line-height: 26px;
+  color: var(--ink);
+  letter-spacing: 1px;
+}
+
+.choice-opt::before {
+  content: '[ ';
+}
+
+.choice-opt::after {
+  content: ' ]';
+}
+
+.choice-opt:hover {
+  background: var(--ink);
+  color: var(--yellow2);
+}
+
+/* 脚注 */
+.footnotes {
+  margin-top: 18px;
+  padding-top: 8px;
+  border-top: 2px solid var(--ink);
+}
+
+.footnotes-title {
+  margin-bottom: 3px;
+  font-family: var(--p16);
+  font-size: 16px;
+  line-height: 26px;
+  color: var(--ink);
+}
+
+.footnotes ol {
+  margin: 0;
+  padding-left: 24px;
+}
+
+.footnotes li {
+  font-family: var(--p16);
+  font-size: 16px;
+  line-height: 28px;
+  color: var(--ink2);
+}
+
+.footnotes code {
+  font-family: var(--f12);
+  font-size: 12px;
+  padding: 1px 6px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+/* 页面标签与最后修订 */
+.page-tags {
+  margin-top: 14px;
+  padding: 6px 8px;
+  border: 1px dashed var(--line);
+  border-top: 2px solid var(--ink);
+  background: rgba(23, 21, 31, 0.035);
+  gap: 5px;
+}
+
+.pt-label {
+  font-family: var(--p16);
+  font-size: 16px;
+  color: var(--ink2);
+}
+
+.ptag {
+  padding: 0 5px;
+  border: 1px dashed var(--red);
+  background: var(--paper);
+  color: var(--red-deep);
+  font-family: var(--p16);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.page-meta-line {
+  margin-top: 6px;
+  font-family: var(--f12);
+  font-size: 12px;
+  line-height: 1.9;
+  color: var(--muted);
+}
+
+/* 页脚授权声明 */
+.footer-license {
+  margin: 4px 0 0;
+  max-width: 62em;
+  font-family: var(--f12);
+  font-size: 12px;
+  line-height: 1.9;
+  color: #8c8270;
+}
+
+/* 响应式补充 */
+@media (max-width: 760px) {
+  .tabs-left {
+    margin: 0;
+  }
+
+  .directory-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .rate-module {
+    float: none;
+    width: auto;
+    margin: 0 0 10px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .rate-title {
+    grid-column: 1 / -1;
+  }
+
+  .rate-btn {
+    border-top: 0;
+    border-left: 1px dashed rgba(23, 21, 31, 0.4);
+    text-align: center;
+    padding: 3px 2px;
+  }
+
+  .rate-btn:first-of-type {
+    border-left: 0;
+  }
+
+  .frag-head {
+    grid-template-columns: 46px minmax(0, 1fr) auto;
+    gap: 8px;
+  }
+
+  .frag-head span:nth-child(2) {
+    display: none;
+  }
+
+  .frag-row {
+    padding: 7px 4px;
+  }
+}
+
+/* 多线合读：篇名标签 */
+.f-arc {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 0 5px;
+  border: 1px solid var(--ink);
+  background: var(--red-wash);
+  color: var(--red-deep);
+  font-family: var(--f12);
+  font-size: 12px;
+  line-height: 18px;
+  vertical-align: 2px;
+  white-space: nowrap;
+}
+
+.frag-row:hover .f-arc {
+  background: var(--yellow2);
+  color: var(--ink);
+}
+
+.arc-chip {
+  border-color: var(--red);
+  color: var(--red-deep);
+  background: var(--red-wash);
+}
+
+/* ==========================================================================
+   真维基首页：公告条、布告栏、站内新闻、文章发布、最近修订、橙色进入游戏按钮
+   ========================================================================== */
+:root {
+  --orange: #e5761c;
+  --orange-hi: #f59a3c;
+  --orange-deep: #8f4408;
+}
+
+/* 顶栏 / 首屏：橙色「进入游戏」按钮 */
+.enter-game-btn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 12px 5px;
+  border: 2px solid var(--paper);
+  background: var(--orange);
+  color: var(--ink);
+  font-family: var(--p16);
+  font-size: 16px;
+  line-height: 24px;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow:
+    3px 3px 0 #000,
+    inset 2px 2px 0 rgba(255, 255, 255, 0.4),
+    inset -2px -2px 0 rgba(0, 0, 0, 0.22);
+  transition:
+    transform 0.05s steps(1),
+    box-shadow 0.05s steps(1),
+    background 0.05s steps(1);
+}
+
+.enter-game-btn .eg-play {
+  font-size: 12px;
+  line-height: 1;
+}
+
+.enter-game-btn:hover {
+  background: var(--orange-hi);
+  transform: translate(-1px, -1px);
+  box-shadow:
+    4px 4px 0 #000,
+    inset 2px 2px 0 rgba(255, 255, 255, 0.45),
+    inset -2px -2px 0 rgba(0, 0, 0, 0.22);
+}
+
+.enter-game-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 #000;
+}
+
+.btn.btn-enter {
+  background: var(--orange);
+  color: var(--ink);
+  border-color: var(--ink);
+  box-shadow:
+    3px 3px 0 var(--ink),
+    inset 2px 2px 0 rgba(255, 255, 255, 0.4),
+    inset -2px -2px 0 rgba(0, 0, 0, 0.22);
+}
+
+.btn.btn-enter:hover {
+  background: var(--orange-hi);
+  box-shadow:
+    4px 4px 0 var(--ink),
+    inset 2px 2px 0 rgba(255, 255, 255, 0.45),
+    inset -2px -2px 0 rgba(0, 0, 0, 0.22);
+}
+
+.btn.btn-enter-lg {
+  padding: 7px 18px 8px;
+  font-size: 24px;
+  line-height: 1.25;
+  gap: 9px;
+  box-shadow:
+    4px 4px 0 var(--ink),
+    inset 3px 3px 0 rgba(255, 255, 255, 0.4),
+    inset -3px -3px 0 rgba(0, 0, 0, 0.22);
+}
+
+.btn.btn-enter-lg:hover {
+  box-shadow:
+    5px 5px 0 var(--ink),
+    inset 3px 3px 0 rgba(255, 255, 255, 0.45),
+    inset -3px -3px 0 rgba(0, 0, 0, 0.22);
+}
+
+.btn-enter-lg span {
+  font-size: 16px;
+}
+
+/* 站点公告条 */
+.site-notice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 2px 0 4px;
+  padding: 3px 10px 3px 6px;
+  border: 2px solid var(--ink);
+  border-left: 8px solid var(--orange);
+  background: var(--paper3);
+  box-shadow: 3px 3px 0 rgba(23, 21, 31, 0.28);
+}
+
+.sn-tag {
+  flex: none;
+  padding: 0 6px;
+  border: 2px solid var(--ink);
+  background: var(--orange);
+  color: var(--ink);
+  font-family: var(--p16);
+  font-size: 16px;
+  line-height: 22px;
+}
+
+.sn-text {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--p16);
+  font-size: 16px;
+  line-height: 26px;
+  color: var(--ink);
+}
+
+.sn-link {
+  flex: none;
+  font-family: var(--p16);
+  font-size: 16px;
+  line-height: 26px;
+  color: var(--blue);
+  text-decoration: underline;
+}
+
+.sn-link:hover {
+  color: var(--red);
+}
+
+/* 维基首页双栏 */
+.wiki-front-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+  margin-top: 18px;
+}
+
+.wiki-front-main,
+.wiki-front-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+/* 布告栏 */
+.bulletin-list {
+  list-style: none;
+  margin: 0;
+  padding: 4px 10px 6px;
+}
+
+.bulletin-item {
+  display: flex;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px dashed rgba(23, 21, 31, 0.3);
+}
+
+.bulletin-item:last-child {
+  border-bottom: 0;
+}
+
+.bulletin-tag {
+  flex: none;
+  align-self: flex-start;
+  margin-top: 2px;
+  padding: 0 6px;
+  border: 2px solid var(--ink);
+  background: var(--orange);
+  color: var(--ink);
+  font-family: var(--p16);
+  font-size: 16px;
+  line-height: 22px;
+}
+
+.bulletin-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.bulletin-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.bulletin-title {
+  font-family: var(--p16);
+  font-size: 16px;
+  line-height: 26px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.bulletin-title:hover {
+  color: var(--red-deep);
+  text-decoration: underline;
+}
+
+.bulletin-date {
+  flex: none;
+  font-family: var(--f12);
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.bulletin-body p {
+  margin: 2px 0 0;
+  font-family: var(--p16);
+  font-size: 16px;
+  line-height: 26px;
+  color: var(--ink2);
+}
+
+/* 站内新闻 */
+.news-list {
+  list-style: none;
+  margin: 0;
+  padding: 4px 10px 6px;
+}
+
+.news-item {
+  display: flex;
+  gap: 12px;
+  padding: 7px 0;
+  border-bottom: 1px dotted rgba(23, 21, 31, 0.3);
+}
+
+.news-item:last-child {
+  border-bottom: 0;
+}
+
+.news-date {
+  flex: none;
+  width: 84px;
+  font-family: var(--f12);
+  font-size: 12px;
+  line-height: 26px;
+  color: var(--red-deep);
+}
+
+.news-body {
+  min-width: 0;
+}
+
+.news-title {
+  display: inline-block;
+  font-family: var(--p16);
+  font-size: 16px;
+  line-height: 26px;
+  color: var(--blue);
+  text-decoration: none;
+}
+
+.news-title:hover {
+  color: var(--red);
+  text-decoration: underline;
+}
+
+.news-body p {
+  margin: 0;
+  font-family: var(--p16);
+  font-size: 16px;
+  line-height: 25px;
+  color: var(--ink2);
+}
+
+/* 文章发布 */
+.pub-head,
+.pub-row {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) 132px;
+  gap: 10px;
+  align-items: baseline;
+}
+
+.pub-head {
+  margin: 6px 10px 0;
+  padding: 3px 6px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--f12);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+  letter-spacing: 1px;
+}
+
+.pub-head span:last-child {
+  text-align: right;
+}
+
+.pub-list {
+  list-style: none;
+  margin: 0;
+  padding: 2px 10px 2px;
+}
+
+.pub-list li {
+  border-bottom: 1px dotted rgba(23, 21, 31, 0.3);
+}
+
+.pub-list li:last-child {
+  border-bottom: 0;
+}
+
+.pub-row {
+  padding: 6px 6px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.pub-row:hover {
+  background: rgba(23, 21, 31, 0.06);
+}
+
+.pub-code {
+  font-family: var(--f12);
+  font-size: 12px;
+  color: var(--red);
+}
+
+.pub-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.pub-title {
+  font-family: var(--p16);
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--ink);
+}
+
+.pub-row:hover .pub-title {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.pub-arc {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 0 5px;
+  border: 1px solid var(--ink);
+  background: var(--red-wash);
+  color: var(--red-deep);
+  font-family: var(--f12);
+  font-size: 12px;
+  line-height: 18px;
+  vertical-align: 1px;
+  white-space: nowrap;
+}
+
+.pub-sum {
+  font-family: var(--p16);
+  font-size: 16px;
+  line-height: 22px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pub-date {
+  font-family: var(--f12);
+  font-size: 12px;
+  color: var(--muted);
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* 栏目导航 */
+.portal-group h4 {
+  margin: 6px 10px 0;
+  font-family: var(--f12);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 1px;
+  color: var(--red);
+}
+
+.portal-group + .portal-group {
+  margin-top: 4px;
+  padding-top: 2px;
+  border-top: 1px dashed rgba(23, 21, 31, 0.3);
+}
+
+/* 最近修订 */
+.rc-list {
+  list-style: none;
+  margin: 0;
+  padding: 4px 10px 4px;
+}
+
+.rc-item {
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr);
+  gap: 0 8px;
+  padding: 5px 0;
+  border-bottom: 1px dotted rgba(23, 21, 31, 0.3);
+}
+
+.rc-item:last-child {
+  border-bottom: 0;
+}
+
+.rc-date {
+  grid-row: span 2;
+  font-family: var(--f12);
+  font-size: 12px;
+  line-height: 24px;
+  color: var(--muted);
+}
+
+.rc-page {
+  font-family: var(--p16);
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--blue);
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rc-page:hover {
+  color: var(--red);
+  text-decoration: underline;
+}
+
+.rc-note {
+  font-family: var(--p16);
+  font-size: 16px;
+  line-height: 22px;
+  color: var(--muted);
+}
+
+/* 档案统计 */
+.wf-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding: 8px 10px 6px;
+}
+
+.wf-stats div {
+  padding: 2px 8px 3px;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  box-shadow: 2px 2px 0 rgba(23, 21, 31, 0.25);
+}
+
+.wf-stats b {
+  display: block;
+  font-family: var(--p16);
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--red-deep);
+}
+
+.wf-stats span {
+  display: block;
+  font-family: var(--f12);
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.wf-progress {
+  margin-top: 2px;
+  padding-top: 2px;
+  border-top: 1px dashed rgba(23, 21, 31, 0.3);
+}
+
+@media (max-width: 1020px) {
+  .wiki-front-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 860px) {
+  .enter-game-btn {
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 560px) {
+  .brand-name {
+    font-size: 24px;
+  }
+
+  .enter-game-btn {
+    padding: 3px 9px 4px;
+    gap: 5px;
+  }
+
+  .pub-head,
+  .pub-row {
+    grid-template-columns: 44px minmax(0, 1fr);
+  }
+
+  .pub-date {
+    display: none;
+  }
+
+  .sn-link {
+    display: none;
+  }
+}
+
+.side-blocks {
+  display: grid;
+  grid-template-columns: repeat(13, minmax(0, 1fr));
+  gap: 2px;
+}
+
+/* 首页前言大字（SCP 宣言式版式） */
+.wiki-preface {
+  position: relative;
+  margin: 6px 0 4px;
+  padding: 24px 30px 22px;
+  border: 2px solid var(--ink);
+  background: var(--paper3);
+  box-shadow: 4px 4px 0 rgba(23, 21, 31, 0.28);
+}
+
+.wiki-preface::before {
+  content: 'PREFACE';
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  font-family: var(--f12);
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: var(--line);
+}
+
+.preface-text {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 2px solid var(--ink);
+}
+
+.preface-text p {
+  margin: 0 0 16px;
+  font-family: var(--p16);
+  font-size: 24px;
+  line-height: 42px;
+  color: var(--ink);
+}
+
+.preface-text p.preface-lead {
+  font-size: 32px;
+  line-height: 50px;
+  color: var(--ink);
+  text-shadow:
+    2px 0 0 rgba(255, 59, 107, 0.28),
+    -2px 0 0 rgba(45, 226, 230, 0.28);
+}
+
+.preface-text p.preface-creed {
+  margin: 26px 0 2px;
+  font-size: 32px;
+  line-height: 48px;
+  letter-spacing: 2px;
+  color: var(--red-deep);
+  text-shadow:
+    2px 0 0 rgba(255, 59, 107, 0.3),
+    -2px 0 0 rgba(45, 226, 230, 0.3);
+}
+
+.preface-cite {
+  display: block;
+  margin: 0;
+  font-family: var(--p16);
+  font-style: normal;
+  font-size: 16px;
+  line-height: 26px;
+  color: var(--muted);
+  text-align: right;
+}
+
+.preface-cta {
+  margin: 18px 0 0;
+  padding-top: 16px;
+  border-top: 2px dashed var(--line);
+}
+
+.aside-scene {
+  display: flex;
+  flex-direction: column;
+}
+
+.aside-scene .hero-float {
+  margin-top: 12px;
+  padding: 9px 11px 8px;
+}
+
+.aside-scene .hero-float strong {
+  font-size: 24px;
+}
+
+.aside-scene .hero-float p {
+  font-size: 16px;
+  line-height: 25px;
+}
+
+.aside-scene .hero-window .win-title {
+  font-size: 16px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 760px) {
+  .wiki-preface {
+    padding: 18px 16px 16px;
+  }
+
+  .preface-text p {
+    font-size: 20px;
+    line-height: 36px;
+  }
+
+  .preface-text p.preface-lead {
+    font-size: 24px;
+    line-height: 40px;
+  }
+
+  .preface-text p.preface-creed {
+    font-size: 24px;
+    line-height: 38px;
+  }
+}
+
+@media (max-width: 560px) {
+  .wiki-preface::before {
+    display: none;
+  }
+}
+
+/* 首页前言（作者版）：去掉大标题，只留门与蜃楼 */
+.preface-text h1.preface-lead {
+  margin: 0 0 20px;
+  font-family: var(--p16);
+  font-weight: 400;
+  font-size: 40px;
+  line-height: 64px;
+  color: var(--ink);
+  letter-spacing: 1px;
+  text-shadow:
+    3px 0 0 rgba(255, 59, 107, 0.28),
+    -3px 0 0 rgba(45, 226, 230, 0.28);
+}
+
+.preface-text p.preface-mirage {
+  margin: 0;
+  font-family: var(--p16);
+  font-size: 24px;
+  line-height: 42px;
+  color: var(--ink2);
+}
+
+.preface-text p.preface-mirage em {
+  font-style: normal;
+  padding: 0 4px;
+  background: var(--yellow2);
+  border: 1px solid var(--ink);
+  color: var(--ink);
+}
+
+@media (max-width: 760px) {
+  .preface-text h1.preface-lead {
+    font-size: 28px;
+    line-height: 46px;
+    margin-bottom: 14px;
+  }
+
+  .preface-text p.preface-mirage {
+    font-size: 20px;
+    line-height: 36px;
+  }
+}
+
+/* 主页三卡片：站点公告 / 高原新闻 / 文章发布 */
+.wiki-front-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+/* 首页微调：去掉前言小字行，三卡片更紧凑 */
+.wiki-preface {
+  padding: 22px 26px 18px;
+}
+
+.wiki-preface .preface-text {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.wiki-preface::before {
+  top: 10px;
+  right: 12px;
+}
+
+.wiki-front-cards {
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.wiki-front-cards .wp-title {
+  padding: 2px 8px;
+  line-height: 24px;
+}
+
+.wiki-front-cards .wp-more {
+  margin: 0 8px 2px;
+  line-height: 24px;
+}
+
+.wiki-front-cards .bulletin-list {
+  padding: 2px 8px 4px;
+}
+
+.wiki-front-cards .bulletin-item {
+  gap: 8px;
+  padding: 5px 0;
+}
+
+.wiki-front-cards .bulletin-tag {
+  margin-top: 2px;
+  padding: 0 4px;
+  border-width: 1px;
+  font-family: var(--f12);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.wiki-front-cards .bulletin-title {
+  font-size: 16px;
+  line-height: 22px;
+}
+
+.wiki-front-cards .bulletin-date {
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.wiki-front-cards .bulletin-body p {
+  margin-top: 1px;
+  font-family: var(--f12);
+  font-size: 12px;
+  line-height: 20px;
+}
+
+.wiki-front-cards .news-list {
+  padding: 2px 8px 4px;
+}
+
+.wiki-front-cards .news-item {
+  gap: 8px;
+  padding: 5px 0;
+}
+
+.wiki-front-cards .news-date {
+  width: 76px;
+  font-size: 12px;
+  line-height: 22px;
+}
+
+.wiki-front-cards .news-title {
+  font-size: 16px;
+  line-height: 22px;
+}
+
+.wiki-front-cards .news-body p {
+  font-family: var(--f12);
+  font-size: 12px;
+  line-height: 20px;
+}
+
+.wiki-front-cards .pub-head,
+.wiki-front-cards .pub-row {
+  grid-template-columns: 44px minmax(0, 1fr) 108px;
+  gap: 8px;
+}
+
+.wiki-front-cards .pub-head {
+  margin: 4px 8px 0;
+  padding: 2px 5px;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.wiki-front-cards .pub-list {
+  padding: 2px 8px 0;
+}
+
+.wiki-front-cards .pub-row {
+  padding: 4px 5px;
+}
+
+.wiki-front-cards .pub-title {
+  font-size: 16px;
+  line-height: 22px;
+}
+
+.wiki-front-cards .pub-sum {
+  font-family: var(--f12);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.wiki-front-cards .pub-arc {
+  padding: 0 4px;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.wiki-front-cards .pub-date {
+  font-size: 12px;
+}
+
+@media (max-width: 560px) {
+  .wiki-front-cards .pub-head,
+  .wiki-front-cards .pub-row {
+    grid-template-columns: 40px minmax(0, 1fr);
+  }
+
+  .wiki-front-cards .pub-date {
+    display: none;
+  }
+}
+
+/* 首页新版三块：OD 不扩散条约（宽扁）+ 新闻 / 文章各半宽 */
+.wf-treaty .treaty-body {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) 152px;
+}
+
+.treaty-clause {
+  padding: 7px 10px 8px;
+  border-right: 1px dashed rgba(23, 21, 31, 0.3);
+}
+
+.treaty-clause b {
+  display: block;
+  font-family: var(--f12);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+  letter-spacing: 1px;
+  color: var(--red);
+}
+
+.treaty-clause p {
+  margin: 2px 0 0;
+  font-family: var(--f12);
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--ink);
+}
+
+.treaty-meta {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 6px 10px;
+  background: rgba(240, 200, 102, 0.14);
+  font-family: var(--f12);
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--muted);
+}
+
+.treaty-meta a {
+  color: var(--blue);
+  text-decoration: underline;
+  white-space: nowrap;
+}
+
+.treaty-meta a:hover {
+  color: var(--red);
+}
+
+.treaty-stamp {
+  display: inline-block;
+  padding: 0 4px;
+  border: 2px solid var(--red);
+  color: var(--red-deep);
+  font-family: var(--f12);
+  font-size: 12px;
+  line-height: 18px;
+  transform: rotate(-3deg);
+}
+
+.wiki-front-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  align-items: start;
+}
+
+.wiki-front-row .pub-head,
+.wiki-front-row .pub-row {
+  grid-template-columns: 40px minmax(0, 1fr) 86px;
+  gap: 6px;
+}
+
+.wiki-front-row .pub-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 4px;
+}
+
+@media (max-width: 760px) {
+  .wf-treaty .treaty-body {
+    grid-template-columns: 1fr;
+  }
+
+  .treaty-clause {
+    border-right: 0;
+    border-bottom: 1px dashed rgba(23, 21, 31, 0.3);
+    padding: 5px 8px 6px;
+  }
+
+  .treaty-meta {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 10px;
+  }
+
+  .wiki-front-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 英文界面下，面板标题后的英文小字与主标题重复，隐藏 */
+html[lang='en'] .wp-title span {
+  display: none;
+}
+
+/* 首页：OD 不扩散条约长条（标题 + 简介，可点进词条） */
+.wf-treaty-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 8px 12px 9px;
+  border-left: 8px solid var(--red);
+  background: var(--paper3);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.wf-treaty-strip:hover {
+  background: var(--paper);
+}
+
+.wf-treaty-strip .treaty-title {
+  font-family: var(--p16);
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--ink);
+}
+
+.wf-treaty-strip:hover .treaty-title {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.wf-treaty-strip .treaty-desc {
+  font-family: var(--f12);
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--muted);
+}
+
+.wiki-front-cards > .site-notice {
+  margin: 0;
+}
+
+/* 站点公告卡：OD 不扩散条约作为其中一条公告 */
+.wf-notices .wf-treaty-strip {
+  margin: 8px 10px 10px;
+  padding: 6px 10px 7px;
+  border-left: 6px solid var(--red);
+  background: rgba(242, 217, 207, 0.35);
+}
+
+.wf-notices .wf-treaty-strip:hover {
+  background: var(--paper);
+}
+
+/* 药品三种标签：主观 / 效果 / 结构 */
+.drug-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+
+.drug-tags-card {
+  margin: 2px 0 8px;
+}
+
+.drug-tags-full {
+  margin: 12px 0 2px;
+}
+
+.dt-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--f12);
+  font-size: 12px;
+  line-height: 20px;
+}
+
+.dt-kind {
+  flex: none;
+  padding: 0 4px;
+  border: 1px solid var(--ink2);
+  background: var(--ink2);
+  color: var(--paper3);
+  white-space: nowrap;
+}
+
+.dt-row[data-kind='subjective'] .dt-kind {
+  border-color: var(--blue);
+  background: var(--blue);
+}
+
+.dt-row[data-kind='effect'] .dt-kind {
+  border-color: var(--green);
+  background: var(--green);
+}
+
+.dt-row[data-kind='structure'] .dt-kind {
+  border-color: var(--red-deep);
+  background: var(--red-deep);
+}
+
+.dt-values {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.dt-tag {
+  padding: 0 4px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink2);
+  white-space: nowrap;
+}
+
+/* 药品词条：半宽卡片，只留药名与三种标签 */
+.card-grid-drugs {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.drug-card {
+  gap: 8px;
+  padding: 10px 12px 11px;
+}
+
+.drug-card .e-title {
+  margin: 0;
+}
+
+.drug-card .drug-tags-card {
+  margin: 0;
+}
+
+@media (max-width: 760px) {
+  .card-grid-drugs {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 药品档案：字段型正文（SCP 式加粗前缀标签） */
+.paper-field {
+  margin: 0 0 0.85em;
+}
+
+.pf-label {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 0 5px;
+  background: var(--ink);
+  color: var(--yellow2);
+  font-family: var(--p16);
+  font-size: 16px;
+  line-height: 24px;
+  vertical-align: 1px;
+  white-space: nowrap;
+}
+
+@media (max-width: 560px) {
+  .pf-label {
+    margin-bottom: 2px;
+  }
+}
+
+/* 药品档案（v2）：名称 / 编号 / 管理等级 / 三标签 / 药品描述 */
+.drug-dossier {
+  width: fit-content;
+  max-width: 100%;
+  margin: 12px 0 2px;
+  border: 2px solid var(--ink);
+  background: var(--paper3);
+  box-shadow: 3px 3px 0 rgba(23, 21, 31, 0.25);
+}
+
+.dd-row {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  border-bottom: 1px dashed rgba(23, 21, 31, 0.35);
+}
+
+.dd-row:last-child {
+  border-bottom: 0;
+}
+
+.dd-key {
+  padding: 2px 8px;
+  border-right: 2px solid var(--ink);
+  background: var(--red-wash);
+  color: var(--red-deep);
+  font-family: var(--p16);
+  font-size: 16px;
+  line-height: 24px;
+  white-space: nowrap;
+}
+
+.dd-val {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  padding: 2px 10px;
+  font-family: var(--p16);
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--ink);
+}
+
+.dd-val.dd-mono {
+  letter-spacing: 1px;
+}
+
+.dd-tag {
+  padding: 0 5px;
+  border: 1px solid var(--ink2);
+  background: var(--paper);
+  font-family: var(--f12);
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--ink);
+}
+
+.dd-tag[data-kind='subjective'] {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.dd-tag[data-kind='effect'] {
+  border-color: var(--green);
+  color: var(--green);
+}
+
+.dd-tag[data-kind='structure'] {
+  border-color: var(--red-deep);
+  color: var(--red-deep);
+}
+
+.drug-desc-title {
+  margin: 0 0 12px;
+  padding-bottom: 6px;
+  border-bottom: 2px dashed var(--line);
+  font-family: var(--p16);
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.drug-desc-title::before {
+  content: '■ ';
+  font-size: 14px;
+  color: var(--red);
+  vertical-align: 2px;
+}
+
+/* 药品页：档案表 + 右侧像素插画 */
+.drug-head-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 16px 20px;
+  margin-top: 12px;
+}
+
+.drug-head-row .drug-dossier {
+  margin: 0;
+}
+
+.drug-art {
+  flex: none;
+  margin: 0;
+  padding: 5px;
+  border: 2px solid var(--ink);
+  background: var(--paper3);
+  box-shadow: 3px 3px 0 rgba(23, 21, 31, 0.25);
+}
+
+.drug-art img {
+  display: block;
+  width: 192px;
+  height: 192px;
+  border: 1px solid var(--ink);
+  image-rendering: pixelated;
+}
+
+.drug-art figcaption {
+  margin-top: 3px;
+  font-family: var(--f12);
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 1px;
+  color: var(--muted);
+  text-align: center;
+}
+
+@media (max-width: 560px) {
+  .drug-art img {
+    width: 160px;
+    height: 160px;
+  }
+}
+
+/* 药品页：右侧栏（词条信息 / 碎片列表）不显示，正文占满整行 */
+.reader-layout.drug-reader-layout {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* 药品页：两种剂型插画并排 */
+.drug-art-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
