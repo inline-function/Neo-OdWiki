@@ -1,0 +1,125 @@
+import { useEffect, useState } from 'react'
+import './styles.css'
+import './site/scp.css'
+import { Footer, Sidebar, SiteHeader, TopStrip, WikiTabs } from './site/chrome'
+import { getEntry, getFragment, getPerson, setContentLocale } from './site/content'
+import { setLocale, t } from './site/i18n'
+import { ConsentModal, SearchOverlay } from './site/overlays'
+import {
+  EntriesPage,
+  EntryReader,
+  FragmentReader,
+  FragmentsPage,
+  HomePage,
+  NotFound,
+  PeoplePage,
+  PersonReader,
+  SettingsPage,
+} from './site/pages'
+import { useRoute, type Route } from './site/router'
+import { SceneRoute } from './site/SceneRoute'
+import { useProgress } from './site/store'
+
+function titleFor(route: Route): string {
+  switch (route.name) {
+    case 'home':
+      return t('OverdoseWiki · 档案站')
+    case 'fragments':
+      return t('碎片 · OverdoseWiki')
+    case 'fragment': {
+      const f = getFragment(route.id)
+      return `${f ? f.title : t('碎片')} · OverdoseWiki`
+    }
+    case 'entries':
+      return t('词条 · OverdoseWiki')
+    case 'entry': {
+      const e = getEntry(route.id)
+      return `${e ? e.title : t('词条')} · OverdoseWiki`
+    }
+    case 'people':
+      return t('人物 · OverdoseWiki')
+    case 'person': {
+      const p = getPerson(route.id)
+      return `${p ? p.name : t('人物')} · OverdoseWiki`
+    }
+    case 'settings':
+      return t('设置 · OverdoseWiki')
+    case 'scene':
+      return t('柳岸 · 3D 场景 · OverdoseWiki')
+    default:
+      return t('404 · OverdoseWiki')
+  }
+}
+
+export default function App() {
+  const route = useRoute()
+  const progress = useProgress()
+  const [searchOpen, setSearchOpen] = useState(false)
+
+  // 同步模块级语言状态，保证子组件渲染时 t() 与内容集合已是当前语言
+  setLocale(progress.locale)
+  setContentLocale(progress.locale)
+
+  useEffect(() => {
+    const root = document.documentElement
+    root.dataset.font = progress.fontSize
+    if (progress.reduceMotion) root.dataset.reduceMotion = 'true'
+    else delete root.dataset.reduceMotion
+  }, [progress.fontSize, progress.reduceMotion])
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null
+      const typing =
+        !!target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable)
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault()
+        setSearchOpen(true)
+      } else if (e.key === '/' && !typing && !searchOpen) {
+        e.preventDefault()
+        setSearchOpen(true)
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [searchOpen])
+
+  useEffect(() => {
+    document.title = titleFor(route)
+  }, [route, progress.locale])
+
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [route.path])
+
+  if (route.name === 'scene') return <SceneRoute />
+
+  const mq = route.query.medium
+  const initialMedium = mq === 'web' || mq === '2d' || mq === '3d' ? mq : undefined
+
+  return (
+    <div className="site">
+      <div className="scanlines" aria-hidden="true" />
+      <TopStrip />
+      <SiteHeader onSearch={() => setSearchOpen(true)} />
+      <WikiTabs route={route} />
+      <div className="wiki-body">
+        <Sidebar route={route} />
+        <main className="wiki-main" key={route.path}>
+          {route.name === 'home' && <HomePage />}
+          {route.name === 'fragments' && <FragmentsPage initialMedium={initialMedium} />}
+          {route.name === 'fragment' && <FragmentReader id={route.id} />}
+          {route.name === 'entries' && <EntriesPage initialCat={route.query.cat} />}
+          {route.name === 'entry' && <EntryReader id={route.id} />}
+          {route.name === 'people' && <PeoplePage />}
+          {route.name === 'person' && <PersonReader id={route.id} />}
+          {route.name === 'settings' && <SettingsPage />}
+          {route.name === 'notfound' && <NotFound />}
+        </main>
+      </div>
+      <Footer />
+      {!progress.consent && <ConsentModal />}
+      {searchOpen && <SearchOverlay onClose={() => setSearchOpen(false)} />}
+    </div>
+  )
+}

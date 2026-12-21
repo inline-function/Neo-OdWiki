@@ -19,3 +19,10 @@ build/
 Thumbs.db
 .idea/
 .vscode/
+
+# 主仓库本地资源/敏感目录（不进仓库）
+/密钥/
+/临时文件/
+
+# Qoder 会话产物
+/.qoder-credits/
