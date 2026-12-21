@@ -341,7 +341,7 @@ export function HomePage() {
           </p>
         </div>
         <div className="hero-cta preface-cta">
-          <a className="btn btn-enter btn-enter-lg" href="#/fragments">
+          <a className="btn btn-enter btn-enter-lg" href="#/play">
             <span aria-hidden="true">▶</span> {t('走入高原')}
           </a>
           {last ? (
@@ -1198,7 +1198,7 @@ export function SettingsPage() {
           <div className="row">
             <div className="row-label">
               <b>清除本地进度</b>
-              <span>重置已读、归档与上次阅读位置；清除后回到首次进入状态</span>
+              <span>重置已读、归档、剧情进度与上次阅读位置；清除后回到首次进入状态</span>
             </div>
             <button
               type="button"
