@@ -1,0 +1,21 @@
+# 原始语料压缩包（内容已解压到 二次整理/）
+二次整理.zip
+
+# 依赖与构建产物
+node_modules/
+dist/
+build/
+.vite/
+*.tsbuildinfo
+
+# 日志与本地环境
+*.log
+.env
+.env.*
+!.env.example
+
+# 编辑器与系统文件
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
