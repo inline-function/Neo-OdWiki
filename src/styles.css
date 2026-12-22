@@ -401,79 +401,6 @@ kbd {
   animation: blink 1.15s steps(1) infinite;
 }
 
-/* ---- 3. wiki tab bar ---- */
-
-.wiki-tabs {
-  position: relative;
-  z-index: 9;
-  background: var(--ink2);
-  border-bottom: 4px solid var(--ink);
-  color: var(--paper);
-}
-
-.wiki-tabs-inner {
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 0 24px;
-  display: flex;
-  align-items: stretch;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.tabs-left {
-  display: flex;
-  align-items: stretch;
-  overflow-x: auto;
-}
-
-.wiki-tab {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 6px;
-  padding: 7px 12px;
-  border-left: 1px solid rgba(232, 224, 204, 0.14);
-  border-right: 1px solid rgba(0, 0, 0, 0.45);
-  color: #d6ccb4;
-  font-family: var(--p16);
-  font-size: 16px;
-  line-height: 1.4;
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-.wiki-tab:hover {
-  background: rgba(232, 224, 204, 0.1);
-  color: var(--paper);
-}
-
-.wt-en {
-  font-family: var(--f12);
-  font-size: 12px;
-  color: #8c8270;
-}
-
-.wiki-tab.active {
-  background: var(--paper);
-  color: var(--ink);
-  outline: 2px solid var(--ink);
-  outline-offset: -4px;
-}
-
-.wiki-tab.active .wt-en {
-  color: var(--red);
-}
-
-.tabs-path {
-  align-self: center;
-  font-family: var(--f12);
-  font-size: 12px;
-  color: #8c8270;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
 /* ---- 4. two-column wiki body ---- */
 
 .wiki-body {
@@ -653,6 +580,8 @@ kbd {
 .side-btn {
   text-align: left;
 }
+
+
 
 .side-stat-row {
   display: flex;
@@ -3242,8 +3171,7 @@ html[data-reduce-motion='true'] *::after {
     gap: 10px;
   }
 
-  .top-strip-inner,
-  .wiki-tabs-inner {
+  .top-strip-inner {
     padding-left: 16px;
     padding-right: 16px;
   }
@@ -3262,9 +3190,6 @@ html[data-reduce-motion='true'] *::after {
     margin-left: 0;
   }
 
-  .tabs-path {
-    display: none;
-  }
 }
 
 @media (max-width: 760px) {
@@ -3378,15 +3303,6 @@ html[data-reduce-motion='true'] *::after {
 }
 
 @media (max-width: 420px) {
-  .wiki-tab {
-    padding: 6px 9px;
-    font-size: 16px;
-  }
-
-  .wt-en {
-    display: none;
-  }
-
   .page-title,
   .reader-title {
     font-size: 32px;
@@ -3395,4 +3311,8 @@ html[data-reduce-motion='true'] *::after {
   .hero-cta .btn {
     width: 100%;
   }
+}
+
+.ts-link-music[aria-pressed='true'] {
+  color: var(--yellow2);
 }

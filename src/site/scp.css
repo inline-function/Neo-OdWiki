@@ -2,23 +2,6 @@
    SCP-CN 式维基排版补强（小圈子维基味）
    ========================================================================== */
 
-/* 顶部标签栏居中 */
-.wiki-tabs-inner {
-  position: relative;
-  justify-content: center;
-}
-
-.tabs-left {
-  margin: 0 auto;
-}
-
-.tabs-path {
-  position: absolute;
-  right: 24px;
-  top: 50%;
-  transform: translateY(-50%);
-}
-
 /* 首页顶部：SCP-CN 式红字警告抬头 */
 .front-notice {
   display: block;
@@ -534,10 +517,6 @@
 
 /* 响应式补充 */
 @media (max-width: 760px) {
-  .tabs-left {
-    margin: 0;
-  }
-
   .directory-grid {
     grid-template-columns: 1fr;
   }
@@ -1878,4 +1857,21 @@ html[lang='en'] .wp-title span {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
+}
+
+/* 碎片页插图（彩加的画） */
+.paper-illustration {
+  margin: 22px auto 6px;
+  padding: 10px;
+  max-width: 520px;
+  background: #f8f4e8;
+  border: 3px solid var(--ink, #1b1630);
+  box-shadow: 6px 6px 0 rgba(5, 4, 10, 0.5);
+  transform: rotate(-0.6deg);
+}
+.paper-illustration img {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
 }

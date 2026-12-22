@@ -100,7 +100,7 @@ function buildHits(): Hit[] {
       kind: 'entry' as const,
       id: e.id,
       title: e.title,
-      meta: `${e.code} · ${e.category}`,
+      meta: `${e.code} · ${t(e.category)}`,
       haystack: `${e.code} ${e.title} ${e.summary} ${e.category} ${e.drugMeta ? `${e.drugMeta.code} ${e.drugMeta.schedule}` : ''} ${e.drugTags ? Object.values(e.drugTags).flat().join(' ') : ''}`.toLowerCase(),
       to: `/entry/${e.id}`,
     })),
@@ -118,7 +118,7 @@ function buildHits(): Hit[] {
 
 function hitKindLabel(kind: Hit['kind']): string {
   if (getLocale() === 'en') {
-    return kind === 'fragment' ? 'Fragment' : kind === 'entry' ? 'Entry' : 'Person'
+    return kind === 'fragment' ? 'Shard' : kind === 'entry' ? 'Entry' : 'People'
   }
   return kind === 'fragment' ? '碎片' : kind === 'entry' ? '词条' : '人物'
 }

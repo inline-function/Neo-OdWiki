@@ -18,7 +18,7 @@ export function SceneRoute() {
   return (
     <div className="scene-route">
       <div className="scene-viewport" ref={wrapRef}>
-        <canvas ref={canvasRef} aria-label="像素风 3D 柳岸场景" />
+        <canvas ref={canvasRef} aria-label={t('像素风 3D 柳岸场景')} />
       </div>
       <div className="scene-hud">
         <div className="scene-top">
