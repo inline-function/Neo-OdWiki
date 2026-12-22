@@ -597,6 +597,20 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
             "mode": "narration",
             "who": "narrator",
             "text": "那天晚上，他给她排了第一张表。"
+          },
+          {
+            "id": "a100-s3-23",
+            "kind": "line",
+            "mode": "narration",
+            "who": "narrator",
+            "text": "排到后半夜。"
+          },
+          {
+            "id": "a100-s3-24",
+            "kind": "line",
+            "mode": "narration",
+            "who": "narrator",
+            "text": "他想，还来得及。"
           }
         ]
       },
@@ -868,14 +882,7 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "narration",
             "who": "narrator",
-            "text": "她很高兴。"
-          },
-          {
-            "id": "a101-s1-26",
-            "kind": "line",
-            "mode": "narration",
-            "who": "narrator",
-            "text": "发来一只白色的猫头。"
+            "text": "她发来一只白色的猫头。"
           }
         ]
       },
@@ -1083,7 +1090,14 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "narration",
             "who": "narrator",
-            "text": "过了一会儿。"
+            "text": "他等了一会儿。"
+          },
+          {
+            "id": "a101-s3-15b",
+            "kind": "line",
+            "mode": "narration",
+            "who": "narrator",
+            "text": "她没有再想起来。"
           },
           {
             "id": "a101-s3-16",
@@ -4899,6 +4913,13 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
             "mode": "narration",
             "who": "narrator",
             "text": "一个白色的猫头挂件，绳子磨得起毛。"
+          },
+          {
+            "id": "a105-s7-04b",
+            "kind": "line",
+            "mode": "narration",
+            "who": "narrator",
+            "text": "她戴了很久。"
           },
           {
             "id": "a105-s7-05",

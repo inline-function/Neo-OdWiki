@@ -124,6 +124,13 @@ export const PROLOGUE: StoryChapter = {
           who: 'narrator',
           text: '很多人没有点开。',
         },
+        {
+          id: 'p09b',
+          kind: 'line',
+          mode: 'narration',
+          who: 'narrator',
+          text: '点开的人，也没有说话。',
+        },
       ],
     },
     {
