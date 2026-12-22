@@ -4,28 +4,64 @@ export interface SpeakerPortrait {
   sprite: string
   face: string
   side: 'left' | 'right'
+  expressions?: Record<string, { sprite: string; face: string }>
 }
+
+const CHARS = '/media/story/chars'
 
 export const SPEAKER_PORTRAIT: Partial<Record<StorySpeaker, SpeakerPortrait>> = {
   goto: {
-    sprite: '/media/story/chars/goto-main.png',
-    face: '/media/story/chars/goto-face.png',
+    sprite: `${CHARS}/goto-main.png`,
+    face: `${CHARS}/goto-face.png`,
     side: 'left',
+    expressions: {
+      soft: { sprite: `${CHARS}/goto-soft.png`, face: `${CHARS}/goto-face-soft.png` },
+      tired: { sprite: `${CHARS}/goto-tired.png`, face: `${CHARS}/goto-face-tired.png` },
+    },
   },
   higan: {
-    sprite: '/media/story/chars/higan-main.png',
-    face: '/media/story/chars/higan-face.png',
+    sprite: `${CHARS}/higan-main.png`,
+    face: `${CHARS}/higan-face.png`,
     side: 'right',
+    expressions: {
+      soft: { sprite: `${CHARS}/higan-soft.png`, face: `${CHARS}/higan-face-soft.png` },
+      intense: { sprite: `${CHARS}/higan-intense.png`, face: `${CHARS}/higan-face-intense.png` },
+      tired: { sprite: `${CHARS}/higan-tired.png`, face: `${CHARS}/higan-face-tired.png` },
+    },
   },
   ayaka: {
-    sprite: '/media/story/chars/ayaka-main.png',
-    face: '/media/story/chars/ayaka-face.png',
+    sprite: `${CHARS}/ayaka-main.png`,
+    face: `${CHARS}/ayaka-face.png`,
     side: 'left',
+    expressions: {
+      sad: { sprite: `${CHARS}/ayaka-sad.png`, face: `${CHARS}/ayaka-face-sad.png` },
+      scared: { sprite: `${CHARS}/ayaka-scared.png`, face: `${CHARS}/ayaka-face-scared.png` },
+      blank: { sprite: `${CHARS}/ayaka-blank.png`, face: `${CHARS}/ayaka-face-blank.png` },
+    },
   },
 }
 
 export const PORTRAIT_SPEAKERS: StorySpeaker[] = ['goto', 'higan', 'ayaka']
 
-export function getSpeakerPortrait(who: StorySpeaker): SpeakerPortrait | undefined {
-  return SPEAKER_PORTRAIT[who]
+export const EXPRESSION_LABEL: Record<string, string> = {
+  main: '默认',
+  soft: '温和',
+  intense: '执拗',
+  tired: '疲惫',
+  sad: '难过',
+  scared: '害怕',
+  blank: '空洞',
+}
+
+export function getSpeakerExpressions(who: StorySpeaker): string[] {
+  const p = SPEAKER_PORTRAIT[who]
+  return p ? ['main', ...Object.keys(p.expressions ?? {})] : []
+}
+
+export function getSpeakerPortrait(who: StorySpeaker, expression?: string): SpeakerPortrait | undefined {
+  const p = SPEAKER_PORTRAIT[who]
+  if (!p) return undefined
+  const variant = expression && expression !== 'main' ? p.expressions?.[expression] : undefined
+  if (!variant) return p
+  return { ...p, sprite: variant.sprite, face: variant.face }
 }

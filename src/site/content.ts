@@ -1145,7 +1145,7 @@ export const FRAGMENTS_SOURCE: Fragment[] = [
       { type: 'p', text: "网站里什么都有。没有遗忘术。" },
       { type: 'p', text: "那些事情，无论过了多久，他都记得。" },
       { type: 'p', text: "几天后，姐姐给他发来一条私信。" },
-      { type: 'chat', speaker: "彩加姐姐", text: "她妈妈让我好好活着。我说，我会的。" },
+      { type: 'chat', speaker: "彩加姐姐", text: "妈让我好好活着。我说，我会的。" },
       { type: 'p', text: "那个头像，再也没有亮过。" },
       { type: 'p', text: "又过了几天，画寄到了。纸筒硬邦邦的。抽出来，画比屏幕上大得多。画的背面，用铅笔写着网站的地址。" },
       { type: 'p', text: "一扇窗。傍晚的天。他认识这个颜色。" },

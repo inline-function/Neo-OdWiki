@@ -5,10 +5,8 @@ import {
   AXIS_START,
   ENTRIES,
   FRAGMENTS,
-  MEDIUM_META,
   OPEN_FRAGMENTS,
   PEOPLE,
-  THREAD_LABEL,
   getEntry,
   getFragment,
   getPerson,
@@ -18,7 +16,7 @@ import {
   type Person,
 } from './content'
 import { navigate } from './router'
-import { t } from './i18n'
+import { mediumEnLabel, mediumLabel, t, threadLabel } from './i18n'
 import {
   clearProgress,
   markRead,
@@ -74,7 +72,7 @@ function Blocks({ blocks }: { blocks: Fragment['body'] }) {
         }
         if (b.type === 'choice') {
           return (
-            <div key={i} className="choice-row" role="group" aria-label="留在高原">
+            <div key={i} className="choice-row" role="group" aria-label={t('留在高原')}>
               {b.options.map((opt, j) => (
                 <span key={j} className="choice-opt">
                   {opt}
@@ -93,7 +91,7 @@ function Cites({ items }: { items?: string[] }) {
   if (!items || items.length === 0) return null
   return (
     <div className="footnotes">
-      <div className="footnotes-title">脚注</div>
+      <div className="footnotes-title">{t('脚注')}</div>
       <ol>
         {items.map((c) => (
           <li key={c}>
@@ -132,11 +130,11 @@ export function ScrambleBoard({ showChips = true }: { showChips?: boolean }) {
           </span>
           <span className="legend-item" data-medium="3d">
             <i />
-            3D 场景
+            {t('3D 场景')}
           </span>
           <span className="legend-item" data-medium="2d">
             <i />
-            2D 房间
+            {t('2D 房间')}
           </span>
         </div>
         {showChips && (
@@ -145,15 +143,15 @@ export function ScrambleBoard({ showChips = true }: { showChips?: boolean }) {
           </button>
         )}
       </div>
-      <div className="axis" aria-label="散落的时间轴">
+      <div className="axis" aria-label={t('散落的时间轴')}>
         <div className="axis-line" />
-        {AXIS_TICKS.map((t) => {
-          const left = ((t - AXIS_START) / (AXIS_END - AXIS_START)) * 100
-          const minor = t === 2004 || t === 2016 || t === 2022 || t === 2024
+        {AXIS_TICKS.map((tick) => {
+          const left = ((tick - AXIS_START) / (AXIS_END - AXIS_START)) * 100
+          const minor = tick === 2004 || tick === 2016 || tick === 2022 || tick === 2024
           return (
-            <span key={t} className={minor ? 'axis-tick minor' : 'axis-tick'} style={{ left: `${left}%` }}>
+            <span key={tick} className={minor ? 'axis-tick minor' : 'axis-tick'} style={{ left: `${left}%` }}>
               <i />
-              <em>{t}</em>
+              <em>{tick}</em>
             </span>
           )
         })}
@@ -238,7 +236,7 @@ function EntryCard({ entry }: { entry: Entry }) {
       <h3 className="e-title">{entry.title}</h3>
       <p className="e-summary">{entry.summary}</p>
       <div className="e-foot">
-        <span>关联碎片 × {entry.related.length}</span>
+        <span>{t('关联碎片 × {n}', { n: entry.related.length })}</span>
         <span className="e-arrow">→</span>
       </div>
     </a>
@@ -257,10 +255,10 @@ function PersonCard({ person }: { person: Person }) {
       </span>
       <span className="person-body">
         <span className="p-name">
-          {person.locked ? '未解封' : person.name}
+          {person.locked ? t('未解封') : person.name}
           {person.locked && (
             <span className="lock-tag">
-              <IconLock size={10} /> 角落线
+              <IconLock size={10} /> {t('角落线')}
             </span>
           )}
         </span>
@@ -268,7 +266,7 @@ function PersonCard({ person }: { person: Person }) {
         {person.quote ? (
           <span className="p-quote">“{person.quote.text}”</span>
         ) : (
-          <span className="p-quote dim">这扇门暂时还关着。</span>
+          <span className="p-quote dim">{t('这扇门暂时还关着。')}</span>
         )}
       </span>
     </a>
@@ -472,7 +470,7 @@ export function FragmentsPage({ initialMedium }: { initialMedium?: Medium } = {}
       />
       <ScrambleBoard showChips={false} />
       <div className="controls">
-        <div className="seg" role="group" aria-label="按介质筛选">
+        <div className="seg" role="group" aria-label={t('按介质筛选')}>
           {MEDIUM_FILTERS.map((m) => (
             <button
               key={m.value}
@@ -484,7 +482,7 @@ export function FragmentsPage({ initialMedium }: { initialMedium?: Medium } = {}
             </button>
           ))}
         </div>
-        <div className="seg" role="group" aria-label="按状态筛选">
+        <div className="seg" role="group" aria-label={t('按状态筛选')}>
           {(['all', 'unread', 'read', 'archived'] as const).map((s) => (
             <button
               key={s}
@@ -496,7 +494,7 @@ export function FragmentsPage({ initialMedium }: { initialMedium?: Medium } = {}
             </button>
           ))}
         </div>
-        <div className="seg" role="group" aria-label="排序">
+        <div className="seg" role="group" aria-label={t('排序')}>
           <button
             type="button"
             className={sort === 'braid' ? 'active' : undefined}
@@ -521,7 +519,7 @@ export function FragmentsPage({ initialMedium }: { initialMedium?: Medium } = {}
         </div>
         {sort === 'scramble' && (
           <button type="button" className="btn btn-ghost btn-sm" onClick={() => setSeed((s) => s + 1)}>
-            <IconRefresh /> 换一批
+            <IconRefresh /> {t('换一批')}
           </button>
         )}
         <span className="controls-count">{t('共 {n} 片', { n: list.length })}</span>
@@ -559,11 +557,11 @@ export function FragmentsPage({ initialMedium }: { initialMedium?: Medium } = {}
                 <span className="frag-side">
                   <MediumBadge medium={f.medium} />
                   {isArc ? (
-                    <Stamp tone="lime">已归档</Stamp>
+                    <Stamp tone="lime">{t('已归档')}</Stamp>
                   ) : isRead ? (
-                    <Stamp tone="dim">已读</Stamp>
+                    <Stamp tone="dim">{t('已读')}</Stamp>
                   ) : (
-                    <Stamp tone="dim">未读</Stamp>
+                    <Stamp tone="dim">{t('未读')}</Stamp>
                   )}
                   <span className="f-arrow">→</span>
                 </span>
@@ -586,7 +584,7 @@ export function FragmentReader({ id }: { id?: string }) {
     if (fragment && !fragment.locked) markRead(fragment.id)
   }, [fragment])
 
-  if (!fragment) return <NotFound title="没有这片碎片" />
+  if (!fragment) return <NotFound title={t('没有这片碎片')} />
 
   const archived = progress.archived.includes(fragment.id)
   const nextRandom = () => {
@@ -602,26 +600,26 @@ export function FragmentReader({ id }: { id?: string }) {
     <div className="reader">
       <div className="reader-head">
         {!fragment.locked && (
-          <div className="rate-module" aria-label="页面操作">
-            <div className="rate-title">页面操作</div>
+          <div className="rate-module" aria-label={t('页面操作')}>
+            <div className="rate-title">{t('页面操作')}</div>
             <button type="button" className="rate-btn" onClick={() => toggleArchive(fragment.id)}>
-              {archived ? '- 取消归档' : '+ 归档页面'}
+              {archived ? t('- 取消归档') : t('+ 归档页面')}
             </button>
             <button type="button" className="rate-btn" onClick={nextRandom}>
-              → 随机下一片
+              {t('→ 随机下一片')}
             </button>
             <a className="rate-btn" href="#/fragments">
-              ← 全部碎片
+              {t('← 全部碎片')}
             </a>
           </div>
         )}
-        <nav className="reader-crumb" aria-label="面包屑">
+        <nav className="reader-crumb" aria-label={t('面包屑')}>
           <a href="#/">OverdoseWiki</a>
           <span>/</span>
-          <a href="#/fragments">碎片</a>
+          <a href="#/fragments">{t('碎片')}</a>
           <span>/</span>
           <span>
-            {THREAD_LABEL[fragment.thread]} · {MEDIUM_META[fragment.medium].label}
+            {threadLabel(fragment.thread)} · {mediumLabel(fragment.medium)}
           </span>
           <span>/</span>
           <span className="mono">{fragment.code}</span>
@@ -633,9 +631,9 @@ export function FragmentReader({ id }: { id?: string }) {
               {t(fragment.arc.name)} · {fragment.arc.part}
             </span>
           )}
-          <span className="chip">原属 · {THREAD_LABEL[fragment.thread]}</span>
+          <span className="chip">{t('原属 · {thread}', { thread: threadLabel(fragment.thread) })}</span>
           <span className="chip mono">{fragment.date}</span>
-          {archived && <Stamp tone="lime">已归档</Stamp>}
+          {archived && <Stamp tone="lime">{t('已归档')}</Stamp>}
         </div>
         <h1 className="reader-title">{fragment.title}</h1>
         <p className="reader-lead">{fragment.summary}</p>
@@ -644,48 +642,48 @@ export function FragmentReader({ id }: { id?: string }) {
       <div className="reader-layout">
         <article className="paper">
           <span className="paper-stamp">
-            {fragment.code} · {fragment.locked ? '未解封' : '档案'}
+            {fragment.code} · {fragment.locked ? t('未解封') : t('档案')}
           </span>
           {fragment.locked ? (
             <div className="locked-body">
               <span className="locked-glyph">
                 <IconLock size={22} />
               </span>
-              <h2>这页还没有被打开</h2>
-              <p>它属于角落线，一间 2D 的房间。门后有人在等，还没到开门的时候。</p>
+              <h2>{t('这页还没有被打开')}</h2>
+              <p>{t('它属于角落线，一间 2D 的房间。门后有人在等，还没到开门的时候。')}</p>
             </div>
           ) : (
             <>
-              <nav className="toc-box" aria-label="内容索引">
-                <div className="toc-title">内容索引</div>
+              <nav className="toc-box" aria-label={t('内容索引')}>
+                <div className="toc-title">{t('内容索引')}</div>
                 <ol>
                   <li>
                     <a href="#sec-body" onClick={(e) => scrollToSection(e, 'sec-body')}>
-                      正文
+                      {t('正文')}
                     </a>
                   </li>
                   {fragment.dual && (
                     <li>
                       <a href="#sec-dual" onClick={(e) => scrollToSection(e, 'sec-dual')}>
-                        两种读法
+                        {t('两种读法')}
                       </a>
                     </li>
                   )}
                   {fragment.scene && (
                     <li>
                       <a href="#sec-scene" onClick={(e) => scrollToSection(e, 'sec-scene')}>
-                        场景入口
+                        {t('场景入口')}
                       </a>
                     </li>
                   )}
                   <li>
                     <a href="#sec-cite" onClick={(e) => scrollToSection(e, 'sec-cite')}>
-                      脚注
+                      {t('脚注')}
                     </a>
                   </li>
                   <li>
                     <a href="#sec-related" onClick={(e) => scrollToSection(e, 'sec-related')}>
-                      相关碎片
+                      {t('相关碎片')}
                     </a>
                   </li>
                 </ol>
@@ -699,7 +697,7 @@ export function FragmentReader({ id }: { id?: string }) {
                     <h2>{fragment.dual.heading}</h2>
                     {fragment.dual.note && <p>{fragment.dual.note}</p>}
                   </header>
-                  <div className="dual-tabs" role="tablist" aria-label="选择读法">
+                  <div className="dual-tabs" role="tablist" aria-label={t('选择读法')}>
                     <button
                       type="button"
                       role="tab"
@@ -723,33 +721,36 @@ export function FragmentReader({ id }: { id?: string }) {
                     <p>{activeVoice?.body}</p>
                     {activeVoice?.cite && <cite>{activeVoice.cite}</cite>}
                   </div>
-                  <div className="dual-foot">两种读法都保留在档案里。本站不裁判。</div>
+                  <div className="dual-foot">{t('两种读法都保留在档案里。本站不裁判。')}</div>
                 </section>
               )}
               {fragment.scene && (
                 <a className="scene-cta" id="sec-scene" href={`#${fragment.scene}`}>
                   <img src="/media/willow-road.png" alt="" />
                   <span className="scene-cta-body">
-                    <span className="scene-cta-kicker">3D · 公众线 · 场景 00</span>
-                    <strong>走进柳岸</strong>
-                    <span className="scene-cta-desc">第一人称，可自由走动 · WASD + 鼠标</span>
+                    <span className="scene-cta-kicker">{t('3D · 公众线 · 场景 00')}</span>
+                    <strong>{t('走进柳岸')}</strong>
+                    <span className="scene-cta-desc">{t('第一人称，可自由走动 · WASD + 鼠标')}</span>
                   </span>
-                  <span className="scene-cta-go">进入场景 →</span>
+                  <span className="scene-cta-go">{t('进入场景 →')}</span>
                 </a>
               )}
               <div id="sec-cite">
                 <Cites items={fragment.cite} />
               </div>
               <div className="page-tags">
-                <span className="pt-label">页面标签：</span>
-                {fragment.tags.map((t) => (
-                  <span key={t} className="ptag">
-                    {t}
+                <span className="pt-label">{t('页面标签：')}</span>
+                {fragment.tags.map((tag) => (
+                  <span key={tag} className="ptag">
+                    {tag}
                   </span>
                 ))}
               </div>
               <div className="page-meta-line">
-                最后修订：2026.12.21 · {fragment.code} · {MEDIUM_META[fragment.medium].label}介质
+                {t('最后修订：2026.12.21 · {code} · {format}介质', {
+                  code: fragment.code,
+                  format: mediumLabel(fragment.medium),
+                })}
               </div>
             </>
           )}
@@ -768,26 +769,26 @@ export function FragmentReader({ id }: { id?: string }) {
                 </div>
               )}
               <div>
-                <dt>编号</dt>
+                <dt>{t('编号')}</dt>
                 <dd>{fragment.code}</dd>
               </div>
               <div>
-                <dt>日期</dt>
+                <dt>{t('日期')}</dt>
                 <dd>{fragment.date}</dd>
               </div>
               <div>
-                <dt>介质</dt>
+                <dt>{t('介质')}</dt>
                 <dd>
-                  {MEDIUM_META[fragment.medium].label} · {MEDIUM_META[fragment.medium].en}
+                  {mediumLabel(fragment.medium)} · {mediumEnLabel(fragment.medium)}
                 </dd>
               </div>
               <div>
-                <dt>原属</dt>
-                <dd>{THREAD_LABEL[fragment.thread]}</dd>
+                <dt>{t('原属')}</dt>
+                <dd>{threadLabel(fragment.thread)}</dd>
               </div>
               <div>
-                <dt>状态</dt>
-                <dd>{fragment.locked ? '未解封' : archived ? '已归档' : '已读'}</dd>
+                <dt>{t('状态')}</dt>
+                <dd>{fragment.locked ? t('未解封') : archived ? t('已归档') : t('已读')}</dd>
               </div>
             </dl>
           </div>
@@ -864,7 +865,7 @@ export function EntriesPage({ initialCat }: { initialCat?: string } = {}) {
 
 export function EntryReader({ id }: { id?: string }) {
   const entry = getEntry(id)
-  if (!entry) return <NotFound title="没有这个词条" />
+  if (!entry) return <NotFound title={t('没有这个词条')} />
   const people = entry.people.map(getPerson).filter(Boolean) as Person[]
   const isDrug = !!(entry.drugTags && entry.drugMeta)
   const backlinks = FRAGMENTS.filter(
@@ -873,8 +874,8 @@ export function EntryReader({ id }: { id?: string }) {
   return (
     <div className="reader">
       <div className="reader-head">
-        <nav className="reader-crumb" aria-label="面包屑">
-          <a href="#/entries">词条</a>
+        <nav className="reader-crumb" aria-label={t('面包屑')}>
+          <a href="#/entries">{t('词条')}</a>
           <span>/</span>
           <span>{t(entry.category)}</span>
           <span>/</span>
@@ -943,16 +944,16 @@ export function EntryReader({ id }: { id?: string }) {
               <div className="aside-title">{t('词条')}</div>
               <dl className="kv">
                 <div>
-                  <dt>分类</dt>
+                  <dt>{t('分类')}</dt>
                   <dd>{t(entry.category)}</dd>
                 </div>
                 <div>
-                  <dt>编码</dt>
+                  <dt>{t('编码')}</dt>
                   <dd>{entry.code}</dd>
                 </div>
                 <div>
-                  <dt>出现于</dt>
-                  <dd>{backlinks.length} 片碎片</dd>
+                  <dt>{t('出现于')}</dt>
+                  <dd>{t('{n} 片碎片', { n: backlinks.length })}</dd>
                 </div>
               </dl>
             </div>
@@ -994,8 +995,8 @@ export function PeoplePage() {
     <>
       <PageHead
         kicker={t('人物')}
-        title="被记录的人"
-        desc="这些人是靠证词、聊天记录和旁人的回忆拼出来的，不是设定集里的角色。他们照顾过人，也伤过人；会辩解，也会自保。"
+        title={t('被记录的人')}
+        desc={t('这些人是靠证词、聊天记录和旁人的回忆拼出来的，不是设定集里的角色。他们照顾过人，也伤过人；会辩解，也会自保。')}
       />
       <div className="card-grid">
         {PEOPLE.map((p) => (
@@ -1008,14 +1009,14 @@ export function PeoplePage() {
 
 export function PersonReader({ id }: { id?: string }) {
   const person = getPerson(id)
-  if (!person) return <NotFound title="没有这个人" />
+  if (!person) return <NotFound title={t('没有这个人')} />
   const related = person.related.map(getFragment).filter(Boolean) as Fragment[]
   const entries = person.entries.map(getEntry).filter(Boolean) as Entry[]
   return (
     <div className="reader">
       <div className="reader-head">
-        <nav className="reader-crumb" aria-label="面包屑">
-          <a href="#/people">人物</a>
+        <nav className="reader-crumb" aria-label={t('面包屑')}>
+          <a href="#/people">{t('人物')}</a>
           <span>/</span>
           <span>{person.role}</span>
           <span>/</span>
@@ -1024,10 +1025,10 @@ export function PersonReader({ id }: { id?: string }) {
         <div className="reader-tags">
           <span className="chip">{person.role}</span>
           <span className="chip mono">{person.code}</span>
-          {person.locked && <Stamp tone="red">未解封</Stamp>}
+          {person.locked && <Stamp tone="red">{t('未解封')}</Stamp>}
         </div>
         <h1 className="reader-title">
-          {person.locked ? '未解封' : person.name}
+          {person.locked ? t('未解封') : person.name}
           {person.alias && <span className="title-alias"> / {person.alias}</span>}
         </h1>
         {person.quote && (
@@ -1045,8 +1046,8 @@ export function PersonReader({ id }: { id?: string }) {
               <span className="locked-glyph">
                 <IconLock size={22} />
               </span>
-              <h2>档案未解封</h2>
-              <p>这个人物属于角落线。等 2D 的那间房间准备好，档案会出现在主线里。</p>
+              <h2>{t('档案未解封')}</h2>
+              <p>{t('这个人物属于角落线。等 2D 的那间房间准备好，档案会出现在主线里。')}</p>
             </div>
           ) : (
             person.body.map((p, i) => <p key={i}>{p}</p>)
@@ -1057,16 +1058,16 @@ export function PersonReader({ id }: { id?: string }) {
             <div className="aside-title">{t('人物')}</div>
             <dl className="kv">
               <div>
-                <dt>编号</dt>
+                <dt>{t('编号')}</dt>
                 <dd>{person.code}</dd>
               </div>
               <div>
-                <dt>身份</dt>
+                <dt>{t('身份')}</dt>
                 <dd>{person.role}</dd>
               </div>
               {person.alias && (
                 <div>
-                  <dt>别称</dt>
+                  <dt>{t('别称')}</dt>
                   <dd>{person.alias}</dd>
                 </div>
               )}
@@ -1121,19 +1122,25 @@ export function SettingsPage() {
     <>
       <PageHead
         kicker={t('设置')}
-        title="设置"
-        desc="所有设置与进度只保存在这台设备的浏览器里，不会上传到任何地方。"
+        title={t('设置')}
+        desc={t('所有设置与进度只保存在这台设备的浏览器里，不会上传到任何地方。')}
       />
       <div className="settings-grid">
         <section className="panel">
-          <h3>阅读</h3>
-          <p className="panel-desc">只影响纸面正文的字号：小＝12px 紧凑，中＝16px 标准，大＝32px 大字。界面其余部分不变。</p>
+          <h3>{t('阅读')}</h3>
+          <p className="panel-desc">
+            {t('只影响纸面正文的字号：小＝12px 紧凑，中＝16px 标准，大＝32px 大字。界面其余部分不变。')}
+          </p>
           <div className="row">
             <div className="row-label">
-              <b>正文字号</b>
-              <span>当前：{{ sm: '小', md: '中', lg: '大' }[progress.fontSize]}</span>
+              <b>{t('正文字号')}</b>
+              <span>
+                {t('当前：{size}', {
+                  size: t({ sm: '小', md: '中', lg: '大' }[progress.fontSize]),
+                })}
+              </span>
             </div>
-            <div className="seg" role="group" aria-label="正文字号">
+            <div className="seg" role="group" aria-label={t('正文字号')}>
               {fonts.map((f) => (
                 <button
                   key={f.value}
@@ -1141,21 +1148,21 @@ export function SettingsPage() {
                   className={progress.fontSize === f.value ? 'active' : undefined}
                   onClick={() => patchProgress({ fontSize: f.value })}
                 >
-                  {f.label}
+                  {t(f.label)}
                 </button>
               ))}
             </div>
           </div>
           <div className="row">
             <div className="row-label">
-              <b>减少动态效果</b>
-              <span>关闭过渡动画与滚动平滑</span>
+              <b>{t('减少动态效果')}</b>
+              <span>{t('关闭过渡动画与滚动平滑')}</span>
             </div>
             <button
               type="button"
               role="switch"
               aria-checked={progress.reduceMotion}
-              aria-label="减少动态效果"
+              aria-label={t('减少动态效果')}
               className="toggle"
               onClick={() => patchProgress({ reduceMotion: !progress.reduceMotion })}
             />
@@ -1163,7 +1170,7 @@ export function SettingsPage() {
           <div className="row">
             <div className="row-label">
               <b>{t('界面语言')}</b>
-              <span>{t('界面文字与标签；档案正文的英文翻译还在准备')}</span>
+              <span>{t('界面文字与标签；档案、剧情与人物正文随界面语言切换')}</span>
             </div>
             <div className="seg" role="group" aria-label={t('界面语言')}>
               <button
@@ -1185,20 +1192,20 @@ export function SettingsPage() {
         </section>
 
         <section className="panel">
-          <h3>本地进度</h3>
-          <p className="panel-desc">阅读与归档状态保存在本机；清除浏览器数据后会丢失。</p>
+          <h3>{t('本地进度')}</h3>
+          <p className="panel-desc">{t('阅读与归档状态保存在本机；清除浏览器数据后会丢失。')}</p>
           <div className="row">
             <div className="row-label">
-              <b>已读 / 已归档</b>
+              <b>{t('已读 / 已归档')}</b>
               <span>
-                {progress.read.length} 片已读 · {progress.archived.length} 片已归档
+                {t('{r} 片已读 · {a} 片已归档', { r: progress.read.length, a: progress.archived.length })}
               </span>
             </div>
           </div>
           <div className="row">
             <div className="row-label">
-              <b>清除本地进度</b>
-              <span>重置已读、归档、剧情进度与上次阅读位置；清除后回到首次进入状态</span>
+              <b>{t('清除本地进度')}</b>
+              <span>{t('重置已读、归档、剧情进度与上次阅读位置；清除后回到首次进入状态')}</span>
             </div>
             <button
               type="button"
@@ -1212,51 +1219,55 @@ export function SettingsPage() {
                 }
               }}
             >
-              {confirmClear ? '再点一次确认清除' : '清除进度'}
+              {confirmClear ? t('再点一次确认清除') : t('清除进度')}
             </button>
           </div>
         </section>
 
         <section className="panel">
-          <h3>键盘</h3>
-          <p className="panel-desc">界面快捷键。</p>
+          <h3>{t('键盘')}</h3>
+          <p className="panel-desc">{t('界面快捷键。')}</p>
           <div className="key-list">
             <div>
               <kbd>/</kbd>
               <kbd>Ctrl</kbd>+<kbd>K</kbd>
-              <span>打开搜索</span>
+              <span>{t('打开搜索')}</span>
             </div>
             <div>
               <kbd>↑</kbd>
               <kbd>↓</kbd>
-              <span>选择搜索结果</span>
+              <span>{t('选择搜索结果')}</span>
             </div>
             <div>
               <kbd>Enter</kbd>
-              <span>打开选中的档案</span>
+              <span>{t('打开选中的档案')}</span>
             </div>
             <div>
               <kbd>Esc</kbd>
-              <span>关闭搜索 / 释放 3D 场景鼠标</span>
+              <span>{t('关闭搜索 / 释放 3D 场景鼠标')}</span>
             </div>
           </div>
         </section>
 
         <section className="panel">
-          <h3>关于</h3>
-          <p className="panel-desc">OverdoseWiki · 千禧像素重构版 v0.3。</p>
+          <h3>{t('关于')}</h3>
+          <p className="panel-desc">{t('OverdoseWiki · 千禧像素重构版 v0.3。')}</p>
           <div className="row">
             <div className="row-label">
-              <b>档案规模</b>
+              <b>{t('档案规模')}</b>
               <span>
-                {FRAGMENTS.length} 片碎片 · {ENTRIES.length} 个词条 · {PEOPLE.length} 位人物
+                {t('{f} 片碎片 · {e} 个词条 · {p} 位人物', {
+                  f: FRAGMENTS.length,
+                  e: ENTRIES.length,
+                  p: PEOPLE.length,
+                })}
               </span>
             </div>
           </div>
           <div className="row">
             <div className="row-label">
-              <b>字体</b>
-              <span>GNU Unifont 16px 子集（正文/界面）· Fusion Pixel 12（小标签）</span>
+              <b>{t('字体')}</b>
+              <span>{t('GNU Unifont 16px 子集（正文/界面）· Fusion Pixel 12（小标签）')}</span>
             </div>
           </div>
         </section>
@@ -1265,14 +1276,14 @@ export function SettingsPage() {
   )
 }
 
-export function NotFound({ title = '这页档案不存在' }: { title?: string }) {
+export function NotFound({ title }: { title?: string }) {
   return (
     <div className="notfound">
-      <span className="eyebrow">404 · 空白页</span>
-      <h1 className="page-title">{title}</h1>
-      <p className="page-desc">也许它被撕掉了，或者本来就没在这条线上。</p>
+      <span className="eyebrow">{t('404 · 空白页')}</span>
+      <h1 className="page-title">{title ?? t('这页档案不存在')}</h1>
+      <p className="page-desc">{t('也许它被撕掉了，或者本来就没在这条线上。')}</p>
       <a className="btn btn-primary" href="#/">
-        回到首页 →
+        {t('回到首页 →')}
       </a>
     </div>
   )

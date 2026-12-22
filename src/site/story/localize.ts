@@ -2,8 +2,16 @@
 // 不依赖模块级语言状态，调用方传入 locale（来自 progress.locale），切换语言时随之重算。
 
 import { t, type Locale } from '../i18n'
-import { EN_STORY_CHAPTERS } from './content.en'
+import { EN_STORY_CHAPTERS, type StoryBeatEn, type StorySceneEn } from './content.en'
 import type { StoryBeat, StoryChapter, StoryLineBeat, StoryScene } from './types'
+
+// Arc chapters merge several legacy parts; scene / beat ids stay unique so lookup by id across all parts.
+const ALL_SCENES_EN: Record<string, StorySceneEn> = {}
+const ALL_BEATS_EN: Record<string, StoryBeatEn> = {}
+for (const entry of Object.values(EN_STORY_CHAPTERS)) {
+  Object.assign(ALL_SCENES_EN, entry.scenes ?? {})
+  Object.assign(ALL_BEATS_EN, entry.beats ?? {})
+}
 
 export interface StoryChapterMeta {
   numberLabel: string
@@ -30,7 +38,7 @@ export function getStoryChapterMeta(chapter: StoryChapter, locale: Locale): Stor
 
 export function getStorySceneMeta(chapterId: string, scene: StoryScene, locale: Locale): StorySceneMeta {
   if (locale !== 'en') return { label: scene.label, time: scene.time }
-  const en = EN_STORY_CHAPTERS[chapterId]?.scenes?.[scene.id]
+  const en = ALL_SCENES_EN[scene.id] ?? EN_STORY_CHAPTERS[chapterId]?.scenes?.[scene.id]
   return {
     label: en?.label ?? t(scene.label),
     time: en?.time ?? t(scene.time),
@@ -39,7 +47,7 @@ export function getStorySceneMeta(chapterId: string, scene: StoryScene, locale: 
 
 export function localizeBeat(chapterId: string, beat: StoryBeat, locale: Locale): StoryBeat {
   if (locale !== 'en') return beat
-  const en = EN_STORY_CHAPTERS[chapterId]?.beats?.[beat.id]
+  const en = ALL_BEATS_EN[beat.id] ?? EN_STORY_CHAPTERS[chapterId]?.beats?.[beat.id]
   if (!en) return beat
   if (beat.kind === 'line') {
     return en.text !== undefined ? { ...beat, text: en.text } : beat
@@ -64,5 +72,5 @@ export function localizeBeat(chapterId: string, beat: StoryBeat, locale: Locale)
 
 export function getStoryBeatText(chapterId: string, beat: StoryLineBeat, locale: Locale): string {
   if (locale !== 'en') return beat.text
-  return EN_STORY_CHAPTERS[chapterId]?.beats?.[beat.id]?.text ?? beat.text
+  return ALL_BEATS_EN[beat.id]?.text ?? EN_STORY_CHAPTERS[chapterId]?.beats?.[beat.id]?.text ?? beat.text
 }

@@ -15,6 +15,10 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
         "label": "对话",
         "time": "2024.05.05 夜",
         "motif": "dusk",
+        "mood": {
+          "goto": "tired",
+          "higan": "soft"
+        },
         "beats": [
           {
             "id": "a100-s1-01",
@@ -70,7 +74,8 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "goto",
-            "text": "从今天起，反解离。按任务吃左苏。不许停。"
+            "text": "从今天起，反解离。按任务吃左苏。不许停。",
+            "expression": "main"
           },
           {
             "id": "a100-s1-09",
@@ -114,6 +119,10 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
         "label": "两个多月前",
         "time": "2024.02 凌晨",
         "motif": "chat",
+        "mood": {
+          "goto": "main",
+          "higan": "main"
+        },
         "beats": [
           {
             "id": "a100-s2-01",
@@ -288,14 +297,16 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "higan",
-            "text": "好舒服。"
+            "text": "好舒服。",
+            "expression": "soft"
           },
           {
             "id": "a100-s2-26",
             "kind": "line",
             "mode": "dialogue",
             "who": "higan",
-            "text": "像夏天的舒爽的微风轻轻抚过身体。"
+            "text": "像夏天舒爽的微风轻轻抚过身体。",
+            "expression": "soft"
           },
           {
             "id": "a100-s2-27",
@@ -316,7 +327,9 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "higan",
-            "text": "我是不是好了？"
+            "text": "我是不是好了？",
+            "expression": "soft",
+            "emote": "question"
           },
           {
             "id": "a100-s2-30",
@@ -344,7 +357,8 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "higan",
-            "text": "老师像普罗米修斯一样，想把这个火种带到人间。"
+            "text": "老师像普罗米修斯一样，想把这个火种带到人间。",
+            "expression": "soft"
           },
           {
             "id": "a100-s2-34",
@@ -365,7 +379,8 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "higan",
-            "text": "包括我。"
+            "text": "包括我。",
+            "expression": "soft"
           },
           {
             "id": "a100-s2-37",
@@ -388,6 +403,10 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
         "label": "现在",
         "time": "2024.05.05 夜",
         "motif": "dusk",
+        "mood": {
+          "goto": "main",
+          "higan": "soft"
+        },
         "beats": [
           {
             "id": "a100-s3-01",
@@ -436,7 +455,8 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "higan",
-            "text": "老师，你会一直看着我吗？"
+            "text": "老师，你会一直看着我吗？",
+            "emote": "question"
           },
           {
             "id": "a100-s3-08",
@@ -587,6 +607,10 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
         "label": "第一张表",
         "time": "2024.05",
         "motif": "dusk",
+        "mood": {
+          "goto": "main",
+          "higan": "main"
+        },
         "beats": [
           {
             "id": "a101-s1-01",
@@ -649,7 +673,8 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "higan",
-            "text": "像考试。"
+            "text": "像考试。",
+            "emote": "dots"
           },
           {
             "id": "a101-s1-10",
@@ -776,7 +801,12 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
         "id": "a101-s2",
         "label": "“亮”",
         "time": "2024.05 底",
-        "motif": "chat",
+        "motif": "higan-bright",
+        "mood": {
+          "goto": "soft",
+          "higan": "soft"
+        },
+        "filter": "anti",
         "beats": [
           {
             "id": "a101-s2-01",
@@ -862,6 +892,10 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
         "label": "凌晨 05:46",
         "time": "2024.05 — 06",
         "motif": "dusk",
+        "mood": {
+          "goto": "tired",
+          "higan": "main"
+        },
         "beats": [
           {
             "id": "a101-s3-01",
@@ -882,7 +916,8 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "higan",
-            "text": "老师睡着了吗？"
+            "text": "老师睡着了吗？",
+            "emote": "question"
           },
           {
             "id": "a101-s3-04",
@@ -1015,7 +1050,8 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "higan",
-            "text": "我要是似了，一定要为我做首歌。简述我的一生。"
+            "text": "我要是似了，一定要为我做首歌。简述我的一生。",
+            "expression": "tired"
           },
           {
             "id": "a101-s3-23",
@@ -1086,7 +1122,11 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
         "id": "a101-s4",
         "label": "加量",
         "time": "2024.06 初",
-        "motif": "dusk",
+        "motif": "higan-room",
+        "mood": {
+          "goto": "tired",
+          "higan": "soft"
+        },
         "beats": [
           {
             "id": "a101-s4-01",
@@ -1163,14 +1203,18 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "higan",
-            "text": "老师，你能毙了我吗？我真难受啊我。"
+            "text": "老师，你能毙了我吗？我真难受啊我。",
+            "expression": "tired",
+            "effect": "big"
           },
           {
             "id": "a101-s4-12",
             "kind": "line",
             "mode": "dialogue",
             "who": "goto",
-            "text": "别别别别别别。"
+            "text": "别别别别别别。",
+            "expression": "soft",
+            "emote": "exclaim"
           },
           {
             "id": "a101-s4-13",
@@ -1198,7 +1242,8 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "higan",
-            "text": "要不老师也加一点，我们一起抓那个早晨？"
+            "text": "要不老师也加一点，我们一起抓那个早晨？",
+            "expression": "intense"
           },
           {
             "id": "a101-s4-17",
@@ -1226,7 +1271,8 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "goto",
-            "text": "那就按实验来。"
+            "text": "那就按实验来。",
+            "expression": "main"
           },
           {
             "id": "a101-s4-21",
@@ -1335,6 +1381,11 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
         "label": "远航",
         "time": "2024.06 深夜",
         "motif": "street-night",
+        "mood": {
+          "goto": "tired",
+          "higan": "main"
+        },
+        "filter": "anti",
         "beats": [
           {
             "id": "a102-s1-01",
@@ -1348,7 +1399,8 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "goto",
-            "text": "？"
+            "text": "？",
+            "emote": "question"
           },
           {
             "id": "a102-s1-03",
@@ -1411,7 +1463,8 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "higan",
-            "text": "老师，路灯的光有形状了。"
+            "text": "老师，路灯的光有形状了。",
+            "expression": "soft"
           },
           {
             "id": "a102-s1-12",
@@ -1495,7 +1548,8 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "higan",
-            "text": "舒服到我感觉，人生这样就可以了吧。"
+            "text": "舒服到我感觉，人生这样就可以了吧。",
+            "expression": "soft"
           },
           {
             "id": "a102-s1-24",
@@ -1509,7 +1563,8 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "higan",
-            "text": "老师，我感觉我要余晖了。"
+            "text": "老师，我感觉我要余晖了。",
+            "expression": "intense"
           },
           {
             "id": "a102-s1-26",
@@ -1523,14 +1578,18 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "higan",
-            "text": "老师，来点狠的吧！"
+            "text": "老师，来点狠的吧！",
+            "expression": "intense",
+            "emote": "exclaim",
+            "effect": "shake-red"
           },
           {
             "id": "a102-s1-28",
             "kind": "line",
             "mode": "dialogue",
             "who": "higan",
-            "text": "我想趁现在抓余晖。我想完全触发它。"
+            "text": "我想趁现在抓余晖。我想完全触发它。",
+            "expression": "intense"
           },
           {
             "id": "a102-s1-29",
@@ -1565,7 +1624,8 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "goto",
-            "text": "五克左苏。十五克马苏里拉奶酪。"
+            "text": "五克左苏。十五克马苏里拉奶酪。",
+            "expression": "main"
           },
           {
             "id": "a102-s1-34",
@@ -1587,7 +1647,12 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
         "id": "a102-s2",
         "label": "冬天家宴",
         "time": "2024.06 后半夜",
-        "motif": "dusk",
+        "motif": "feast",
+        "mood": {
+          "goto": "soft",
+          "higan": "soft"
+        },
+        "filter": "psychedelic",
         "beats": [
           {
             "id": "a102-s2-01",
@@ -1657,7 +1722,9 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "goto",
-            "text": "啊？卧槽？继续！"
+            "text": "啊？卧槽？继续！",
+            "expression": "soft",
+            "emote": "exclaim"
           },
           {
             "id": "a102-s2-11",
@@ -1763,7 +1830,11 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
         "id": "a102-s3",
         "label": "第二天",
         "time": "2024.06 下午",
-        "motif": "chat",
+        "motif": "higan-room",
+        "mood": {
+          "goto": "main",
+          "higan": "tired"
+        },
         "beats": [
           {
             "id": "a102-s3-01",
@@ -1784,14 +1855,16 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "higan",
-            "text": "可以打语音吗？"
+            "text": "可以打语音吗？",
+            "emote": "question"
           },
           {
             "id": "a102-s3-04",
             "kind": "line",
             "mode": "dialogue",
             "who": "higan",
-            "text": "身体发抖，有点癫痫的可能。知觉，似有似无。"
+            "text": "身体发抖，有点癫痫的可能。知觉，似有似无。",
+            "expression": "tired"
           },
           {
             "id": "a102-s3-05",
@@ -1812,7 +1885,8 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "higan",
-            "text": "老师，退下去的时候，比不吃的时候还暗。"
+            "text": "老师，退下去的时候，比不吃的时候还暗。",
+            "expression": "tired"
           },
           {
             "id": "a102-s3-08",
@@ -1840,7 +1914,9 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "higan",
-            "text": "老师，如果我死了，你会难过多久？"
+            "text": "老师，如果我死了，你会难过多久？",
+            "expression": "tired",
+            "emote": "question"
           },
           {
             "id": "a102-s3-12",
@@ -1875,7 +1951,8 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "higan",
-            "text": "我先睡一觉。"
+            "text": "我先睡一觉。",
+            "expression": "tired"
           },
           {
             "id": "a102-s3-17",
@@ -1976,7 +2053,12 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
         "id": "a103-s1",
         "label": "玻璃没有了",
         "time": "2024.06",
-        "motif": "chat",
+        "motif": "higan-insomnia",
+        "mood": {
+          "goto": "main",
+          "higan": "tired"
+        },
+        "filter": "anti",
         "beats": [
           {
             "id": "a103-s1-01",
@@ -2011,7 +2093,8 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "higan",
-            "text": "每一件旧事都疼。疼在原来的位置上。哪一年疼的，现在还在哪里疼。"
+            "text": "每一件旧事都疼。疼在原来的位置上。哪一年疼的，现在还在哪里疼。",
+            "expression": "tired"
           },
           {
             "id": "a103-s1-06",
@@ -2116,7 +2199,8 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "higan",
-            "text": "老师，我想关掉一下。就关一下。"
+            "text": "老师，我想关掉一下。就关一下。",
+            "expression": "tired"
           },
           {
             "id": "a103-s1-21",
@@ -2144,7 +2228,8 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "higan",
-            "text": "老师，你睡得着吗？"
+            "text": "老师，你睡得着吗？",
+            "emote": "question"
           },
           {
             "id": "a103-s1-25",
@@ -2187,7 +2272,12 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
         "id": "a103-s2",
         "label": "都在响",
         "time": "2024.06",
-        "motif": "dusk",
+        "motif": "chat",
+        "mood": {
+          "goto": "main",
+          "higan": "tired"
+        },
+        "filter": "anti",
         "beats": [
           {
             "id": "a103-s2-01",
@@ -2215,7 +2305,8 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "higan",
-            "text": "三公里外的火车，一节一节，在我耳朵里过桥。"
+            "text": "三公里外的火车，一节一节，在我耳朵里过桥。",
+            "effect": "glitch"
           },
           {
             "id": "a103-s2-05",
@@ -2229,7 +2320,8 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "higan",
-            "text": "我把我妈的脸看得太清楚了。每一颗毛孔都看得清。看得太久，那张脸就不认识了。"
+            "text": "我把我妈的脸看得太清楚了。每一颗毛孔都看得清。看得太久，那张脸就不认识了。",
+            "effect": "glitch"
           },
           {
             "id": "a103-s2-07",
@@ -2243,14 +2335,16 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "higan",
-            "text": "字也是。“世界”两个字，看得太久，就不认识了。笔画一根一根的。"
+            "text": "字也是。“世界”两个字，看得太久，就不认识了。笔画一根一根的。",
+            "effect": "glitch"
           },
           {
             "id": "a103-s2-09",
             "kind": "line",
             "mode": "dialogue",
             "who": "higan",
-            "text": "有人叫我的名字。我回头。没有人。"
+            "text": "有人叫我的名字。我回头。没有人。",
+            "effect": "glitch"
           },
           {
             "id": "a103-s2-10",
@@ -2307,7 +2401,11 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
         "id": "a103-s3",
         "label": "关机",
         "time": "2024.06",
-        "motif": "chat",
+        "motif": "higan-insomnia",
+        "mood": {
+          "goto": "main",
+          "higan": "tired"
+        },
         "beats": [
           {
             "id": "a103-s3-01",
@@ -2392,7 +2490,11 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
         "id": "a103-s4",
         "label": "群里的红包",
         "time": "2024.06",
-        "motif": "chat",
+        "motif": "group-chat",
+        "mood": {
+          "goto": "main",
+          "higan": "tired"
+        },
         "beats": [
           {
             "id": "a103-s4-01",
@@ -2427,7 +2529,7 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "higan",
-            "text": "我下辈子一定会会如愿的。"
+            "text": "我下辈子一定会如愿的。"
           },
           {
             "id": "a103-s4-06",
@@ -2498,7 +2600,12 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
         "id": "a103-s5",
         "label": "未读 03:04",
         "time": "2024.06",
-        "motif": "dusk",
+        "motif": "goto-dark",
+        "mood": {
+          "goto": "main",
+          "higan": "tired"
+        },
+        "filter": "delirium",
         "beats": [
           {
             "id": "a103-s5-01",
@@ -2533,7 +2640,8 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "higan",
-            "text": "对不起老师我看到了世间万物交织在我的大脑里灯和声音和楼下那辆车和冰箱和旧报纸上的字和心跳全在一起它们在同一个地方说话我分不清哪个是我了老师我好难受再见啦老师"
+            "text": "对不起老师我看到了世间万物交织在我的大脑里灯和声音和楼下那辆车和冰箱和旧报纸上的字和心跳全在一起它们在同一个地方说话我分不清哪个是我了老师我好难受再见啦老师",
+            "effect": "glitch"
           },
           {
             "id": "a103-s5-06",
@@ -2583,7 +2691,11 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
         "id": "a103-s6",
         "label": "最后几条",
         "time": "2024.06",
-        "motif": "chat",
+        "motif": "higan-room",
+        "mood": {
+          "goto": "main",
+          "higan": "tired"
+        },
         "beats": [
           {
             "id": "a103-s6-01",
@@ -2625,7 +2737,8 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "higan",
-            "text": "老师，这次不用来找我了。"
+            "text": "老师，这次不用来找我了。",
+            "effect": "shake-red"
           },
           {
             "id": "a103-s6-07",
@@ -2647,7 +2760,10 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
         "id": "a103-s7",
         "label": "算",
         "time": "2024.06",
-        "motif": "dusk",
+        "motif": "report-desk",
+        "mood": {
+          "goto": "tired"
+        },
         "beats": [
           {
             "id": "a103-s7-01",
@@ -2725,7 +2841,10 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
         "id": "a103-s8",
         "label": "报告",
         "time": "2024.06",
-        "motif": "dusk",
+        "motif": "report-desk",
+        "mood": {
+          "goto": "tired"
+        },
         "beats": [
           {
             "id": "a103-s8-01",
@@ -2861,7 +2980,10 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
         "id": "a104-s1",
         "label": "等",
         "time": "第一天",
-        "motif": "dusk",
+        "motif": "goto-rain",
+        "mood": {
+          "goto": "tired"
+        },
         "beats": [
           {
             "id": "a104-s1-01",
@@ -2981,7 +3103,10 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
         "id": "a104-s2",
         "label": "北方城市",
         "time": "第三天",
-        "motif": "street-rain",
+        "motif": "station",
+        "mood": {
+          "goto": "tired"
+        },
         "beats": [
           {
             "id": "a104-s2-01",
@@ -3136,7 +3261,10 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
         "id": "a104-s3",
         "label": "她妈妈",
         "time": "第三天",
-        "motif": "street-rain",
+        "motif": "ayaka-living",
+        "mood": {
+          "goto": "tired"
+        },
         "beats": [
           {
             "id": "a104-s3-01",
@@ -3186,7 +3314,10 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
         "id": "a104-s4",
         "label": "问话",
         "time": "第五天",
-        "motif": "street-rain",
+        "motif": "precinct",
+        "mood": {
+          "goto": "tired"
+        },
         "beats": [
           {
             "id": "a104-s4-01",
@@ -3286,6 +3417,9 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
         "label": "第七天",
         "time": "第七天",
         "motif": "hotel",
+        "mood": {
+          "goto": "tired"
+        },
         "beats": [
           {
             "id": "a104-s5-01",
@@ -3320,7 +3454,8 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "goto",
-            "text": "左苏的事，我们不做了。"
+            "text": "左苏的事，我们不做了。",
+            "expression": "soft"
           },
           {
             "id": "a104-s5-06",
@@ -3448,6 +3583,9 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
         "label": "电话",
         "time": "第八天 夜",
         "motif": "hotel",
+        "mood": {
+          "goto": "tired"
+        },
         "beats": [
           {
             "id": "a104-s6-01",
@@ -3570,6 +3708,9 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
         "label": "河边",
         "time": "第二天 早上",
         "motif": "river",
+        "mood": {
+          "goto": "tired"
+        },
         "beats": [
           {
             "id": "a105-s1-01",
@@ -3753,6 +3894,9 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
         "label": "溺水",
         "time": "河边",
         "motif": "river",
+        "mood": {
+          "goto": "tired"
+        },
         "beats": [
           {
             "id": "a105-s2-01",
@@ -3831,6 +3975,9 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
         "label": "两种活法",
         "time": "回忆",
         "motif": "river",
+        "mood": {
+          "goto": "tired"
+        },
         "beats": [
           {
             "id": "a105-s3-01",
@@ -3944,6 +4091,9 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
         "label": "最后几小时",
         "time": "她想",
         "motif": "river",
+        "mood": {
+          "goto": "tired"
+        },
         "beats": [
           {
             "id": "a105-s4-01",
@@ -4134,6 +4284,9 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
         "label": "停尸间",
         "time": "当天",
         "motif": "morgue",
+        "mood": {
+          "goto": "tired"
+        },
         "beats": [
           {
             "id": "a105-s5-01",
@@ -4275,6 +4428,9 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
         "label": "走廊",
         "time": "当天",
         "motif": "morgue",
+        "mood": {
+          "goto": "tired"
+        },
         "beats": [
           {
             "id": "a105-s6-01",
@@ -4367,6 +4523,9 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
         "label": "遗物",
         "time": "那天下午",
         "motif": "street-rain",
+        "mood": {
+          "goto": "tired"
+        },
         "beats": [
           {
             "id": "a105-s7-01",
@@ -4486,7 +4645,10 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
         "id": "a105-s8",
         "label": "桥上",
         "time": "回旅馆路上",
-        "motif": "river",
+        "motif": "bridge-night",
+        "mood": {
+          "goto": "tired"
+        },
         "beats": [
           {
             "id": "a105-s8-01",
@@ -4536,7 +4698,10 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
         "id": "a105-s9",
         "label": "“已故”",
         "time": "那天晚上",
-        "motif": "hotel",
+        "motif": "report-desk",
+        "mood": {
+          "goto": "tired"
+        },
         "beats": [
           {
             "id": "a105-s9-01",
@@ -4622,6 +4787,9 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
         "label": "河底",
         "time": "",
         "motif": "river",
+        "mood": {
+          "goto": "tired"
+        },
         "beats": [
           {
             "id": "a105-s10-01",
@@ -4644,6 +4812,9 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
         "label": "解离呢",
         "time": "之后",
         "motif": "dusk",
+        "mood": {
+          "goto": "tired"
+        },
         "beats": [
           {
             "id": "a105-s11-01",

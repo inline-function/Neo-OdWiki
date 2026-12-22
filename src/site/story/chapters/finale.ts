@@ -14,7 +14,11 @@ export const FINALE_CHAPTERS: StoryChapter[] = [
         "id": "fin-s1",
         "label": "结论空栏",
         "time": "夜",
-        "motif": "dusk",
+        "motif": "report-desk",
+        "mood": {
+          "goto": "soft",
+          "ayaka": "main"
+        },
         "beats": [
           {
             "id": "fin-s1-01",
@@ -225,7 +229,10 @@ export const FINALE_CHAPTERS: StoryChapter[] = [
         "id": "fin-s2",
         "label": "回去",
         "time": "第一次余晖",
-        "motif": "dusk",
+        "motif": "home-dusk",
+        "mood": {
+          "goto": "tired"
+        },
         "beats": [
           {
             "id": "fin-s2-01",
@@ -901,21 +908,24 @@ export const FINALE_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "narration",
             "who": "narrator",
-            "text": "这一次，他死在了现实里。"
+            "text": "这一次，他死在了现实里。",
+            "effect": "shake-red"
           },
           {
             "id": "fin-s6-05",
             "kind": "line",
             "mode": "narration",
             "who": "narrator",
-            "text": "后藤死了。"
+            "text": "后藤死了。",
+            "effect": "shake-red"
           },
           {
             "id": "fin-s6-06",
             "kind": "line",
             "mode": "narration",
             "who": "narrator",
-            "text": "第二次余晖也是最后一次余晖。"
+            "text": "第二次余晖也是最后一次余晖。",
+            "effect": "big"
           }
         ]
       },
@@ -1164,7 +1174,8 @@ export const FINALE_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "narration",
             "who": "narrator",
-            "text": "人们将往何处去？"
+            "text": "人们将往何处去？",
+            "effect": "big"
           }
         ]
       }

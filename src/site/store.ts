@@ -14,6 +14,8 @@ export interface Progress {
   reduceMotion: boolean
   locale: Locale
   story: StorySave
+  storyMusic: boolean
+  storyAuto: boolean
 }
 
 const KEY = 'odw.progress.v1'
@@ -26,6 +28,8 @@ const DEFAULT_PROGRESS: Progress = {
   reduceMotion: false,
   locale: 'zh',
   story: { chapters: {} },
+  storyMusic: false,
+  storyAuto: false,
 }
 
 function normalizeLocale(value: unknown): Locale | null {
@@ -48,6 +52,8 @@ function load(): Progress {
       consent: !!parsed.consent,
       locale: normalizeLocale(queryLang) ?? normalizeLocale(parsed.locale) ?? 'zh',
       story: normalizeStorySave(parsed.story),
+      storyMusic: !!parsed.storyMusic,
+      storyAuto: !!parsed.storyAuto,
     }
   } catch {
     return { ...DEFAULT_PROGRESS }

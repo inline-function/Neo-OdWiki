@@ -1,7 +1,4 @@
-import { ACT1_CHAPTERS } from './chapters/act1'
-import { ACT2_CHAPTERS } from './chapters/act2'
-import { FINALE_CHAPTERS } from './chapters/finale'
-import { PROLOGUE } from './chapters/prologue'
+import { STORY_ARCS } from './chapters/arcs'
 import type {
   StoryBeat,
   StoryChapter,
@@ -12,9 +9,7 @@ import type {
   StoryScene,
 } from './types'
 
-export const STORY_CHAPTERS: StoryChapter[] = [PROLOGUE, ...ACT1_CHAPTERS, ...ACT2_CHAPTERS, ...FINALE_CHAPTERS].sort(
-  (a, b) => a.order - b.order,
-)
+export const STORY_CHAPTERS: StoryChapter[] = STORY_ARCS
 
 const CHAPTER_MAP: Record<string, StoryChapter> = Object.fromEntries(
   STORY_CHAPTERS.map((chapter) => [chapter.id, chapter]),
@@ -115,15 +110,59 @@ export function normalizeStorySave(raw: unknown): StorySave {
   if (!raw || typeof raw !== 'object') return out
   const chapters = (raw as Record<string, unknown>).chapters
   if (!chapters || typeof chapters !== 'object') return out
-  for (const [id, value] of Object.entries(chapters as Record<string, unknown>)) {
-    if (!value || typeof value !== 'object') continue
+  const source = chapters as Record<string, unknown>
+  const normalizeChapter = (value: unknown): StoryChapterSave | null => {
+    if (!value || typeof value !== 'object') return null
     const record = value as Record<string, unknown>
-    out.chapters[id] = {
+    return {
       at: typeof record.at === 'string' ? record.at : '',
       done: !!record.done,
       flags: normalizeFlags(record.flags),
       log: normalizeLog(record.log),
     }
   }
+  for (const [id, value] of Object.entries(source)) {
+    if (id in LEGACY_ARC_MAP) continue
+    const save = normalizeChapter(value)
+    if (save) out.chapters[id] = save
+  }
+  // migrate pre-three-chapter saves into the merged arcs (later parts win for the same arc)
+  const legacyIds = Object.keys(LEGACY_ARC_MAP).sort((a, b) => LEGACY_ORDER.indexOf(a) - LEGACY_ORDER.indexOf(b))
+  for (const legacyId of legacyIds) {
+    const arcId = LEGACY_ARC_MAP[legacyId]
+    if (arcId in source) continue
+    const save = normalizeChapter(source[legacyId])
+    if (save) out.chapters[arcId] = save
+  }
   return out
+}
+
+const LEGACY_ORDER = [
+  'prologue',
+  'act1-00',
+  'act1-01',
+  'act1-02',
+  'act1-03',
+  'act1-04',
+  'act1-05',
+  'act2-01',
+  'act2-02',
+  'act2-03',
+  'finale',
+  'epilogue',
+]
+
+const LEGACY_ARC_MAP: Record<string, string> = {
+  prologue: 'higan',
+  'act1-00': 'higan',
+  'act1-01': 'higan',
+  'act1-02': 'higan',
+  'act1-03': 'higan',
+  'act1-04': 'higan',
+  'act1-05': 'higan',
+  'act2-01': 'ayaka',
+  'act2-02': 'ayaka',
+  'act2-03': 'ayaka',
+  finale: 'goto',
+  epilogue: 'goto',
 }
