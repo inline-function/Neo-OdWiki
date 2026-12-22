@@ -232,11 +232,32 @@ export const FINALE_CHAPTERS: StoryChapter[] = [
             "text": "想起境那张泡皱的任务表，第一行还写着“左苏”。"
           },
           {
+            "id": "fin-s1-23b",
+            "kind": "line",
+            "mode": "narration",
+            "who": "narrator",
+            "text": "想起彩加说“说定了”的时候。"
+          },
+          {
             "id": "fin-s1-24",
             "kind": "line",
             "mode": "narration",
             "who": "narrator",
             "text": "想起自己这一生，好像总是在给别人写结论，唯独自己的那一页，永远空着。"
+          },
+          {
+            "id": "fin-s1-24b",
+            "kind": "line",
+            "mode": "narration",
+            "who": "narrator",
+            "text": "玻璃碎了以后，看清的不是世界，是自己已经没路可走。"
+          },
+          {
+            "id": "fin-s1-24c",
+            "kind": "line",
+            "mode": "narration",
+            "who": "narrator",
+            "text": "“对无力者是虐待。”他写过。后来才看懂，是写给他自己的。"
           },
           {
             "id": "fin-s1-25",
@@ -571,6 +592,13 @@ export const FINALE_CHAPTERS: StoryChapter[] = [
             "mode": "narration",
             "who": "narrator",
             "text": "他剥了一颗，很烫，舍不得吐。"
+          },
+          {
+            "id": "fin-s3-28",
+            "kind": "line",
+            "mode": "narration",
+            "who": "narrator",
+            "text": "他想一直这样下去。"
           }
         ]
       },
@@ -900,6 +928,27 @@ export const FINALE_CHAPTERS: StoryChapter[] = [
             "text": "任务表第一行：左苏。"
           },
           {
+            "id": "fin-s5-15b",
+            "kind": "line",
+            "mode": "narration",
+            "who": "narrator",
+            "text": "“说定了。”"
+          },
+          {
+            "id": "fin-s5-15c",
+            "kind": "line",
+            "mode": "narration",
+            "who": "narrator",
+            "text": "“等我画完。”"
+          },
+          {
+            "id": "fin-s5-15d",
+            "kind": "line",
+            "mode": "narration",
+            "who": "narrator",
+            "text": "“我想走出去了。”"
+          },
+          {
             "id": "fin-s5-16",
             "kind": "line",
             "mode": "narration",
@@ -1091,6 +1140,56 @@ export const FINALE_CHAPTERS: StoryChapter[] = [
             "mode": "narration",
             "who": "narrator",
             "text": "太阳落下去之前，天上剩下的最后一段光。"
+          }
+        ]
+      },
+      {
+        "id": "fin-s7b",
+        "label": "余晖",
+        "time": "",
+        "motif": "cover",
+        "beats": [
+          {
+            "id": "fin-s7b-01",
+            "kind": "line",
+            "mode": "narration",
+            "who": "narrator",
+            "text": "墙上挂着那幅画。"
+          },
+          {
+            "id": "fin-s7b-02",
+            "kind": "line",
+            "mode": "narration",
+            "who": "narrator",
+            "text": "一扇窗，窗外是傍晚的天。"
+          },
+          {
+            "id": "fin-s7b-03",
+            "kind": "line",
+            "mode": "narration",
+            "who": "narrator",
+            "text": "右下角空着一块。"
+          },
+          {
+            "id": "fin-s7b-04",
+            "kind": "line",
+            "mode": "narration",
+            "who": "narrator",
+            "text": "光从窗口进来，走到那块空白上。"
+          },
+          {
+            "id": "fin-s7b-05",
+            "kind": "line",
+            "mode": "narration",
+            "who": "narrator",
+            "text": "停了一会儿。"
+          },
+          {
+            "id": "fin-s7b-06",
+            "kind": "line",
+            "mode": "narration",
+            "who": "narrator",
+            "text": "又走了。"
           }
         ]
       },

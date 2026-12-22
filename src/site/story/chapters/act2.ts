@@ -2728,6 +2728,20 @@ export const ACT2_CHAPTERS: StoryChapter[] = [
             "text": "说她想画一张大一点的画，等画完了就寄给他。"
           },
           {
+            "id": "a202-s7-50b",
+            "kind": "line",
+            "mode": "narration",
+            "who": "narrator",
+            "text": "说她要画一扇窗。"
+          },
+          {
+            "id": "a202-s7-50c",
+            "kind": "line",
+            "mode": "narration",
+            "who": "narrator",
+            "text": "说窗外是傍晚，因为那时候还有光。"
+          },
+          {
             "id": "a202-s7-51",
             "kind": "line",
             "mode": "narration",
@@ -3342,7 +3356,7 @@ export const ACT2_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "narration",
             "who": "narrator",
-            "text": "后来他才知道，她死于精神分裂。"
+            "text": "后来他才知道，她最后看见的东西，别人都看不见。"
           },
           {
             "id": "a203-s5-14",
@@ -3391,7 +3405,7 @@ export const ACT2_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "narration",
             "who": "narrator",
-            "text": "“因为彩加害怕她妈妈。”"
+            "text": "“因为，彩加害怕她妈妈。”"
           },
           {
             "id": "a203-s5-21",
