@@ -8,8 +8,12 @@ export type RouteName =
   | 'entry'
   | 'people'
   | 'person'
+  | 'departments'
+  | 'department'
   | 'settings'
+  | 'intro'
   | 'scene'
+  | 'play'
   | 'notfound'
 
 export interface Route {
@@ -62,10 +66,24 @@ export function parseRoute(hash: string): Route {
       return b
         ? { name: 'person', id: b, path: withQ(`/person/${b}`), query }
         : { name: 'people', path: withQ('/people'), query }
+    case 'departments':
+      return b
+        ? { name: 'department', id: b, path: withQ(`/departments/${b}`), query }
+        : { name: 'departments', path: withQ('/departments'), query }
+    case 'department':
+      return b
+        ? { name: 'department', id: b, path: withQ(`/department/${b}`), query }
+        : { name: 'departments', path: withQ('/departments'), query }
+    case 'intro':
+      return { name: 'intro', path: withQ('/intro'), query }
     case 'settings':
       return { name: 'settings', path: withQ('/settings'), query }
     case 'scene':
       return { name: 'scene', id: b ?? 'willow', path: withQ(`/scene/${b ?? 'willow'}`), query }
+    case 'play':
+      return b
+        ? { name: 'play', id: b, path: withQ(`/play/${b}`), query }
+        : { name: 'play', id: 'gate', path: withQ('/play'), query }
     default:
       return { name: 'notfound', path: withQ('/' + raw), query }
   }

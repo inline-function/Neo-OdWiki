@@ -1,6 +1,6 @@
-import { ENTRIES, getEntry } from './content'
+import { getEntry } from './content'
 import { t } from './i18n'
-import type { Route, RouteName } from './router'
+import type { Route } from './router'
 import { patchProgress, useProgress } from './store'
 import { IconSearch } from './ui'
 
@@ -21,6 +21,15 @@ export function TopStrip() {
             aria-label="Switch language"
           >
             {progress.locale === 'zh' ? 'EN' : '中文'}
+          </button>
+          <span className="ts-dim">/</span>
+          <button
+            type="button"
+            className="ts-link ts-link-music"
+            aria-pressed={progress.storyMusic}
+            onClick={() => patchProgress({ storyMusic: !progress.storyMusic })}
+          >
+            {t('音乐')}
           </button>
           <span className="ts-dim">/</span>
           <a className="ts-link" href="#/settings">
@@ -56,39 +65,6 @@ export function SiteHeader({ onSearch }: { onSearch: () => void }) {
         </button>
       </div>
     </header>
-  )
-}
-
-const TABS: { to: string; label: string; match: RouteName[] }[] = [
-  { to: '/', label: '首页', match: ['home'] },
-  { to: '/fragments', label: '碎片', match: ['fragments', 'fragment'] },
-  { to: '/entries', label: '词条', match: ['entries', 'entry'] },
-  { to: '/people', label: '人物', match: ['people', 'person'] },
-  { to: '/settings', label: '设置', match: ['settings'] },
-]
-
-export function WikiTabs({ route }: { route: Route }) {
-  return (
-    <nav className="wiki-tabs" aria-label={t('站点导航')}>
-      <div className="wiki-tabs-inner">
-        <div className="tabs-left">
-          {TABS.map((tab) => {
-            const active = tab.match.includes(route.name)
-            return (
-              <a
-                key={tab.to}
-                href={'#' + tab.to}
-                className={active ? 'wiki-tab active' : 'wiki-tab'}
-                aria-current={active ? 'page' : undefined}
-              >
-                <span className="wt-cn">{t(tab.label)}</span>
-              </a>
-            )
-          })}
-        </div>
-        <span className="tabs-path">odw.local{route.path === '/' ? '/' + t('首页') : decodeURIComponent(route.path)}</span>
-      </div>
-    </nav>
   )
 }
 
@@ -144,6 +120,16 @@ export function Sidebar({ route }: { route: Route }) {
             </a>
           </li>
           <li>
+            <a className={route.name === 'intro' ? 'side-link active' : 'side-link'} href="#/intro">
+              {t('简介')}
+            </a>
+          </li>
+          <li>
+            <a className={route.name === 'departments' || route.name === 'department' ? 'side-link active' : 'side-link'} href="#/departments">
+              {t('部门')}
+            </a>
+          </li>
+          <li>
             <a className={route.name === 'settings' ? 'side-link active' : 'side-link'} href="#/settings">
               {t('设置')}
             </a>
@@ -161,7 +147,6 @@ export function Sidebar({ route }: { route: Route }) {
                 href={`#/entries?cat=${encodeURIComponent(cat)}`}
               >
                 {t(cat)}
-                <kbd>{ENTRIES.filter((e) => e.category === cat).length}</kbd>
               </a>
             </li>
           ))}
@@ -171,7 +156,6 @@ export function Sidebar({ route }: { route: Route }) {
               href={`#/entries?cat=${encodeURIComponent('学科引论')}`}
             >
               {t('学科引论')}
-              <kbd>{ENTRIES.filter((e) => e.category === '学科引论').length}</kbd>
             </a>
             <ul className="side-sub">
               {PRIMERS.map((d) => (
@@ -214,7 +198,7 @@ export function Footer() {
               {t('回到顶部 ↑')}
             </button>
           </div>
-          <div className="footer-meta">odw.local · v0.3.1 像素重构 · Unifont 16 / Fusion Pixel 12</div>
+          <div className="footer-meta">{t('odw.local · v0.3.1 像素重构 · Unifont 16 / Fusion Pixel 12')}</div>
         </div>
       </div>
     </footer>
