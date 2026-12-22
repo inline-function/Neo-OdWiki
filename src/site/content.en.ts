@@ -4,7 +4,7 @@
 
 import type { Entry, Fragment, Person } from './content'
 
-export type FragmentText = Partial<Pick<Fragment, 'date' | 'title' | 'summary' | 'body' | 'dual' | 'tags' | 'cite'>>
+export type FragmentText = Partial<Pick<Fragment, 'date' | 'title' | 'summary' | 'body' | 'dual' | 'tags' | 'cite' | 'illustration'>>
 export type EntryText = Partial<Pick<Entry, 'title' | 'summary' | 'body'>>
 export type PersonText = Partial<Pick<Person, 'name' | 'alias' | 'role' | 'quote' | 'body'>>
 
@@ -587,7 +587,7 @@ export const EN_FRAGMENTS: Record<string, FragmentText> = {
       {
         "type": "chat",
         "speaker": "Ayaka",
-        "text": "Big bro, you're actually Teacher Goto from the group. (starstruck)"
+        "text": "Big bro! You're actually Teacher Goto from the group! (starstruck)"
       },
       {
         "type": "p",
@@ -619,7 +619,7 @@ export const EN_FRAGMENTS: Record<string, FragmentText> = {
       {
         "type": "chat",
         "speaker": "Ayaka",
-        "text": "Could you swap the illustrations in that document for mine? I drew them following the steps."
+        "text": "Um… could you swap the illustrations in that document for mine? I drew them following the steps."
       },
       {
         "type": "chat",
@@ -629,7 +629,7 @@ export const EN_FRAGMENTS: Record<string, FragmentText> = {
       {
         "type": "chat",
         "speaker": "Ayaka",
-        "text": "Do you even have to ask."
+        "text": "Do you even have to ask?"
       },
       {
         "type": "p",
@@ -652,7 +652,7 @@ export const EN_FRAGMENTS: Record<string, FragmentText> = {
       {
         "type": "chat",
         "speaker": "Ayaka",
-        "text": "I'll do a better one another day."
+        "text": "I'll do a better one another day!"
       },
       {
         "type": "chat",
@@ -697,7 +697,7 @@ export const EN_FRAGMENTS: Record<string, FragmentText> = {
       {
         "type": "chat",
         "speaker": "Ayaka",
-        "text": "Done. [image]"
+        "text": "Done! [image]"
       },
       {
         "type": "chat",
@@ -765,7 +765,7 @@ export const EN_FRAGMENTS: Record<string, FragmentText> = {
       {
         "type": "chat",
         "speaker": "Gin",
-        "text": "Bocchi-chan, I'm still under it. Looking at this lamp, I see gorgeous hallucinations."
+        "text": "Teacher, I'm still under it. Looking at this lamp, I see gorgeous hallucinations."
       },
       {
         "type": "chat",
@@ -799,7 +799,7 @@ export const EN_FRAGMENTS: Record<string, FragmentText> = {
       },
       {
         "type": "p",
-        "text": "On February 14 she mentioned that on low tolerance before she had taken 54t of dextro and passed out. A friend said she had convulsed all over, foamed at the mouth, with only faint consciousness."
+        "text": "On February 14 she mentioned that on low tolerance before she had taken 54t of DXM and passed out. A friend said she had convulsed all over, foamed at the mouth, with only faint consciousness."
       },
       {
         "type": "chat",
@@ -814,12 +814,12 @@ export const EN_FRAGMENTS: Record<string, FragmentText> = {
       {
         "type": "chat",
         "speaker": "Gin",
-        "text": "I have countless od experiences. o for a whole year. Teacher should be able to use those experiences of mine as a lot of data."
+        "text": "Teacher, I have countless od experiences. A whole year of o. You could use all of it as data."
       },
       {
         "type": "chat",
         "speaker": "Gin",
-        "text": "Thank you. Please give me the report."
+        "text": "Thank you. Could you… give me the report?"
       },
       {
         "type": "p",
@@ -827,17 +827,17 @@ export const EN_FRAGMENTS: Record<string, FragmentText> = {
       },
       {
         "type": "p",
-        "text": "At the end of the month, she spent several nights in the drugs. Thirty Yumei tablets with twelve Goodnight, plus aminophylline tablets. Hallucinations like a kaleidoscope, lines turning this way and that."
+        "text": "At the end of the month, she spent several nights in the drugs. Thirty DXM tablets with twelve AMA, plus aminophylline tablets. Hallucinations like a kaleidoscope, lines turning this way and that."
       },
       {
         "type": "chat",
         "speaker": "Goto",
-        "text": "Can't pee. That is a typical sign of deep Dissociation."
+        "text": "Can't pee. Typical sign of deep Dissociation."
       },
       {
         "type": "chat",
         "speaker": "Gin",
-        "text": "I'm still dissociating. Is something broken?"
+        "text": "Teacher, I'm still dissociating. Is something broken?"
       },
       {
         "type": "chat",
@@ -846,7 +846,7 @@ export const EN_FRAGMENTS: Record<string, FragmentText> = {
       },
       {
         "type": "p",
-        "text": "That was the last time she touched Yumei and Goodnight."
+        "text": "That was the last time she touched DXM and AMA."
       },
       {
         "type": "p",
@@ -926,7 +926,7 @@ export const EN_FRAGMENTS: Record<string, FragmentText> = {
         {
           "type": "chat",
           "speaker": "Goto",
-          "text": "Don't, don't. That would be a painful death. First do what I say. Go eat some Left-Su."
+          "text": "Don't. It would be a painful death. Eat the MgT first. Do as I say."
         },
         {
           "type": "chat",
@@ -956,7 +956,7 @@ export const EN_FRAGMENTS: Record<string, FragmentText> = {
         {
           "type": "chat",
           "speaker": "Goto",
-          "text": "Mm. Let me tell you about the last case first. One year before you."
+          "text": "Mm. Last case first. One year before you."
         },
         {
           "type": "chat",
@@ -991,12 +991,12 @@ export const EN_FRAGMENTS: Record<string, FragmentText> = {
         {
           "type": "chat",
           "speaker": "Goto",
-          "text": "Anyway, your goal is to get out of the pain."
+          "text": "Your goal is out of the pain."
         },
         {
           "type": "chat",
           "speaker": "Goto",
-          "text": "What someone taught you to take was the extraction point \"Death\". That is the path without cognition."
+          "text": "What someone taught you was the extraction point \"Death\". That isn't cognition."
         },
         {
           "type": "chat",
@@ -1006,7 +1006,7 @@ export const EN_FRAGMENTS: Record<string, FragmentText> = {
         {
           "type": "chat",
           "speaker": "Goto",
-          "text": "Know your own goal!"
+          "text": "Know your own goal."
         },
         {
           "type": "p",
@@ -1049,17 +1049,17 @@ export const EN_FRAGMENTS: Record<string, FragmentText> = {
         {
           "type": "chat",
           "speaker": "Ayaka",
-          "text": "I never make it out of bed."
+          "text": "Every time I can't hold out until I get out of bed…"
         },
         {
           "type": "chat",
           "speaker": "Goto",
-          "text": "That abyss, is it a black void?"
+          "text": "That abyss. Is it a black void?"
         },
         {
           "type": "chat",
           "speaker": "Ayaka",
-          "text": "Yes."
+          "text": "Yeah."
         },
         {
           "type": "p",
@@ -1087,7 +1087,7 @@ export const EN_FRAGMENTS: Record<string, FragmentText> = {
         {
           "type": "chat",
           "speaker": "Goto",
-          "text": "No. I really should ask about intent before answering questions."
+          "text": "No. Ask intent before answering."
         },
         {
           "type": "chat",
@@ -1097,7 +1097,7 @@ export const EN_FRAGMENTS: Record<string, FragmentText> = {
         {
           "type": "chat",
           "speaker": "Ayaka",
-          "text": "Tell me quickly."
+          "text": "Come on, tell me."
         },
         {
           "type": "chat",
@@ -1107,17 +1107,17 @@ export const EN_FRAGMENTS: Record<string, FragmentText> = {
         {
           "type": "chat",
           "speaker": "Ayaka",
-          "text": "You didn't do anything wrong. Don't put that on yourself."
+          "text": "You didn't do anything wrong. Don't go carrying it, okay?"
         },
         {
           "type": "chat",
           "speaker": "Ayaka",
-          "text": "It's fine. Nobody will know you told me."
+          "text": "It's fine. Nobody will know it was you who taught me."
         },
         {
           "type": "chat",
           "speaker": "Goto",
-          "text": "Quetiapine plus alcohol, that was just a joke. Something I said on Twitter; I don't even remember it clearly myself."
+          "text": "Quetiapine plus alcohol was a joke. Said it on Twitter; I don't even remember."
         },
         {
           "type": "chat",
@@ -1150,36 +1150,36 @@ export const EN_FRAGMENTS: Record<string, FragmentText> = {
         {
           "type": "chat",
           "speaker": "Gin",
-          "text": "Okay. I won't take quetiapine anymore."
+          "text": "Okay… I won't take quetiapine anymore."
         },
         {
           "type": "chat",
           "speaker": "Goto",
-          "text": "Yumei, Goodnight, aminophylline—don't keep any of those either. Taking them during recovery is like filling a hole while you dig it."
+          "text": "DXM, AMA, aminophylline—don't keep any of those either. Taking them during recovery is like filling a hole while you dig it."
         },
         {
           "type": "chat",
           "speaker": "Gin",
-          "text": "Okay. Throwing them all out."
+          "text": "Okay… throwing them all out."
         },
         {
           "type": "chat",
           "speaker": "Goto",
-          "text": "Don't get greedy with the Left-Su. Whatever the task says in grams, that's how many grams. Past the line is sensory overload. Look, overload. Two words with an unsettling shape."
+          "text": "Don't get greedy with MgT. Whatever the task says in grams. Past the line is sensory overload. Look. Overload. Two words with an unsettling shape."
         },
         {
           "type": "chat",
           "speaker": "Gin",
-          "text": "True."
+          "text": "True…"
         },
         {
           "type": "p",
-          "text": "From that day, the dissociatives on her list came down one by one. Only three things were left: Left-Su, theanine, sertraline."
+          "text": "From that day, the dissociatives on her list came down one by one. Only three things were left: MgT, theanine, sertraline."
         },
         {
           "type": "chat",
           "speaker": "Goto",
-          "text": "I need you to buy sliced cheese. Mozzarella would be better."
+          "text": "Buy sliced cheese. Mozzarella is better."
         },
         {
           "type": "chat",
@@ -1204,7 +1204,7 @@ export const EN_FRAGMENTS: Record<string, FragmentText> = {
         {
           "type": "chat",
           "speaker": "Gin",
-          "text": "I'm 167 cm and weigh 48 kg."
+          "text": "Teacher, I'm 167 cm and weigh 48 kg."
         },
         {
           "type": "p",
@@ -1218,12 +1218,12 @@ export const EN_FRAGMENTS: Record<string, FragmentText> = {
         {
           "type": "chat",
           "speaker": "Gin",
-          "text": "Done. I like it."
+          "text": "Teacher, done. I like it."
         },
         {
           "type": "chat",
           "speaker": "Goto",
-          "text": "I was worried you wouldn't like the taste ()."
+          "text": "Was worried you wouldn't like the taste ()."
         },
         {
           "type": "p",
@@ -1232,7 +1232,7 @@ export const EN_FRAGMENTS: Record<string, FragmentText> = {
         {
           "type": "chat",
           "speaker": "Goto",
-          "text": "It's all just pain anyway. You might as well try… chili."
+          "text": "It's all just pain anyway. Try chili."
         },
         {
           "type": "chat",
@@ -1261,7 +1261,7 @@ export const EN_FRAGMENTS: Record<string, FragmentText> = {
         {
           "type": "chat",
           "speaker": "Goto",
-          "text": "Then switch to bird's eye chili…"
+          "text": "Then switch to bird's eye chili."
         },
         {
           "type": "p",
@@ -1274,12 +1274,12 @@ export const EN_FRAGMENTS: Record<string, FragmentText> = {
         {
           "type": "chat",
           "speaker": "Gin",
-          "text": "I fell asleep."
+          "text": "Teacher, I fell asleep."
         },
         {
           "type": "chat",
           "speaker": "Goto",
-          "text": "I just fell asleep too. Take it now."
+          "text": "Teacher, I had a weird dream. Woke up with a strange helpless, scared feeling."
         },
         {
           "type": "chat",
@@ -1288,7 +1288,7 @@ export const EN_FRAGMENTS: Record<string, FragmentText> = {
         },
         {
           "type": "p",
-          "text": "At noon, the first combo went down: 2t sertraline, 3g Left-Su, 3g theanine."
+          "text": "At noon, the first combo went down: 2t sertraline, 3g MgT, 3g theanine."
         },
         {
           "type": "chat",
@@ -1303,12 +1303,12 @@ export const EN_FRAGMENTS: Record<string, FragmentText> = {
         {
           "type": "chat",
           "speaker": "Gin",
-          "text": "Hahaha, Teacher is so cute. I'm going out for a walk."
+          "text": "Teacher is so cute… I'm going out for a walk."
         },
         {
           "type": "chat",
           "speaker": "Goto",
-          "text": "Sure."
+          "text": "Fine."
         },
         {
           "type": "p",
@@ -1321,17 +1321,17 @@ export const EN_FRAGMENTS: Record<string, FragmentText> = {
         },
         {
           "type": "p",
-          "text": "Two days later, the Left-Su and theanine arrived."
+          "text": "Two days later, the MgT and theanine arrived."
         },
         {
           "type": "chat",
           "speaker": "Gin",
-          "text": "I bought it, Teacher. It'll arrive in a couple of days. I should be the one thanking Teacher; you've been taking care of me all along."
+          "text": "I bought it, Teacher. It'll arrive in a couple of days. I should be the one thanking Teacher… you've been taking care of me all along."
         },
         {
           "type": "chat",
           "speaker": "Gin",
-          "text": "I like Bocchi-chan the most."
+          "text": "I like Teacher the most."
         }
       ],
       "tags": [
@@ -1346,11 +1346,11 @@ export const EN_FRAGMENTS: Record<string, FragmentText> = {
   "f18": {
     "date": "2024.04 — early May",
       "title": "Savior Bocchi",
-      "summary": "Yumei, Goodnight, Left-Su. One spring, that cycle ran four times.",
+      "summary": "DXM, AMA, MgT. One spring, that cycle ran four times.",
       "body": [
         {
           "type": "p",
-          "text": "April. In their chat window, the drugs all had nicknames. Dextromethorphan was Yumei. Amantadine was Goodnight."
+          "text": "April. In their chat window, the drugs all had nicknames. Dextromethorphan went by DXM. Amantadine went by AMA."
         },
         {
           "type": "chat",
@@ -1360,7 +1360,7 @@ export const EN_FRAGMENTS: Record<string, FragmentText> = {
         {
           "type": "chat",
           "speaker": "Ayaka",
-          "text": "No money, meow. All my money went to Yumei."
+          "text": "No money, meow. All my money went to DXM."
         },
         {
           "type": "chat",
@@ -1370,7 +1370,7 @@ export const EN_FRAGMENTS: Record<string, FragmentText> = {
         {
           "type": "chat",
           "speaker": "Ayaka",
-          "text": "Enough. Whatever was left after buying Yumei went to paint."
+          "text": "Enough. Whatever was left after buying DXM went to paint."
         },
         {
           "type": "p",
@@ -1398,7 +1398,7 @@ export const EN_FRAGMENTS: Record<string, FragmentText> = {
         {
           "type": "chat",
           "speaker": "Goto",
-          "text": "Depersonalization. It keeps you from seeing your own mistakes. Dextromethorphan will keep you confused forever."
+          "text": "Depersonalization. It keeps you from seeing your own mistakes. DXM will keep you confused forever."
         },
         {
           "type": "chat",
@@ -1408,17 +1408,17 @@ export const EN_FRAGMENTS: Record<string, FragmentText> = {
         {
           "type": "chat",
           "speaker": "Ayaka",
-          "text": "It'll be fine once I take the Left-Su, right?"
+          "text": "It'll be fine once I take the MgT, right?"
         },
         {
           "type": "chat",
           "speaker": "Goto",
-          "text": "Yes. That's all I can hope for too."
+          "text": "Yes. All I can do is hope."
         },
         {
           "type": "chat",
           "speaker": "Ayaka",
-          "text": "Don't say it like I'm beyond saving. Though I guess I am."
+          "text": "Don't make me sound like there's no saving me! Though I guess I am."
         },
         {
           "type": "chat",
@@ -1432,7 +1432,7 @@ export const EN_FRAGMENTS: Record<string, FragmentText> = {
         {
           "type": "chat",
           "speaker": "Goto",
-          "text": "Cognition and perception are two different things."
+          "text": "Cognition and perception. Two different things."
         },
         {
           "type": "chat",
@@ -1471,7 +1471,7 @@ export const EN_FRAGMENTS: Record<string, FragmentText> = {
         {
           "type": "chat",
           "speaker": "Ayaka",
-          "text": "Doctor, Goodnight says it tastes better than Yumei. What do you think?"
+          "text": "Doctor, AMA says it tastes better than DXM. What do you think?"
         },
         {
           "type": "chat",
@@ -1489,17 +1489,17 @@ export const EN_FRAGMENTS: Record<string, FragmentText> = {
         {
           "type": "chat",
           "speaker": "Ayaka",
-          "text": "I haven't slept properly for days. Every time I only pass out when I'm dead tired."
+          "text": "I haven't slept for days. Every time I only pass out when I'm dead tired."
         },
         {
           "type": "chat",
           "speaker": "Ayaka",
-          "text": "60t Yumei report: headache, nausea… emotional numbness."
+          "text": "60t DXM report: headache, nausea… emotional numbness."
         },
         {
           "type": "chat",
           "speaker": "Goto",
-          "text": "Emotional numbness is depersonalization, caused by Yumei."
+          "text": "Emotional numbness is depersonalization, caused by DXM."
         },
         {
           "type": "chat",
@@ -1576,7 +1576,7 @@ export const EN_FRAGMENTS: Record<string, FragmentText> = {
         {
           "type": "chat",
           "speaker": "Goto",
-          "text": "Memories are being processed. What comes out is what can get better."
+          "text": "Memories are being processed. What comes out can heal."
         },
         {
           "type": "p",
@@ -1585,7 +1585,7 @@ export const EN_FRAGMENTS: Record<string, FragmentText> = {
         {
           "type": "chat",
           "speaker": "Gin",
-          "text": "Like a wholeness trial card. Three days later, straight back to the original form."
+          "text": "Like a wholeness trial card. Three days later, straight back to the original form…"
         },
         {
           "type": "p",
@@ -1614,7 +1614,7 @@ export const EN_FRAGMENTS: Record<string, FragmentText> = {
         {
           "type": "chat",
           "speaker": "Goto",
-          "text": "Interoception is recovering. That's a good thing."
+          "text": "Interoception is recovering. Good."
         },
         {
           "type": "p",
@@ -1632,12 +1632,12 @@ export const EN_FRAGMENTS: Record<string, FragmentText> = {
         {
           "type": "chat",
           "speaker": "Goto",
-          "text": "Say again, in the waking world, what you said to me in the dream."
+          "text": "What you said to me in the dream. Say it again now."
         },
         {
           "type": "chat",
           "speaker": "Gin",
-          "text": "I don't remember what I said in the dream."
+          "text": "What I said in the dream… I don't remember."
         },
         {
           "type": "chat",
@@ -1652,12 +1652,12 @@ export const EN_FRAGMENTS: Record<string, FragmentText> = {
         {
           "type": "chat",
           "speaker": "Goto",
-          "text": "Maybe you're recognizing that this is an unfamiliar place."
+          "text": "Maybe you're recognizing it: this is an unfamiliar place."
         },
         {
           "type": "chat",
           "speaker": "Gin",
-          "text": "Teacher, I don't find it unfamiliar. This room, and how I look too."
+          "text": "Teacher, I don't find it unfamiliar. This room, and how I look too…"
         },
         {
           "type": "p",
@@ -1666,7 +1666,7 @@ export const EN_FRAGMENTS: Record<string, FragmentText> = {
         {
           "type": "chat",
           "speaker": "Gin",
-          "text": "I've been drinking Left-Su for so long, and it still hasn't helped…? At least the depression and anxiety are lighter. But not enough."
+          "text": "I've been drinking MgT for so long, and it still hasn't helped…? At least the depression and anxiety are lighter. But not enough."
         },
         {
           "type": "chat",
@@ -1704,7 +1704,7 @@ export const EN_FRAGMENTS: Record<string, FragmentText> = {
         {
           "type": "chat",
           "speaker": "Goto",
-          "text": "But don't curse them. Wrong is wrong, selling is selling. Still, look at how they were pushed to this point. Kicked out by family, treated as a problem by school, looked at as dirty by society. The choice is wrong, but what pushed them until this was the only choice is wrong even worse."
+          "text": "Don't curse them. Wrong is wrong, selling is selling. But look at how they were pushed here. Kicked out by family, treated as a problem by school, looked at as dirty. The choice is wrong. What pushed them until it was the only choice is worse."
         },
         {
           "type": "chat",
@@ -1740,7 +1740,7 @@ export const EN_FRAGMENTS: Record<string, FragmentText> = {
         {
           "type": "chat",
           "speaker": "Gin",
-          "text": "Teacher, my friend's Left-Su and theanine arrived. I told her to take 3g Left-Su, 3g theanine, 2t sertraline."
+          "text": "Teacher, my friend's MgT and theanine arrived. I told her to take 3g MgT, 3g theanine, 2t sertraline."
         },
         {
           "type": "chat",
@@ -1750,7 +1750,7 @@ export const EN_FRAGMENTS: Record<string, FragmentText> = {
         {
           "type": "chat",
           "speaker": "Goto",
-          "text": "Think, how long has she been taking Left-Su so far?"
+          "text": "Think. How long has she been on MgT now?"
         },
         {
           "type": "chat",
@@ -1770,7 +1770,7 @@ export const EN_FRAGMENTS: Record<string, FragmentText> = {
         {
           "type": "chat",
           "speaker": "Goto",
-          "text": "I'd guess his current situation isn't good either."
+          "text": "I'd guess his situation isn't good either."
         },
         {
           "type": "chat",
@@ -1818,7 +1818,7 @@ export const EN_FRAGMENTS: Record<string, FragmentText> = {
         {
           "type": "chat",
           "speaker": "Gin",
-          "text": "I'm going to buy two more jars of Left-Su."
+          "text": "I'm going to buy two more jars of MgT."
         }
       ],
       "tags": [
@@ -1895,7 +1895,7 @@ export const EN_FRAGMENTS: Record<string, FragmentText> = {
         {
           "type": "chat",
           "speaker": "Gin",
-          "text": "Teacher, can that wonderful morning come once more? Can I raise the Left-Su to ten grams? I want to grab that morning."
+          "text": "Teacher, can that wonderful morning come once more? Can I raise the MgT to ten grams? I want to grab that morning."
         },
         {
           "type": "chat",
@@ -1950,7 +1950,7 @@ export const EN_FRAGMENTS: Record<string, FragmentText> = {
         {
           "type": "chat",
           "speaker": "Goto",
-          "text": "Not about you. All my effort has been for nothing. I'm a total fucking waste."
+          "text": "Not about you. All my effort, wasted. I'm a fucking waste."
         },
         {
           "type": "chat",
@@ -1965,12 +1965,12 @@ export const EN_FRAGMENTS: Record<string, FragmentText> = {
         {
           "type": "chat",
           "speaker": "Goto",
-          "text": "Then let's run it as an experiment. Whether you cross that line on the task, you guard it yourself. At every step, report how you feel."
+          "text": "Then we run it as an experiment. The task line is yours to hold. Every step, report how you feel."
         },
         {
           "type": "chat",
           "speaker": "Gin",
-          "text": "Okay!"
+          "text": "Okay! I'll listen to Teacher!"
         },
         {
           "type": "chat",
@@ -1990,7 +1990,7 @@ export const EN_FRAGMENTS: Record<string, FragmentText> = {
         {
           "type": "chat",
           "speaker": "Gin",
-          "text": "That Afterglow was like God giving Teacher Bocchi the only blessing."
+          "text": "That Afterglow was like God giving Teacher the only blessing."
         },
         {
           "type": "chat",
@@ -2021,6 +2021,10 @@ export const EN_FRAGMENTS: Record<string, FragmentText> = {
     "date": "Late May — early summer 2024",
       "title": "Bugs",
       "summary": "A swarm of colorful bugs, lying on the wall, one pressed against the next. Very bright colors.",
+      "illustration": {
+        "src": "/media/story/inserts/ayaka-bugs.png",
+        "alt": "Ayaka's painting: a swarm of colorful bugs crawling across the wall, pressed one against the next, very bright colors."
+      },
       "body": [
         {
           "type": "p",
@@ -2099,7 +2103,7 @@ export const EN_FRAGMENTS: Record<string, FragmentText> = {
         {
           "type": "chat",
           "speaker": "Ayaka",
-          "text": "Why don't I feel anything yet."
+          "text": "Why don't I feel anything yet?"
         },
         {
           "type": "chat",
@@ -2135,7 +2139,7 @@ export const EN_FRAGMENTS: Record<string, FragmentText> = {
         {
           "type": "chat",
           "speaker": "Ayaka",
-          "text": "Read your Fifth Plateau. I feel it. Like seeing from a god's point of view."
+          "text": "Read your Fifth Plateau. I… feel it. Like seeing from a god's point of view."
         },
         {
           "type": "p",
@@ -2181,16 +2185,16 @@ export const EN_FRAGMENTS: Record<string, FragmentText> = {
         {
           "type": "chat",
           "speaker": "Gin",
-          "text": "Going crazy while walking, so thrilling. Bocchi-chan, your songs are so hype."
+          "text": "Going a little crazy while walking—like my whole body got lighter. Teacher, your songs are so good."
         },
         {
           "type": "chat",
           "speaker": "Gin",
-          "text": "Feels so good. Feels like my body isn't mine."
+          "text": "Feels so good… feels like my body isn't mine."
         },
         {
           "type": "p",
-          "text": "That night she had at least eight grams of Left-Su, three grams of theanine, a bowl of spicy dry pot, half a bottle of Qiangshuang."
+          "text": "That night she had at least eight grams of MgT, three grams of theanine, a bowl of spicy dry pot, half a bottle of Qiangshuang."
         },
         {
           "type": "p",
@@ -2198,7 +2202,7 @@ export const EN_FRAGMENTS: Record<string, FragmentText> = {
         },
         {
           "type": "p",
-          "text": "That night the Left-Su went over the line. The streetlight had a shape; strands fell from the lamp one by one, and did not go out when they hit the ground. The wind brushed the back of her hand like someone stroking it again and again; the wind had a shape, sweeping past, and she could feel it taking away from her skin. Footsteps sounded like someone else's. She could hear her own heartbeat, too loud; she turned the music up to the max to press it down, and the music wasn't coming from the earbuds—it was singing against the inside of her ear. The spicy dry pot was clear; spice is pain, and the pain was bright. Whether the wall was soft or hard, she touched it three times and all three times were different, each one too clear."
+          "text": "That night the MgT went over the line. The streetlight had a shape; strands fell from the lamp one by one, and did not go out when they hit the ground. The wind brushed the back of her hand like someone stroking it again and again; the wind had a shape, sweeping past, and she could feel it taking away from her skin. Footsteps sounded like someone else's. She could hear her own heartbeat, too loud; she turned the music up to the max to press it down, and the music wasn't coming from the earbuds—it was singing against the inside of her ear. The spicy dry pot was clear; spice is pain, and the pain was bright. Whether the wall was soft or hard, she touched it three times and all three times were different, each one too clear."
         },
         {
           "type": "chat",
@@ -2208,7 +2212,7 @@ export const EN_FRAGMENTS: Record<string, FragmentText> = {
         {
           "type": "chat",
           "speaker": "Gin",
-          "text": "I feel like I'm about to hit Afterglow. Like it's right in front of me."
+          "text": "Teacher, I feel like I'm about to hit Afterglow. Like it's right in front of me… close enough to touch."
         },
         {
           "type": "chat",
@@ -2222,7 +2226,7 @@ export const EN_FRAGMENTS: Record<string, FragmentText> = {
         },
         {
           "type": "p",
-          "text": "What he gave her was the same few things: five grams of Left-Su, fifteen grams of mozzarella cheese."
+          "text": "What he gave her was the same few things: five grams of MgT, fifteen grams of mozzarella cheese."
         },
         {
           "type": "p",
@@ -2231,12 +2235,12 @@ export const EN_FRAGMENTS: Record<string, FragmentText> = {
         {
           "type": "chat",
           "speaker": "Gin",
-          "text": "Teacher, in the winter I saw a family eating together. Warm atmosphere. Felt very happy, very joyful."
+          "text": "Teacher, in the winter I saw a family eating together. Warm atmosphere… I felt very happy, very joyful."
         },
         {
           "type": "chat",
           "speaker": "Goto",
-          "text": "Huh? Holy shit? Keep going!"
+          "text": "What? Holy shit? Keep going."
         },
         {
           "type": "p",
@@ -2249,17 +2253,17 @@ export const EN_FRAGMENTS: Record<string, FragmentText> = {
         },
         {
           "type": "p",
-          "text": "After daybreak, she said she'd taken too much Left-Su."
+          "text": "After daybreak, she said she'd taken too much MgT."
         },
         {
           "type": "chat",
           "speaker": "Gin",
-          "text": "Teacher, can we do a voice call?"
+          "text": "Teacher… can we do a voice call?"
         },
         {
           "type": "chat",
           "speaker": "Gin",
-          "text": "My body is shaking, maybe a bit of a seizure. I think I took too much Left-Su. Sensation comes and goes."
+          "text": "My body is shaking, maybe a bit of a seizure. I think I took too much MgT. Sensation comes and goes."
         },
         {
           "type": "p",
@@ -2277,7 +2281,7 @@ export const EN_FRAGMENTS: Record<string, FragmentText> = {
         {
           "type": "chat",
           "speaker": "Goto",
-          "text": "Normal. So don't stop. Follow the task."
+          "text": "Normal. Don't stop. Follow the task."
         },
         {
           "type": "p",
@@ -2306,7 +2310,7 @@ export const EN_FRAGMENTS: Record<string, FragmentText> = {
         {
           "type": "chat",
           "speaker": "Goto",
-          "text": "Bad memories coming out is them being cleared. Once cleared it'll be fine. Keep the dose to the task. Don't stop."
+          "text": "Bad memories coming out is them being cleared. Once cleared it'll be fine. Dose stays on the task. Don't stop."
         },
         {
           "type": "chat",
@@ -2329,7 +2333,7 @@ export const EN_FRAGMENTS: Record<string, FragmentText> = {
         {
           "type": "chat",
           "speaker": "Gin",
-          "text": "I lie down and hear my own heartbeat. I count it. Up to nine hundred something."
+          "text": "I lie down and hear my own heartbeat. I count it. Past nine hundred… still counting."
         },
         {
           "type": "chat",
@@ -2373,7 +2377,7 @@ export const EN_FRAGMENTS: Record<string, FragmentText> = {
         {
           "type": "chat",
           "speaker": "Gin",
-          "text": "Then how do you hold on?"
+          "text": "Then how does Teacher hold on?"
         },
         {
           "type": "chat",
@@ -2476,7 +2480,7 @@ export const EN_FRAGMENTS: Record<string, FragmentText> = {
         {
           "type": "chat",
           "speaker": "Goto",
-          "text": "…Not yet."
+          "text": "Not yet."
         },
         {
           "type": "chat",
@@ -2496,7 +2500,7 @@ export const EN_FRAGMENTS: Record<string, FragmentText> = {
         {
           "type": "chat",
           "speaker": "Gin",
-          "text": "Okay."
+          "text": "Okay… I've written it all down, Teacher."
         },
         {
           "type": "p",
@@ -2514,7 +2518,7 @@ export const EN_FRAGMENTS: Record<string, FragmentText> = {
         {
           "type": "chat",
           "speaker": "Gin",
-          "text": "Teacher, I suddenly realized lots of people care about me. So happy."
+          "text": "Teacher, I suddenly realized lots of people care about me… So happy."
         },
         {
           "type": "p",
@@ -2553,7 +2557,7 @@ export const EN_FRAGMENTS: Record<string, FragmentText> = {
         {
           "type": "chat",
           "speaker": "Goto",
-          "text": "Interoception and exteroception are connecting. Few people get this far."
+          "text": "Interoception and exteroception connecting. Few get this far."
         },
         {
           "type": "chat",
@@ -2595,11 +2599,11 @@ export const EN_FRAGMENTS: Record<string, FragmentText> = {
         {
           "type": "chat",
           "speaker": "Group Member",
-          "text": "Could she die? The Left-Su and theanine in her cabinet are both gone. Did she take all of it? What happens if she took too much? I'm worried out of my mind."
+          "text": "Could she die? The MgT and theanine in her cabinet are both gone. Did she take all of it? What happens if she took too much? I'm worried out of my mind."
         },
         {
           "type": "p",
-          "text": "How many grams in a spoon of Left-Su, how many grams in two jars—he could work it out. He worked it out once, then again. None of the numbers could tell him where she was."
+          "text": "How many grams in a spoon of MgT, how many grams in two jars—he could work it out. He worked it out once, then again. None of the numbers could tell him where she was."
         },
         {
           "type": "p",
@@ -2706,7 +2710,7 @@ export const EN_FRAGMENTS: Record<string, FragmentText> = {
         {
           "type": "chat",
           "speaker": "Goto",
-          "text": "No. Not you. The next case is definitely not you. Not even as a typical case could it be your turn."
+          "text": "No. Not you. The next case will definitely not be you. Not even as a typical case."
         },
         {
           "type": "p",
@@ -2715,27 +2719,27 @@ export const EN_FRAGMENTS: Record<string, FragmentText> = {
         {
           "type": "chat",
           "speaker": "Goto",
-          "text": "You got messed up a long time ago. You should have been scared a long time ago. Look at Recovery Techniques yourself and see what your cause is."
+          "text": "You got messed up long ago. You should have been scared long ago. Read Recovery Techniques. What's your cause?"
         },
         {
           "type": "chat",
           "speaker": "Ayaka",
-          "text": "Don't tear me down. I don't want to remake yet."
+          "text": "Don't tear me down, okay? I don't want to remake yet."
         },
         {
           "type": "chat",
           "speaker": "Goto",
-          "text": "The more I think, the angrier I get. Do you fucking know why. Right, you fucking know everything."
+          "text": "The more I think, the angrier I get. Do you fucking know why? Right, you fucking know everything."
         },
         {
           "type": "chat",
           "speaker": "Ayaka",
-          "text": "Why. I really don't know."
+          "text": "Why? I really don't know."
         },
         {
           "type": "chat",
           "speaker": "Goto",
-          "text": "I'm such a fucking waste. It's all my fault."
+          "text": "I'm a fucking waste. All my fault."
         },
         {
           "type": "chat",
@@ -2750,7 +2754,7 @@ export const EN_FRAGMENTS: Record<string, FragmentText> = {
         {
           "type": "chat",
           "speaker": "Ayaka",
-          "text": "Mm."
+          "text": "Mm…"
         },
         {
           "type": "chat",
@@ -2784,7 +2788,7 @@ export const EN_FRAGMENTS: Record<string, FragmentText> = {
         {
           "type": "chat",
           "speaker": "Ayaka",
-          "text": "Sorry, Bocchi. Am I stupid? Am I awful?"
+          "text": "Sorry, Bocchi… am I stupid? Am I awful?"
         },
         {
           "type": "chat",
@@ -2807,7 +2811,7 @@ export const EN_FRAGMENTS: Record<string, FragmentText> = {
         {
           "type": "chat",
           "speaker": "Ayaka",
-          "text": "I've decided. Starting today I'll take my medicine properly and never od again. I want to walk out."
+          "text": "I've decided! Starting today I'll take my medicine properly and never od again. I want to walk out."
         },
         {
           "type": "chat",
@@ -2826,7 +2830,7 @@ export const EN_FRAGMENTS: Record<string, FragmentText> = {
         {
           "type": "chat",
           "speaker": "Ayaka",
-          "text": "I o'd 2t Goodnight and 48 Yumei and slept for a long time. When I woke up, I felt whole. Thinking of old things, very happy."
+          "text": "I o'd 2t AMA and 48 DXM and slept for a long time. When I woke up, I felt whole! Thinking of old things, so happy."
         },
         {
           "type": "chat",
@@ -3223,11 +3227,11 @@ export const EN_ENTRIES: Record<string, EntryText> = {
   },
   "e-dxm": {
     "title": "Dextromethorphan",
-    "summary": "One of the most common cough ingredients in pharmacies; the scene calls it Yumei.",
+    "summary": "One of the most common cough ingredients in pharmacies; the scene calls it DXM.",
     "body": [
       {
         "type": "p",
-        "text": "Dextromethorphan is a common cough ingredient in pharmacies. People in the scene call it \"Yumei\". Its structure mirrors morphine; it is a dextrorotatory opioid, carrying a little of the opioid's anesthesia and euphoria. Its main action is at the other end: antagonizing NMDA receptors, causing Dissociation. It does not act directly itself; it has to be metabolized in the liver before it becomes the molecule that does the work."
+        "text": "Dextromethorphan is a common cough ingredient in pharmacies. In the scene, it's simply DXM. Its structure mirrors morphine; it is a dextrorotatory opioid, carrying a little of the opioid's anesthesia and euphoria. Its main action is at the other end: antagonizing NMDA receptors, causing Dissociation. It does not act directly itself; it has to be metabolized in the liver before it becomes the molecule that does the work."
       },
       {
         "type": "p",
@@ -3241,11 +3245,11 @@ export const EN_ENTRIES: Record<string, EntryText> = {
   },
   "e-amantadine": {
     "title": "Amantadine",
-    "summary": "A drug first used against viruses and for Parkinson's; the scene calls it Goodnight.",
+    "summary": "A drug first used against viruses and for Parkinson's; the scene calls it AMA.",
     "body": [
       {
         "type": "p",
-        "text": "Amantadine was first an antiviral, later used for Parkinson's too. People in the scene call it \"Goodnight\". It touches several pathways at once: it antagonizes NMDA receptors and also affects dopamine and the cholinergic system — so it can both make a person dissociate and push them into Delirium. The old wiki listed it under both \"five major dissociatives\" and \"common deliriants\"."
+        "text": "Amantadine was first an antiviral, later used for Parkinson's too. In the scene, it's simply AMA. It touches several pathways at once: it antagonizes NMDA receptors and also affects dopamine and the cholinergic system — so it can both make a person dissociate and push them into Delirium. The old wiki listed it under both \"five major dissociatives\" and \"common deliriants\"."
       },
       {
         "type": "p",

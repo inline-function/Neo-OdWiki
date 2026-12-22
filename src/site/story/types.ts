@@ -52,12 +52,48 @@ export type StoryMotif =
   | 'ayaka-living'
   | 'home-dusk'
   | 'ayaka-empty'
+  | 'apartment-night'
+  | 'chat-dawn'
+  | 'chat-glitch-night'
+  | 'goto-desk-day'
+  | 'goto-desk-dawn'
+  | 'report-night'
+  | 'ayaka-chat-dawn'
+  | 'ayaka-rain'
+  | 'ayaka-gaming-night'
+  | 'hotel-night'
+  | 'clinic-night'
+  | 'river-bottom'
+  | 'river-dusk'
 
-export type StoryFilter = 'dissociation' | 'anti' | 'delirium' | 'psychedelic'
+export type StoryFilter = 'dissociation' | 'anti' | 'delirium' | 'psychedelic' | 'unstable'
 
 export type StoryEmote = 'question' | 'exclaim' | 'dots' | 'heart'
 
 export type StoryTextEffect = 'shake-red' | 'glitch' | 'big'
+
+export type StoryInsertLayout = 'task' | 'report' | 'note' | 'message' | 'book' | 'photo' | 'post' | 'doc' | 'drawing'
+
+export type StoryInsertLineStyle = 'title' | 'meta' | 'item' | 'note' | 'signature' | 'caption' | 'blank'
+
+export interface StoryInsertLine {
+  id: string
+  text: string
+  style?: StoryInsertLineStyle
+  at?: string
+  strikeAt?: string
+}
+
+export interface StoryInsert {
+  id: string
+  layout: StoryInsertLayout
+  from: string
+  to: string
+  art?: string
+  alt?: string
+  kicker?: string
+  lines?: StoryInsertLine[]
+}
 
 export type StoryFlags = Record<string, string | number | boolean>
 
@@ -129,6 +165,7 @@ export interface StoryScene {
   cast?: StorySpeaker[]
   mood?: Partial<Record<StorySpeaker, string>>
   filter?: StoryFilter
+  inserts?: StoryInsert[]
   beats: StoryBeat[]
 }
 

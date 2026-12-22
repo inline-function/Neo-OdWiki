@@ -5,9 +5,16 @@
 // 新增章节：在 EN_STORY_CHAPTERS 下加一个与 chapter.id 同名的条目；
 // 场景用 scene.id 作 key，台词用 beat.id 作 key。
 
+export interface StorySceneInsertEn {
+  alt?: string
+  kicker?: string
+  lines?: Record<string, string>
+}
+
 export interface StorySceneEn {
   label?: string
   time?: string
+  inserts?: Record<string, StorySceneInsertEn>
 }
 
 export interface StoryBeatEn {
@@ -79,7 +86,7 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "She was wearing only a T-shirt."
       },
       "p03": {
-        "text": "The night before, she had been playing Dark Souls."
+        "text": "The night before, she had been playing a difficult game."
       },
       "p04": {
         "text": "The day before that, she sent a drawing: a window, and beyond it the evening sky, the clouds lit bright."
@@ -169,7 +176,7 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "Teacher, are you okay?"
       },
       "a100-s1-03": {
-        "text": "You haven't replied to me all day."
+        "text": "You haven't replied to me all day…"
       },
       "a100-s1-04": {
         "text": "He stared at those few lines for a long time."
@@ -184,16 +191,16 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "He typed one line:"
       },
       "a100-s1-08": {
-        "text": "Starting today, Anti-Dissociation. Take Left-Su (magnesium L-threonate) on schedule. Don't stop."
+        "text": "Starting today, Anti-Dissociation. Take MgT (magnesium L-threonate) on schedule. Don't stop."
       },
       "a100-s1-09": {
         "text": "The reply came fast."
       },
       "a100-s1-10": {
-        "text": "Okay."
+        "text": "Okay… I've written it down. Thank you, Teacher."
       },
       "a100-s1-11": {
-        "text": "I'm your assistant, Teacher."
+        "text": "Teacher, I'm your assistant."
       },
       "a100-s1-12": {
         "text": "I'll listen to you."
@@ -205,7 +212,7 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "Two months earlier. One thirty in the morning."
       },
       "a100-s2-02": {
-        "text": "Teacher, is there a way to die without being conscious of it?"
+        "text": "Teacher, is there a way… to die without being conscious of it?"
       },
       "a100-s2-03": {
         "text": "I've already failed at suicide seven times."
@@ -217,7 +224,7 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "After I take them I sleep fourteen hours a day."
       },
       "a100-s2-06": {
-        "text": "It did stabilize me. Stable like the dead."
+        "text": "It did stabilize me… stable like the dead."
       },
       "a100-s2-07": {
         "text": "The doctor asked if I wanted to hurt anyone."
@@ -247,34 +254,34 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "All they know is making you stable."
       },
       "a100-s2-16": {
-        "text": "Then does Teacher have a way."
+        "text": "Then does Teacher have a way?"
       },
       "a100-s2-17": {
-        "text": "Teacher, please. Can you tell me the best way? I'll give you anything you want."
+        "text": "Teacher, please… can you tell me the best way? I'll give you anything."
       },
       "a100-s2-18": {
-        "text": "Eat something first."
+        "text": "Eat something first. Then we talk."
       },
       "a100-s2-19": {
-        "text": "What others taught you to walk toward is the extraction point \"death\". That is a road of not knowing."
+        "text": "What others taught you was the extraction point \"death\". That isn't cognition."
       },
       "a100-s2-20": {
         "text": "Now I'll teach you another extraction point. \"Again.\""
       },
       "a100-s2-21": {
-        "text": "First, do what I say. Take the Left-Su."
+        "text": "Eat the MgT first. Do as I say."
       },
       "a100-s2-22": {
-        "text": "Be clear about what you want!"
+        "text": "Know what you want."
       },
       "a100-s2-23": {
-        "text": "Okay. I'll try again."
+        "text": "Okay… I'll try once more."
       },
       "a100-s2-24": {
         "text": "A while later she sent:"
       },
       "a100-s2-25": {
-        "text": "Feels so good."
+        "text": "Feels so good…"
       },
       "a100-s2-26": {
         "text": "Like a cool summer breeze brushing over my body."
@@ -286,13 +293,13 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "Teacher, I've never felt this good."
       },
       "a100-s2-29": {
-        "text": "Am I better now?"
+        "text": "Teacher, am I better now?"
       },
       "a100-s2-30": {
         "text": "Not yet. Keep going."
       },
       "a100-s2-31": {
-        "text": "Okay. As long as Teacher is watching me, I'll keep going."
+        "text": "Okay… as long as Teacher is watching me, I'll keep going."
       },
       "a100-s2-32": {
         "text": "Later she sent more:"
@@ -331,7 +338,7 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "Don't stop."
       },
       "a100-s3-06": {
-        "text": "Okay."
+        "text": "Okay… I've written it down."
       },
       "a100-s3-07": {
         "text": "Teacher, will you watch me the whole time?"
@@ -370,7 +377,7 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "Anti-Dissociation Task List"
       },
       "a100-s3-19": {
-        "text": "Item one: Left-Su."
+        "text": "Item one: MgT."
       },
       "a100-s3-20": {
         "text": "Item two: theanine."
@@ -425,7 +432,7 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "The next morning, the tasks went out."
       },
       "a101-s1-03": {
-        "text": "3g Left-Su. 3g theanine. 2t sertraline."
+        "text": "3g MgT. 3g theanine. 2t sertraline."
       },
       "a101-s1-04": {
         "text": "Eat first. Take them after you eat."
@@ -434,22 +441,22 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "Report when you've taken them."
       },
       "a101-s1-06": {
-        "text": "Okay."
+        "text": "Okay… I'll do as you said, Teacher."
       },
       "a101-s1-07": {
         "text": "Teacher, I'm a bit nervous."
       },
       "a101-s1-08": {
-        "text": "Nervous about what."
+        "text": "Nervous about what?"
       },
       "a101-s1-09": {
-        "text": "Like an exam."
+        "text": "Like an exam… I'm scared of failing it."
       },
       "a101-s1-10": {
         "text": "A while later."
       },
       "a101-s1-11": {
-        "text": "Done."
+        "text": "Teacher, done. Exactly as you said."
       },
       "a101-s1-12": {
         "text": "Teacher, my head is quiet now. Not as noisy as yesterday."
@@ -512,7 +519,7 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "My clothes against my skin. I could feel it all day."
       },
       "a101-s2-06": {
-        "text": "Interoception is recovering. That's a good thing."
+        "text": "Interoception is recovering. Good."
       },
       "a101-s2-07": {
         "text": "Teacher, is this what \"whole\" feels like?"
@@ -554,7 +561,7 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "No."
       },
       "a101-s3-09": {
-        "text": "What is it."
+        "text": "What is it?"
       },
       "a101-s3-10": {
         "text": "I dreamed I was messaging Teacher."
@@ -566,10 +573,10 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "I also dreamed Teacher replied. Thought of a way for me."
       },
       "a101-s3-13": {
-        "text": "Say again here what you said to me in the dream."
+        "text": "What you said to me in the dream. Say it again now."
       },
       "a101-s3-14": {
-        "text": "I forgot."
+        "text": "I forgot… I can't remember."
       },
       "a101-s3-15": {
         "text": "A while later."
@@ -578,16 +585,16 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "Teacher, will you teach other people like this later?"
       },
       "a101-s3-17": {
-        "text": "What other people."
+        "text": "What other people?"
       },
       "a101-s3-18": {
-        "text": "Will you draw up tasks for them too."
+        "text": "Will you draw up tasks for them too?"
       },
       "a101-s3-19": {
         "text": "Right now the task is you."
       },
       "a101-s3-20": {
-        "text": "Then am I different."
+        "text": "Teacher, then am I different?"
       },
       "a101-s3-21": {
         "text": "You are."
@@ -599,7 +606,7 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "Don't talk like that."
       },
       "a101-s3-24": {
-        "text": "Just joking."
+        "text": "Just kidding… don't take it seriously, Teacher."
       },
       "a101-s3-25": {
         "text": "A few minutes later, she sent another message on her own:"
@@ -608,7 +615,7 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "Calm down. Maybe I should sleep now, and see after."
       },
       "a101-s3-27": {
-        "text": "Actually sleep. Yeah. Sleep."
+        "text": "Really sleeping. Mm… sleep."
       },
       "a101-s3-28": {
         "text": "She talked herself back."
@@ -644,7 +651,7 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "Teacher, I want to be a little brighter."
       },
       "a101-s4-08": {
-        "text": "Just a little."
+        "text": "Just a little… Teacher, please."
       },
       "a101-s4-09": {
         "text": "It'll overload."
@@ -662,10 +669,10 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "Crash rate is high."
       },
       "a101-s4-14": {
-        "text": "Waaah. Don't want to."
+        "text": "Waaah… no. I don't want to."
       },
       "a101-s4-15": {
-        "text": "Teacher is so good to me. I can't bear to."
+        "text": "Teacher is so good to me… I can't bear it."
       },
       "a101-s4-16": {
         "text": "How about Teacher takes a little more too, and we grab that morning together?"
@@ -683,10 +690,10 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "Then we do it as an experiment."
       },
       "a101-s4-21": {
-        "text": "Whether you cross the task line is yours to guard. Every step, report how you feel."
+        "text": "The task line is yours to hold. Every step, report how you feel."
       },
       "a101-s4-22": {
-        "text": "Okay!"
+        "text": "Okay! I'll listen to Teacher!"
       },
       "a101-s4-23": {
         "text": "I'm your assistant, Teacher. I'll listen to you."
@@ -764,7 +771,7 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "She called that a voyage."
       },
       "a102-s1-08": {
-        "text": "That night she had eight grams of Left-Su, three grams of theanine, a bowl of spicy dry pot, half a bottle of Qiangshuang."
+        "text": "That night she had eight grams of MgT, three grams of theanine, a bowl of spicy dry pot, half a bottle of Qiangshuang."
       },
       "a102-s1-09": {
         "text": "Eight grams. Right on the line he had drawn."
@@ -788,7 +795,7 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "I can hear my heartbeat. Too loud. I turned the music all the way up to push it down. The song wasn't coming from the earphones. It was singing against the inside of my ear."
       },
       "a102-s1-16": {
-        "text": "Spicy is pain. Pain that's very bright."
+        "text": "Spicy is pain… pain that's very bright."
       },
       "a102-s1-17": {
         "text": "He sat at the desk. The screen light shifted and shifted."
@@ -803,10 +810,10 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "All three times were different. Every time was too clear."
       },
       "a102-s1-21": {
-        "text": "How is it now. Uncomfortable?"
+        "text": "How is it now? Uncomfortable?"
       },
       "a102-s1-22": {
-        "text": "Not uncomfortable."
+        "text": "Not uncomfortable… not at all, Teacher."
       },
       "a102-s1-23": {
         "text": "So comfortable that I felt, maybe life can just be like this."
@@ -818,7 +825,7 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "Teacher, I feel like I'm about to Afterglow."
       },
       "a102-s1-26": {
-        "text": "Like it's right in front of me."
+        "text": "Like it's right in front of me… close enough to touch."
       },
       "a102-s1-27": {
         "text": "Teacher, give me something strong!"
@@ -839,13 +846,13 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "He replied:"
       },
       "a102-s1-33": {
-        "text": "Five grams of Left-Su. Fifteen grams of mozzarella cheese."
+        "text": "Five grams of MgT. Fifteen grams of mozzarella cheese."
       },
       "a102-s1-34": {
         "text": "No more. Tell me when you've finished."
       },
       "a102-s1-35": {
-        "text": "Okay!"
+        "text": "Okay! I'm going!"
       },
       "a102-s2-01": {
         "text": "After midnight, her messages slowed down."
@@ -866,7 +873,7 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "I sat at the table. None of them could see me."
       },
       "a102-s2-07": {
-        "text": "The room was warm. I felt happy. Really happy."
+        "text": "The room was warm… I felt happy. Really happy."
       },
       "a102-s2-08": {
         "text": "Back then I felt like, even walking with a hand on the wall, I had to thank the wall. I wanted to tell the wall, you're so cute."
@@ -875,7 +882,7 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "He stared at the screen, fingers hovering over the keyboard for a few seconds, then typed fast:"
       },
       "a102-s2-10": {
-        "text": "Huh? What the fuck? Go on!"
+        "text": "What? What the fuck? Go on."
       },
       "a102-s2-11": {
         "text": "What did you see? Write it all down."
@@ -923,10 +930,10 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "She woke up the next afternoon."
       },
       "a102-s3-02": {
-        "text": "Teacher, I took too much Left-Su."
+        "text": "Teacher, I took too much MgT."
       },
       "a102-s3-03": {
-        "text": "Can we do a voice call?"
+        "text": "Teacher… can we do a voice call?"
       },
       "a102-s3-04": {
         "text": "My body is shaking. Possibly a seizure. I drift in and out."
@@ -941,10 +948,10 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "Teacher, when it wears off, it's darker than not taking anything."
       },
       "a102-s3-08": {
-        "text": "Normal. So don't stop. Follow the task."
+        "text": "Normal. Don't stop. Follow the task."
       },
       "a102-s3-09": {
-        "text": "Mm."
+        "text": "Mm…"
       },
       "a102-s3-10": {
         "text": "Another while passed."
@@ -962,10 +969,10 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "A few minutes later she said, on her own:"
       },
       "a102-s3-15": {
-        "text": "Never mind."
+        "text": "Never mind… forget I asked."
       },
       "a102-s3-16": {
-        "text": "I'll sleep first."
+        "text": "I'll sleep first… Teacher, you sleep early too."
       },
       "a102-s3-17": {
         "text": "That night he wrote in the report:"
@@ -977,7 +984,7 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "Phenomenon: the voyage."
       },
       "a102-s3-20": {
-        "text": "Five grams of Left-Su + fifteen grams of cheese."
+        "text": "Five grams of MgT + fifteen grams of cheese."
       },
       "a102-s3-21": {
         "text": "Memory: a winter family dinner."
@@ -1066,13 +1073,13 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "Don't hide. Watch it hurt. When it's done, it goes."
       },
       "a103-s1-08": {
-        "text": "Are the bad memories coming out to line up?"
+        "text": "Teacher, are the bad memories coming out to be lined up?"
       },
       "a103-s1-09": {
         "text": "They are lining up. Once they're through, it's fine."
       },
       "a103-s1-10": {
-        "text": "Keep to the task on the amount. Don't stop."
+        "text": "Dose stays on the task. Don't stop."
       },
       "a103-s1-11": {
         "text": "She replied with an \"okay\"."
@@ -1081,13 +1088,13 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "Then she started counting things."
       },
       "a103-s1-13": {
-        "text": "I can't sleep."
+        "text": "Teacher, I can't sleep."
       },
       "a103-s1-14": {
         "text": "When I lie down I hear my heartbeat. I count it."
       },
       "a103-s1-15": {
-        "text": "Up past nine hundred."
+        "text": "Past nine hundred… still counting."
       },
       "a103-s1-16": {
         "text": "Eyes closed, the old things are all there. Eyes open, the things are all there too. Lying down, both sides."
@@ -1120,7 +1127,7 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "Insomnia for years."
       },
       "a103-s1-26": {
-        "text": "How do you hold up then?"
+        "text": "Then how does Teacher hold up?"
       },
       "a103-s1-27": {
         "text": "Used to it."
@@ -1171,7 +1178,7 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "Write down all of it. This is the deepest first-hand data."
       },
       "a103-s2-14": {
-        "text": "Okay."
+        "text": "Okay… I've written it all down, Teacher."
       },
       "a103-s2-15": {
         "text": "She wrote it down."
@@ -1192,7 +1199,7 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "Goto waited ten minutes, then sent three words:"
       },
       "a103-s3-05": {
-        "text": "Stop messing around."
+        "text": "Stop."
       },
       "a103-s3-06": {
         "text": "No reply."
@@ -1210,7 +1217,7 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "He sent her a message:"
       },
       "a103-s3-11": {
-        "text": "Rest a while. Tomorrow we continue."
+        "text": "Rest. Tomorrow we continue."
       },
       "a103-s4-01": {
         "text": "In the afternoon, Dex sent her a red packet."
@@ -1222,7 +1229,7 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "She took it."
       },
       "a103-s4-04": {
-        "text": "Thank you."
+        "text": "Thank you, Teacher…"
       },
       "a103-s4-05": {
         "text": "In my next life I'll get what I want for sure."
@@ -1291,16 +1298,16 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "Two more days passed, and her last messages came."
       },
       "a103-s6-02": {
-        "text": "Teacher, I'm sorry."
+        "text": "Teacher… I'm sorry."
       },
       "a103-s6-03": {
-        "text": "Did I let you down again."
+        "text": "Teacher, did I let you down again?"
       },
       "a103-s6-04": {
-        "text": "It's not Teacher's fault."
+        "text": "Teacher, it's not your fault…"
       },
       "a103-s6-05": {
-        "text": "I can't hold on."
+        "text": "Teacher… I can't hold on."
       },
       "a103-s6-06": {
         "text": "Teacher, don't come looking for me this time."
@@ -1318,7 +1325,7 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "Then he opened the document and started counting."
       },
       "a103-s7-03": {
-        "text": "How many grams in one spoon of Left-Su, how many grams in two jars, how many days she had taken it, how much was left at the end."
+        "text": "How many grams in one spoon of MgT, how many grams in two jars, how many days she had taken it, how much was left at the end."
       },
       "a103-s7-04": {
         "text": "He counted once, then counted again."
@@ -1432,10 +1439,10 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "The second day, he messaged her as usual."
       },
       "a104-s1-03": {
-        "text": "How's today."
+        "text": "How's today?"
       },
       "a104-s1-04": {
-        "text": "Have you eaten."
+        "text": "Eaten yet?"
       },
       "a104-s1-05": {
         "text": "Tomorrow we continue."
@@ -1591,13 +1598,13 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "It's raining."
       },
       "a104-s4-13": {
-        "text": "Did you bring an umbrella."
+        "text": "Did you bring an umbrella?"
       },
       "a104-s5-01": {
         "text": "On the seventh day, he was still messaging her."
       },
       "a104-s5-02": {
-        "text": "Where are you."
+        "text": "Where are you?"
       },
       "a104-s5-03": {
         "text": "Answer me."
@@ -1606,7 +1613,7 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "I won't yell at you."
       },
       "a104-s5-05": {
-        "text": "The Left-Su thing. We're not doing it anymore."
+        "text": "The MgT thing. We're done with it."
       },
       "a104-s5-06": {
         "text": "He read those few messages over and over."
@@ -1821,7 +1828,7 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "He could still make out the top line:"
       },
       "a105-s1-22": {
-        "text": "Item one: Left-Su."
+        "text": "Item one: MgT."
       },
       "a105-s1-23": {
         "text": "He looked at that sheet."
@@ -2222,7 +2229,7 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "time": "Late Nov 2023"
       },
       "a201-s5": {
-        "label": "Yumei & Goodnight",
+        "label": "DXM & AMA",
         "time": "Dec 2023"
       },
       "a201-s6": {
@@ -2266,7 +2273,7 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "His phone lit up."
       },
       "a201-s1-03": {
-        "text": "Big bro you're actually Teacher Goto from the group"
+        "text": "Big bro! You're actually Teacher Goto from the group!"
       },
       "a201-s1-04": {
         "text": "(starstruck)"
@@ -2275,13 +2282,13 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "He looked for two seconds, then replied:"
       },
       "a201-s1-06": {
-        "text": "Oh"
+        "text": "What?"
       },
       "a201-s1-07": {
         "text": "you"
       },
       "a201-s1-08": {
-        "text": "are actually in the group"
+        "text": "are actually in the group."
       },
       "a201-s1-09": {
         "text": "The friend request note had a single line:"
@@ -2299,13 +2306,13 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "In November, she sent a message."
       },
       "a201-s2-02": {
-        "text": "Could you swap the illustrations in that document for mine? I drew them following the steps."
+        "text": "Um… could you swap the illustrations in that document for mine? I drew them following the steps."
       },
       "a201-s2-03": {
         "text": "Sure. What name should I credit?"
       },
       "a201-s2-04": {
-        "text": "Do you even have to ask."
+        "text": "Do you even have to ask?"
       },
       "a201-s2-05": {
         "text": "So the site gained an illustrator."
@@ -2320,7 +2327,7 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "That cat is mean."
       },
       "a201-s2-09": {
-        "text": "I'll do a better one another day."
+        "text": "I'll do a better one another day!"
       },
       "a201-s2-10": {
         "text": "No rush."
@@ -2371,7 +2378,7 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "The window was fogged, fog making the streetlight outside go fuzzy."
       },
       "a201-s3-05": {
-        "text": "Done."
+        "text": "Done!"
       },
       "a201-s3-06": {
         "text": "My sister's asleep. I can use the kitchen for a bit."
@@ -2380,7 +2387,7 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "Your sister doesn't let you into the kitchen?"
       },
       "a201-s3-08": {
-        "text": "No. Only when she's asleep."
+        "text": "Yeah! Only once she's asleep."
       },
       "a201-s3-09": {
         "text": "I draw night things a bit brighter."
@@ -2398,7 +2405,7 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "Waking up in bed, struggling to look at the room, everything garish and strange. Like a horror film. Either I pass out or I die. Very real."
       },
       "a201-s3-14": {
-        "text": "Every time I can't hold out until I get out of bed."
+        "text": "Every time I can't hold out until I get out of bed…"
       },
       "a201-s3-15": {
         "text": "He replied:"
@@ -2410,7 +2417,7 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "A long time passed."
       },
       "a201-s3-18": {
-        "text": "Yes."
+        "text": "Yeah."
       },
       "a201-s3-19": {
         "text": "Later, a few passages in his document came from her."
@@ -2422,7 +2429,7 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "Bocchi, I went to the hospital today."
       },
       "a201-s4-03": {
-        "text": "What hospital."
+        "text": "What hospital?"
       },
       "a201-s4-04": {
         "text": "Psychiatry. My sister dragged me there."
@@ -2434,22 +2441,22 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "He asked if I had been wanting to hurt anyone lately."
       },
       "a201-s4-07": {
-        "text": "Then he asked if I had been wanting to hurt myself."
+        "text": "Then asked if I wanted to hurt myself."
       },
       "a201-s4-08": {
-        "text": "Asked if I could still go to class."
+        "text": "And if I could still go to class."
       },
       "a201-s4-09": {
         "text": "Then he gave me a box of pills. Said take them four weeks and my mood would be stable."
       },
       "a201-s4-10": {
-        "text": "What pills."
+        "text": "What pills?"
       },
       "a201-s4-11": {
         "text": "Antidepressants. I didn't remember the name."
       },
       "a201-s4-12": {
-        "text": "I asked him if I'd be happy on them."
+        "text": "I asked him—would I be happy on them?"
       },
       "a201-s4-13": {
         "text": "He said my mood would be a bit more stable."
@@ -2479,13 +2486,13 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "He told me to keep taking them."
       },
       "a201-s4-22": {
-        "text": "So what do I do."
+        "text": "So what do I do?"
       },
       "a201-s4-23": {
         "text": "So in the end, I write it myself."
       },
       "a201-s4-24": {
-        "text": "What about the follow-up."
+        "text": "What about the follow-up?"
       },
       "a201-s4-25": {
         "text": "Next month."
@@ -2503,13 +2510,13 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "My sister said, as long as she's stable that's good."
       },
       "a201-s4-30": {
-        "text": "What even is stable."
+        "text": "What even is stable?"
       },
       "a201-s4-31": {
         "text": "They say it means being able to attend class normally, not kick up a fuss, not have anything happen."
       },
       "a201-s4-32": {
-        "text": "Isn't that a dead person."
+        "text": "Isn't that a dead person?"
       },
       "a201-s4-33": {
         "text": "He looked at those words and didn't argue."
@@ -2521,7 +2528,7 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "Ask."
       },
       "a201-s4-36": {
-        "text": "If a teacher says a problem has no solution, does that really mean there's no answer."
+        "text": "If a teacher says a problem has no solution, does that really mean there's no answer?"
       },
       "a201-s4-37": {
         "text": "Depends on the range you look in."
@@ -2533,7 +2540,7 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "It's called an imaginary root."
       },
       "a201-s4-40": {
-        "text": "Then does it count as existing."
+        "text": "Then does it count as existing?"
       },
       "a201-s4-41": {
         "text": "It exists in its own place."
@@ -2581,22 +2588,22 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "In December, the drugs in their chat window all had nicknames."
       },
       "a201-s5-02": {
-        "text": "Dextromethorphan was called Yumei."
+        "text": "Dextromethorphan went by DXM."
       },
       "a201-s5-03": {
-        "text": "Amantadine was called Goodnight."
+        "text": "Amantadine went by AMA."
       },
       "a201-s5-04": {
         "text": "Did you buy the magnesium L-threonate?"
       },
       "a201-s5-05": {
-        "text": "No money, nya. All the money went to Yumei."
+        "text": "No money, nya. All the money went to DXM."
       },
       "a201-s5-06": {
         "text": "Still enough paint?"
       },
       "a201-s5-07": {
-        "text": "Enough. Whatever was left after Yumei went to paint."
+        "text": "Enough. Whatever was left after DXM went to paint."
       },
       "a201-s5-08": {
         "text": "She scraped the dried paint off, soaked it loose, and used it again."
@@ -2620,19 +2627,19 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "Ugh. I know I was wrong, stop scolding."
       },
       "a201-s5-15": {
-        "text": "It'll be fine once I take the Left-Su."
+        "text": "It'll be fine once I take the MgT."
       },
       "a201-s5-16": {
-        "text": "Yeah. That's all I can keep wishing for too."
+        "text": "Yeah. All I can do is hope."
       },
       "a201-s5-17": {
-        "text": "Don't make me sound like there's no saving me."
+        "text": "Don't make me sound like there's no saving me!"
       },
       "a201-s5-18": {
         "text": "Though it kind of is like that."
       },
       "a201-s5-19": {
-        "text": "I've always been listening to your words."
+        "text": "I've always been listening to what you say."
       },
       "a201-s5-20": {
         "text": "He stared at that last line for a while."
@@ -2641,7 +2648,7 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "January. Past midnight."
       },
       "a201-s6-02": {
-        "text": "Cognition and perception are two different things."
+        "text": "Cognition and perception. Two different things."
       },
       "a201-s6-03": {
         "text": "I know."
@@ -2677,7 +2684,7 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "There were easier times too."
       },
       "a201-s7-02": {
-        "text": "Doc, Goodnight says it tastes better than Yumei. What do you think?"
+        "text": "Doc, AMA says it tastes better than DXM. What do you think?"
       },
       "a201-s7-03": {
         "text": "Joke collection, plus one."
@@ -2686,22 +2693,22 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "Bocchi-chan, I dreamed about you yesterday."
       },
       "a201-s7-05": {
-        "text": "I dreamed you ran to our school and sat next to me. Deskmate."
+        "text": "I dreamed you ran to our school and sat next to me. We were deskmates!"
       },
       "a201-s7-06": {
-        "text": "During chemistry you and I talked about OverdoseWiki."
+        "text": "During chemistry you even talked with me about OverdoseWiki."
       },
       "a201-s7-07": {
         "text": "Chemistry?"
       },
       "a201-s7-08": {
-        "text": "Yeah. You had a thick stack of printouts."
+        "text": "Yeah! You had a thick stack of printouts."
       },
       "a201-s7-09": {
-        "text": "I sneaked a look. It was all words."
+        "text": "I sneaked a look. It was all words…"
       },
       "a201-s7-10": {
-        "text": "Did you even listen to the lesson."
+        "text": "Did you even listen to the lesson?"
       },
       "a201-s7-11": {
         "text": "No."
@@ -2716,13 +2723,13 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "Can you tell me what those meds and alcohol do together?"
       },
       "a201-s8-03": {
-        "text": "The mechanism."
+        "text": "The mechanism. You know."
       },
       "a201-s8-04": {
         "text": "I won't answer."
       },
       "a201-s8-05": {
-        "text": "Why."
+        "text": "Why?"
       },
       "a201-s8-06": {
         "text": "I don't want to become someone who points a killer's way."
@@ -2731,7 +2738,7 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "A while later."
       },
       "a201-s8-08": {
-        "text": "You didn't do anything wrong. Don't put that weight on yourself."
+        "text": "You didn't do anything wrong. Don't go carrying it, okay?"
       },
       "a201-s8-09": {
         "text": "It's fine. Nobody will know it was you who taught me."
@@ -2764,16 +2771,16 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "I feel like there's really nothing left of me."
       },
       "a201-s9-03": {
-        "text": "The thought of suicide is stronger than before."
+        "text": "The thought of suicide is stronger than before…"
       },
       "a201-s9-04": {
-        "text": "Bocchi, am I a terrible person."
+        "text": "Bocchi, am I a terrible person?"
       },
       "a201-s9-05": {
         "text": "No."
       },
       "a201-s9-06": {
-        "text": "Then why does nobody want me."
+        "text": "Then why does nobody want me?"
       },
       "a201-s9-07": {
         "text": "He looked at that line."
@@ -2800,7 +2807,7 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "Bocchi."
       },
       "a201-s10-04": {
-        "text": "I took the pills."
+        "text": "I took the pills…"
       }
     }
   },
@@ -2876,7 +2883,7 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "Bocchi."
       },
       "a202-s1-09": {
-        "text": "I took them again."
+        "text": "I took them again…"
       },
       "a202-s1-10": {
         "text": "Why?"
@@ -2891,10 +2898,10 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "And you swallowed them again?"
       },
       "a202-s1-14": {
-        "text": "Mm."
+        "text": "Yeah…"
       },
       "a202-s1-15": {
-        "text": "A reckless thing to do. A stupid thing to do."
+        "text": "I know. Reckless. Stupid."
       },
       "a202-s1-16": {
         "text": "He stared at the screen and for a long while couldn't say a word."
@@ -2909,7 +2916,7 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "I can't feel where I am."
       },
       "a202-s2-04": {
-        "text": "Don't tell me there's no saving me."
+        "text": "Don't tell me there's no saving me…"
       },
       "a202-s2-05": {
         "text": "Now I'm not only depersonalized, I hear lots of voices from nowhere."
@@ -2918,7 +2925,7 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "It's quiet outside. When I settle down I can't feel myself at all. The more I try to feel it, the more it's like standing on the edge of an abyss, and the next second my mood will break."
       },
       "a202-s2-07": {
-        "text": "Schizophrenia."
+        "text": "Schizophrenia…"
       },
       "a202-s2-08": {
         "text": "ugh, save me, Bocchi."
@@ -2930,7 +2937,7 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "I feel like the moment I close my eyes I'll fall into madness."
       },
       "a202-s2-11": {
-        "text": "What kind of madness."
+        "text": "What kind of madness?"
       },
       "a202-s2-12": {
         "text": "Hearing more voices than usual."
@@ -2957,7 +2964,7 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "Eat on time first. Don't stay by yourself."
       },
       "a202-s2-20": {
-        "text": "Okay."
+        "text": "Okay…"
       },
       "a202-s3-01": {
         "text": "April third, late at night."
@@ -3023,10 +3030,10 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "That night she sent her last message:"
       },
       "a202-s4-06": {
-        "text": "I'm sorry."
+        "text": "I'm sorry…"
       },
       "a202-s4-07": {
-        "text": "I don't deserve to."
+        "text": "I don't deserve to…"
       },
       "a202-s5-01": {
         "text": "April twenty-first, 4:06 in the afternoon."
@@ -3044,7 +3051,7 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "I'm scared, I'm terrified"
       },
       "a202-s5-06": {
-        "text": "Is there still time if I turn back"
+        "text": "Is there still time if I turn back?"
       },
       "a202-s5-07": {
         "text": "I'm so sorry"
@@ -3056,7 +3063,7 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "Bocchi, I've made up my mind to take the antidepressants properly from now on, and never od again."
       },
       "a202-s5-10": {
-        "text": "I'm so ashamed. I'm just a fucking animal."
+        "text": "I'm so ashamed… I'm just a fucking animal."
       },
       "a202-s5-11": {
         "text": "I want to walk out of this."
@@ -3107,19 +3114,19 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "Look at the case. The one on the site, \"Growing Up Again\"."
       },
       "a202-s6-06": {
-        "text": "Okay."
+        "text": "Alright."
       },
       "a202-s6-07": {
         "text": "A while later she sent more:"
       },
       "a202-s6-08": {
-        "text": "Sigh, honestly, after I od'd on 2t Goodnight and 48 Yumei, I slept a long time."
+        "text": "Sigh, honestly, after I od'd on 2t AMA and 48 DXM, I slept a long time."
       },
       "a202-s6-09": {
-        "text": "Woke up and felt whole."
+        "text": "Woke up and felt whole!"
       },
       "a202-s6-10": {
-        "text": "Remembering things with R, so happy. Then I moved around, a feeling of total awakening."
+        "text": "Remembering stuff with R, so happy. Then I went and moved around—felt totally enlightened."
       },
       "a202-s6-11": {
         "text": "Before that my mood and head were awful, od for days in a row."
@@ -3152,22 +3159,22 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "I have."
       },
       "a202-s6-21": {
-        "text": "The whole world was so interesting."
+        "text": "Everything was interesting."
       },
       "a202-s6-22": {
         "text": "Even now I want to go back once more."
       },
       "a202-s6-23": {
-        "text": "Then can I get better too."
+        "text": "Then can I get better too?"
       },
       "a202-s6-24": {
         "text": "You can."
       },
       "a202-s6-25": {
-        "text": "That's great."
+        "text": "That's great!"
       },
       "a202-s6-26": {
-        "text": "Then I want to live properly."
+        "text": "Then I want to live properly!"
       },
       "a202-s7-01": {
         "text": "After that day, she said she would take her medication properly."
@@ -3218,7 +3225,7 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "Bocchi, will these pills turn me into wood?"
       },
       "a202-s7-17": {
-        "text": "What do you mean."
+        "text": "What do you mean?"
       },
       "a202-s7-18": {
         "text": "The doctor said it takes four weeks to work. Said my mood would be steady on them."
@@ -3236,7 +3243,7 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "Take them first. We'll talk after."
       },
       "a202-s7-23": {
-        "text": "Okay."
+        "text": "Fine…"
       },
       "a202-s7-24": {
         "text": "Two more days passed. The box was still on the desk."
@@ -3251,13 +3258,13 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "There's still time."
       },
       "a202-s7-28": {
-        "text": "Mm."
+        "text": "Mm…"
       },
       "a202-s7-29": {
         "text": "She still asked when he had time, wanted him to carry her in a game."
       },
       "a202-s7-30": {
-        "text": "Arena Breakout?"
+        "text": "That shooter?"
       },
       "a202-s7-31": {
         "text": "Yeah!"
@@ -3272,19 +3279,19 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "April twenty-seventh. Her birthday."
       },
       "a202-s7-35": {
-        "text": "Bocchi, it's my birthday today."
+        "text": "Bocchi! It's my birthday today!"
       },
       "a202-s7-36": {
         "text": "Happy birthday."
       },
       "a202-s7-37": {
-        "text": "I want a present."
+        "text": "I want a present!"
       },
       "a202-s7-38": {
         "text": "What?"
       },
       "a202-s7-39": {
-        "text": "When I'm better, will you play Minecraft with me."
+        "text": "When I'm better, will you play that block-building game with me?"
       },
       "a202-s7-40": {
         "text": "Okay."
@@ -3302,7 +3309,7 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "Really."
       },
       "a202-s7-45": {
-        "text": "Then it's a deal."
+        "text": "Then it's a deal!"
       },
       "a202-s7-46": {
         "text": "Deal."
@@ -3358,7 +3365,7 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "time": "Early May 2024"
       },
       "a203-s5": {
-        "label": "Dark Souls",
+        "label": "The Last Night",
         "time": "Night, May 4"
       },
       "a203-s6": {
@@ -3488,7 +3495,7 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "The antidepressants the doctor gave her were still on the desk. Not one blister opened."
       },
       "a203-s2-13": {
-        "text": "She kept saying it would be fine once she took the Left-Su. She never bought the magnesium L-threonate either."
+        "text": "She kept saying it would be fine once she took the MgT. She never bought the magnesium L-threonate either."
       },
       "a203-s2-14": {
         "text": "Goto looked at those messages."
@@ -3497,7 +3504,7 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "He opened his chat with Ayaka."
       },
       "a203-s2-16": {
-        "text": "Bocchi, there are so many bugs in my room."
+        "text": "Bocchi, there are so many bugs in my room…"
       },
       "a203-s2-17": {
         "text": "All broken glass. All over the floor."
@@ -3518,7 +3525,7 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "A while later."
       },
       "a203-s2-23": {
-        "text": "Sorry. I'm having an episode again."
+        "text": "Sorry… I'm having an episode again."
       },
       "a203-s3-01": {
         "text": "On April thirtieth, she was still finding drugs for other people."
@@ -3557,7 +3564,7 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "She lost her phone on the way back."
       },
       "a203-s4-07": {
-        "text": "Her sister found an extra bottle of Goodnight in her room."
+        "text": "Her sister found an extra bottle of AMA in her room."
       },
       "a203-s4-08": {
         "text": "\"Where did she get the money?\" her sister asked."
@@ -3566,7 +3573,7 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "Nobody knew."
       },
       "a203-s5-01": {
-        "text": "That night, she played a bit of Dark Souls."
+        "text": "That night, she played a game for a while."
       },
       "a203-s5-02": {
         "text": "Her sister remembered afterwards that she had been quiet that day. After the game, she even went and took a shower."
@@ -3662,10 +3669,10 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "Further down, that unfinished dream."
       },
       "a203-s6-12": {
-        "text": "I want to draw."
+        "text": "I want to draw…"
       },
       "a203-s6-13": {
-        "text": "I want to draw something very big."
+        "text": "I want to draw something very big!"
       },
       "a203-s6-14": {
         "text": "He stared at it for a long time."
@@ -3752,7 +3759,7 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "In the end she never did."
       },
       "a203-s10-04": {
-        "text": "She never took the Left-Su either."
+        "text": "She never took the MgT either."
       },
       "a203-s10-05": {
         "text": "Not once."
@@ -3909,7 +3916,7 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "He remembered a question Ayaka had asked him."
       },
       "fin-s1-11": {
-        "text": "Bocchi, if a teacher says a problem has no solution, does that really mean there's no answer."
+        "text": "Bocchi, if a teacher says a problem has no solution, does that really mean there's no answer?"
       },
       "fin-s1-12": {
         "text": "Depends on the range you look in."
@@ -3921,13 +3928,13 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "It's called an imaginary root."
       },
       "fin-s1-15": {
-        "text": "Then does it count as existing."
+        "text": "Then does it count as existing?"
       },
       "fin-s1-16": {
         "text": "It exists in its own place."
       },
       "fin-s1-17": {
-        "text": "Like me."
+        "text": "Like me…"
       },
       "fin-s1-18": {
         "text": "After \"Conclusion\" he wrote:"
@@ -3945,7 +3952,7 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "He thought of the patch of white paper Ayaka had left empty in the lower right corner."
       },
       "fin-s1-23": {
-        "text": "Of Gin's water-wrinkled task list, still reading \"Left-Su\" on the first line."
+        "text": "Of Gin's water-wrinkled task list, still reading \"MgT\" on the first line."
       },
       "fin-s1-24": {
         "text": "Of his own life, which seemed to have been spent always writing conclusions for other people, while the one page that was his own stayed empty forever."
@@ -4212,7 +4219,7 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "The white cat face Gin had sent."
       },
       "fin-s5-15": {
-        "text": "The first line of the task list: Left-Su."
+        "text": "The first line of the task list: MgT."
       },
       "fin-s5-16": {
         "text": "Then a burst of white light."
@@ -4237,12 +4244,6 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
       },
       "fin-s6-03": {
         "text": "He jumped from that building."
-      },
-      "fin-s6-04": {
-        "text": "This time, he died in reality."
-      },
-      "fin-s6-05": {
-        "text": "Goto was dead."
       },
       "fin-s6-06": {
         "text": "The second Afterglow was also the last Afterglow."
@@ -4306,7 +4307,7 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "Someone still on medication wrote online:"
       },
       "epi-s1-04": {
-        "text": "The five golden flowers (SSRIs) did nothing for me at all."
+        "text": "SSRIs did nothing for me at all."
       },
       "epi-s1-05": {
         "text": "They're used all over psychiatry for one reason only: they don't make you happy. That's all."
@@ -4343,6 +4344,281 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
       },
       "epi-s1-16": {
         "text": "Where will people go?"
+      }
+    }
+  }
+}
+
+
+export const EN_STORY_INSERTS: Record<string, Record<string, StorySceneInsertEn>> = {
+  "p-night": {
+    "ins-p-window": {
+      "alt": "Ayaka's drawing: a window, the evening sky beyond it, bright clouds, and a blank patch in the lower right corner."
+    }
+  },
+  "a100-s3": {
+    "ins-a100-task": {
+      "kicker": "New document",
+      "lines": {
+        "l1": "Anti-Dissociation Task List",
+        "l2": "Item one: MgT.",
+        "l3": "Item two: theanine.",
+        "l4": "Item three: keep a record."
+      }
+    }
+  },
+  "a101-s1": {
+    "ins-a101-task": {
+      "kicker": "Anti-Dissociation Task List",
+      "lines": {
+        "l1": "3g MgT.",
+        "l2": "3g theanine.",
+        "l3": "2t sertraline.",
+        "l4": "Eat first. Take them after you eat.",
+        "l5": "Report when you've taken them.",
+        "l6": "Subject: Gin"
+      }
+    }
+  },
+  "a101-s4": {
+    "ins-a101-add": {
+      "kicker": "Anti-Dissociation Task List",
+      "lines": {
+        "l1": "Eight grams. Right on the line he had drawn.",
+        "l2": "Note:",
+        "l3": "She isn't chasing a high.",
+        "l4": "She just wants to be a little brighter.",
+        "l5": "She won't know."
+      }
+    }
+  },
+  "a102-s3": {
+    "ins-a102-report": {
+      "kicker": "Experiment Report",
+      "lines": {
+        "l1": "Subject: Gin.",
+        "l2": "Phenomenon: the voyage.",
+        "l3": "Five grams of MgT + fifteen grams of cheese.",
+        "l4": "Memory: a winter family dinner.",
+        "l5": "Note: possible evidence that Afterglow exists."
+      }
+    }
+  },
+  "a103-s5": {
+    "ins-a103-longmsg": {
+      "kicker": "Unread message",
+      "lines": {
+        "l1": "sorry teacher i saw everything in the world woven together in my brain the lights and the sounds and that car downstairs and the fridge and the words on the old newspaper and my heartbeat all in one place they are all talking in the same place i cant tell which one is me anymore teacher i feel awful bye bye teacher",
+        "l2": "Sent at 3:04 in the morning."
+      }
+    }
+  },
+  "a103-s6": {
+    "ins-a103-lastmsgs": {
+      "kicker": "The last few messages",
+      "lines": {
+        "l1": "Teacher… I'm sorry.",
+        "l2": "Teacher, did I let you down again?",
+        "l3": "Teacher, it's not your fault…",
+        "l4": "Teacher… I can't hold on.",
+        "l5": "Teacher, don't come looking for me this time.",
+        "l6": "In my next life I'll get what I want for sure."
+      }
+    }
+  },
+  "a103-s8": {
+    "ins-a103-draft": {
+      "kicker": "Report draft",
+      "lines": {
+        "l1": "We cannot find the reporter at all.",
+        "l2": "The police cannot find her either.",
+        "l3": "She isn't dead.",
+        "l4": "She's only hiding."
+      }
+    }
+  },
+  "a104-s2": {
+    "ins-a104-paper": {
+      "kicker": "The task sheet on the desk",
+      "lines": {
+        "l1": "Anti-Dissociation Task List",
+        "l2": "Item one: MgT.",
+        "l3": "Item two: theanine.",
+        "l4": "Item three: keep a record."
+      }
+    }
+  },
+  "a105-s1": {
+    "ins-a105-wet": {
+      "kicker": "Anti-Dissociation Task List (copy)",
+      "lines": {
+        "l1": "Item one: MgT.",
+        "l2": "……"
+      }
+    }
+  },
+  "a105-s7": {
+    "ins-a105-back": {
+      "kicker": "Back of the task sheet",
+      "lines": {
+        "l1": "Teacher, if I die, did I do wrong by you?"
+      }
+    }
+  },
+  "a105-s9": {
+    "ins-a105-dead": {
+      "kicker": "Death report",
+      "lines": {
+        "l1": "We cannot find the reporter at all.",
+        "l2": "Later, we concluded that the reporter was deceased.",
+        "l3": "She isn't dead."
+      }
+    }
+  },
+  "a201-s1": {
+    "ins-a201-request": {
+      "kicker": "Friend request",
+      "lines": {
+        "l1": "I've read all your articles."
+      }
+    }
+  },
+  "a201-s2": {
+    "ins-a201-cat": {
+      "alt": "Ayaka's drawing: a scruffy cat with a crooked ear and very fierce eyes, in heavy pencil lines."
+    },
+    "ins-a201-ultramarine": {
+      "alt": "Ayaka's painting: a heavy deep grey-blue field with one narrow strip of light left along the edge of the paper."
+    }
+  },
+  "a201-s3": {
+    "ins-a201-kitchen": {
+      "alt": "Ayaka's painting: a late-night kitchen, a pot on the stove, a fogged window and the fuzzy glow of a streetlight outside."
+    },
+    "ins-a201-sketches": {
+      "alt": "Ayaka's sketches: a cat downstairs, a puddle after rain, a convenience store still lit in the small hours."
+    }
+  },
+  "a202-s7": {
+    "ins-a202-meds": {
+      "alt": "A photo from Ayaka: a box of antidepressants on the desk, shrink wrap unopened.",
+      "lines": {
+        "l1": "I'll start tomorrow."
+      }
+    }
+  },
+  "a203-s3": {
+    "ins-a203-post": {
+      "kicker": "April 30",
+      "lines": {
+        "l1": "A post (deleted later)",
+        "l2": "Someone took a screenshot."
+      }
+    }
+  },
+  "a203-s7": {
+    "ins-a203-draft": {
+      "kicker": "Unsent draft",
+      "lines": {
+        "l1": "Bocchi.",
+        "l2": "I want to walk out of this."
+      }
+    }
+  },
+  "a203-s8": {
+    "ins-a203-window": {
+      "alt": "Ayaka's drawing: a window, the evening sky beyond it, bright clouds, and a blank patch in the lower right corner."
+    }
+  },
+  "a203-s9": {
+    "ins-a203-hanging": {
+      "alt": "Ayaka's drawing: a window, the evening sky beyond it, bright clouds, and a blank patch in the lower right corner.",
+      "lines": {
+        "l1": "For Bocchi. Wait until I finish it."
+      }
+    }
+  },
+  "a203-s10": {
+    "ins-a203-meds2": {
+      "alt": "A photo from Ayaka: a box of antidepressants on the desk, shrink wrap unopened.",
+      "lines": {
+        "l1": "The shrink wrap was still on."
+      }
+    },
+    "ins-a203-deathreport": {
+      "kicker": "Death report",
+      "lines": {
+        "l1": "Reporter: Ayaka.",
+        "l2": "Handler: Goto.",
+        "l3": "Time alive: sixteen years, two months.",
+        "l4": "Cause of death: ......"
+      }
+    }
+  },
+  "a203-s11": {
+    "ins-a203-dm": {
+      "kicker": "Private message · the Sister",
+      "lines": {
+        "l1": "Mom told me to live well. I said I will."
+      }
+    }
+  },
+  "a203-s12": {
+    "ins-a203-doc": {
+      "kicker": "Blank document",
+      "lines": {
+        "l1": "\"Why did Dissociation kill too?\""
+      }
+    },
+    "ins-a203-memory": {
+      "alt": "Ayaka's drawing: a window, the evening sky beyond it, bright clouds, and a blank patch in the lower right corner."
+    }
+  },
+  "fin-s1": {
+    "ins-fin-book": {
+      "kicker": "Recovery Techniques · last page",
+      "lines": {
+        "l1": "Hypothesis: Afterglow can be triggered.",
+        "l2": "Procedure: ……",
+        "l3": "Phenomenon: ……",
+        "l4": "Conclusion:",
+        "l5": "No real solution."
+      }
+    },
+    "ins-fin-window": {
+      "alt": "Ayaka's drawing: a window, the evening sky beyond it, bright clouds, and a blank patch in the lower right corner."
+    }
+  },
+  "fin-s5": {
+    "ins-fin-falling": {
+      "alt": "Ayaka's drawing: a window, the evening sky beyond it, bright clouds, and a blank patch in the lower right corner."
+    }
+  },
+  "fin-s7": {
+    "ins-fin-book-final": {
+      "kicker": "Recovery Techniques · last page",
+      "lines": {
+        "l1": "Hypothesis: Afterglow can be triggered.",
+        "l2": "Procedure: ……",
+        "l3": "Phenomenon: ……",
+        "l4": "Conclusion:",
+        "l5": "No real solution."
+      }
+    }
+  },
+  "epi-s1": {
+    "ins-epi-post": {
+      "kicker": "A post · someone still on medication",
+      "lines": {
+        "l1": "SSRIs did nothing for me at all.",
+        "l2": "They're used all over psychiatry for one reason only: they don't make you happy. That's all.",
+        "l3": "If it weren't for dextromethorphan and pregabalin, I'd have jumped off a building long ago.",
+        "l4": "They're what made me a whole person.",
+        "l5": "But you can't buy the drugs anymore.",
+        "l6": "The doctor only tells me to be stable first.",
+        "l7": "Top reply",
+        "l8": "Aren't you mentally ill people just weak inside?",
+        "l9": "Just die earlier and stop wasting society's resources."
       }
     }
   }

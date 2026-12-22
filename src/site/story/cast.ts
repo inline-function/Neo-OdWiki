@@ -20,23 +20,23 @@ export const SPEAKER_PORTRAIT: Partial<Record<StorySpeaker, SpeakerPortrait>> = 
     },
   },
   higan: {
-    sprite: `${CHARS}/higan-main.png`,
+    sprite: `${CHARS}/higan-main.png?v=2`,
     face: `${CHARS}/higan-face.png`,
     side: 'right',
     expressions: {
-      soft: { sprite: `${CHARS}/higan-soft.png`, face: `${CHARS}/higan-face-soft.png` },
-      intense: { sprite: `${CHARS}/higan-intense.png`, face: `${CHARS}/higan-face-intense.png` },
-      tired: { sprite: `${CHARS}/higan-tired.png`, face: `${CHARS}/higan-face-tired.png` },
+      soft: { sprite: `${CHARS}/higan-soft.png?v=2`, face: `${CHARS}/higan-face-soft.png?v=2` },
+      intense: { sprite: `${CHARS}/higan-intense.png?v=2`, face: `${CHARS}/higan-face-intense.png` },
+      tired: { sprite: `${CHARS}/higan-tired.png?v=2`, face: `${CHARS}/higan-face-tired.png` },
     },
   },
   ayaka: {
     sprite: `${CHARS}/ayaka-main.png`,
     face: `${CHARS}/ayaka-face.png`,
-    side: 'left',
+    side: 'right',
     expressions: {
-      sad: { sprite: `${CHARS}/ayaka-sad.png`, face: `${CHARS}/ayaka-face-sad.png` },
-      scared: { sprite: `${CHARS}/ayaka-scared.png`, face: `${CHARS}/ayaka-face-scared.png` },
-      blank: { sprite: `${CHARS}/ayaka-blank.png`, face: `${CHARS}/ayaka-face-blank.png` },
+      sad: { sprite: `${CHARS}/ayaka-sad.png?v=2`, face: `${CHARS}/ayaka-face-sad.png?v=2` },
+      scared: { sprite: `${CHARS}/ayaka-scared.png?v=2`, face: `${CHARS}/ayaka-face-scared.png` },
+      blank: { sprite: `${CHARS}/ayaka-blank.png?v=2`, face: `${CHARS}/ayaka-face-blank.png` },
     },
   },
 }

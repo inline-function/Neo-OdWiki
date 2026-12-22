@@ -185,9 +185,9 @@ export const EN_UI: Record<string, string> = {
   右美沙芬列管: 'Dextromethorphan Scheduled',
   '右美沙芬列入管制。墙内买不到常用药，有人开始乱吃；墙外有人转去碰更危险的东西。南鸢把列管的功过从“三七开”改成了“一九开”。':
     'Dextromethorphan is now scheduled. Inside the wall, common medicines are harder to buy and some start taking the wrong things; outside, some move on to something more dangerous. Kite revised the verdict from "three parts merit, seven parts harm" to "one part merit, nine parts harm".',
-  愈美片与普瑞巴林加强管制: 'Yumei Tablets and Pregabalin Under Tighter Control',
+  愈美片与普瑞巴林加强管制: 'DXM–Guaifenesin Tablets and Pregabalin Under Tighter Control',
   '愈美片、普瑞巴林加强管制。药店货架空了一排；需要它们的人，也跟着买不到了。':
-    'Yumei tablets and pregabalin are under tighter control. Another row of pharmacy shelves is empty; the people who actually need them can no longer get them either.',
+    'DXM–guaifenesin tablets and pregabalin are under tighter control. Another row of pharmacy shelves is empty; the people who actually need them can no longer get them either.',
   文章发布: 'New Pages',
   编号: 'Code',
   '篇目 / 标题': 'Series / Title',
@@ -277,6 +277,7 @@ export const EN_UI: Record<string, string> = {
   '从序章开始，一句一句往下读。': 'Start from the prologue, one line at a time.',
   音乐: 'Music',
   自动: 'Auto',
+  快进: 'Skip',
   下一章: 'Next chapter',
   重看本章: 'Replay chapter',
   全书完: 'The End',
@@ -445,13 +446,13 @@ export const EN_UI: Record<string, string> = {
 
   // ---- 立绘预览台词 ----
   '来得及。总是来得及的。': "There's still time. There's always still time.",
-  '今天怎么样。吃了没。明天继续。': "How was today. Have you eaten. Tomorrow we keep going.",
-  '老师，你还好吗？今天都没回我。': "Teacher, are you okay? You haven't replied all day.",
-  '好舒服。像夏天舒爽的微风轻轻抚过身体。': 'Feels so good. Like a cool summer breeze brushing over my body.',
+  '今天怎么样？吃了没？明天继续。': "How's today? Eaten yet? Tomorrow we keep going.",
+  '老师，你还好吗？今天都没回我……': "Teacher, are you okay? You haven't replied all day…",
+  '好舒服……像夏天舒爽的微风轻轻抚过身体。': 'Feels so good… Like a cool summer breeze brushing over my body.',
   '老师，如果我死了，你会难过多久？': 'Teacher, if I died, how long would you be sad?',
-  '老师，我撑不住了。这次不用来找我了。': "Teacher, I can't hold on. Don't come looking for me this time.",
-  '大大，你居然就是群里的后藤老师。（崇拜ing）': "Big bro, you're actually Teacher Goto from the group. (starstruck)",
-  '对不起。我不配。': "I'm sorry. I don't deserve it.",
-  '波奇，我房间里好多虫子。全是碎玻璃。': 'Bocchi, there are so many bugs in my room. All broken glass.',
+  '老师……我撑不住了。这次不用来找我了。': "Teacher… I can't hold on. Don't come looking for me this time.",
+  '大大！你居然就是群里的后藤老师！（崇拜ing）': "Big bro! You're actually Teacher Goto from the group! (starstruck)",
+  '对不起……我不配。': "I'm sorry… I don't deserve it.",
+  '波奇，我房间里好多虫子……全是碎玻璃。': 'Bocchi, there are so many bugs in my room… All broken glass.',
   '我是疯子。（结论）': "I'm crazy. (Conclusion)",
 }

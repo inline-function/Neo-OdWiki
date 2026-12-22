@@ -5,11 +5,14 @@ import { resetStory, useProgress } from '../store'
 import { STORY_CHAPTERS } from './engine'
 import { getStoryChapterMeta } from './localize'
 import { markAutoContinue } from './flow'
+import { useBgm } from '../audio/useBgm'
+import { WIKI_TRACK } from '../audio/tracks'
 import './story.css'
 
 export function StoryGate() {
   const progress = useProgress()
   const [confirmReset, setConfirmReset] = useState(false)
+  useBgm(WIKI_TRACK, progress.storyMusic)
   const saves = progress.story.chapters
   const active = STORY_CHAPTERS.find((chapter) => {
     const save = saves[chapter.id]

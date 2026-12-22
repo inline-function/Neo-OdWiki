@@ -64,7 +64,22 @@ export function nextBeatId(chapter: StoryChapter, beatId: string): string | null
 }
 
 export function resolveResumeBeat(chapter: StoryChapter, at: string | undefined): string {
-  return locateBeat(chapter, at)?.beat.id ?? firstBeatId(chapter)
+  const all = flattenBeats(chapter)
+  if (!at) return all[0]?.beat.id ?? ''
+  const exact = all.find((loc) => loc.beat.id === at)
+  if (exact) return exact.beat.id
+  const scene = all.find((loc) => at.startsWith(`${loc.scene.id}-`))?.scene
+  if (!scene) return all[0]?.beat.id ?? ''
+  const sceneBeats = all.filter((loc) => loc.scene === scene)
+  const savedNo = Number(/-(\d+)$/.exec(at)?.[1])
+  if (Number.isFinite(savedNo)) {
+    const next = sceneBeats.find((loc) => {
+      const n = Number(/-(\d+)$/.exec(loc.beat.id)?.[1])
+      return Number.isFinite(n) && n >= savedNo
+    })
+    if (next) return next.beat.id
+  }
+  return sceneBeats[sceneBeats.length - 1]?.beat.id ?? all[0]?.beat.id ?? ''
 }
 
 export function emptyChapterSave(chapter: StoryChapter): StoryChapterSave {

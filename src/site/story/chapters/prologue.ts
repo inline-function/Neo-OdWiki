@@ -14,7 +14,17 @@ export const PROLOGUE: StoryChapter = {
       id: 'p-night',
       label: '凌晨',
       time: '03:00 — 05:00',
-      motif: 'night',
+      motif: 'apartment-night',
+      inserts: [
+          {
+            "id": "ins-p-window",
+            "layout": "drawing",
+            "from": "p04",
+            "to": "p06",
+            "art": "/media/story/inserts/ayaka-unfinished-window.png",
+            "alt": "彩加的画：一扇窗，窗外是傍晚的天，云是亮的，右下角空着一块。"
+          }
+        ],
       beats: [
         {
           id: 'p01',
@@ -35,7 +45,7 @@ export const PROLOGUE: StoryChapter = {
           kind: 'line',
           mode: 'narration',
           who: 'narrator',
-          text: '前一天晚上，她还在玩《黑暗之魂》。',
+          text: '前一天晚上，她还在玩一款很难的游戏。',
         },
         {
           id: 'p04',
@@ -64,7 +74,7 @@ export const PROLOGUE: StoryChapter = {
       id: 'p-chat',
       label: '群消息',
       time: '06:49',
-      motif: 'chat',
+      motif: 'chat-dawn',
       beats: [
         {
           id: 'p07',

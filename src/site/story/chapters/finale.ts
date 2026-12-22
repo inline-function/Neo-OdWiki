@@ -14,11 +14,61 @@ export const FINALE_CHAPTERS: StoryChapter[] = [
         "id": "fin-s1",
         "label": "结论空栏",
         "time": "夜",
-        "motif": "report-desk",
+        "motif": "report-night",
         "mood": {
           "goto": "soft",
           "ayaka": "main"
         },
+        "inserts": [
+          {
+            "id": "ins-fin-book",
+            "layout": "book",
+            "from": "fin-s1-03",
+            "to": "fin-s1-21",
+            "kicker": "《恢复术》最后一页",
+            "lines": [
+              {
+                "id": "l1",
+                "text": "假设：余晖可以被触发。",
+                "style": "item",
+                "at": "fin-s1-05"
+              },
+              {
+                "id": "l2",
+                "text": "步骤：……",
+                "style": "item",
+                "at": "fin-s1-06"
+              },
+              {
+                "id": "l3",
+                "text": "现象：……",
+                "style": "item",
+                "at": "fin-s1-07"
+              },
+              {
+                "id": "l4",
+                "text": "结论：",
+                "style": "item",
+                "at": "fin-s1-08"
+              },
+              {
+                "id": "l5",
+                "text": "无实数解。",
+                "style": "signature",
+                "at": "fin-s1-19",
+                "strikeAt": "fin-s1-20"
+              }
+            ]
+          },
+          {
+            "id": "ins-fin-window",
+            "layout": "drawing",
+            "from": "fin-s1-22",
+            "to": "fin-s1-22",
+            "art": "/media/story/inserts/ayaka-unfinished-window.png",
+            "alt": "彩加的画：一扇窗，窗外是傍晚的天，云是亮的，右下角空着一块。"
+          }
+        ],
         "beats": [
           {
             "id": "fin-s1-01",
@@ -95,7 +145,7 @@ export const FINALE_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "ayaka",
-            "text": "波奇，一道题如果老师说无解，是不是就真的没有答案了。"
+            "text": "波奇，一道题如果出题老师说无解，是不是就真的没有答案了？"
           },
           {
             "id": "fin-s1-12",
@@ -123,7 +173,7 @@ export const FINALE_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "ayaka",
-            "text": "那它算存在吗。"
+            "text": "那它算存在吗？"
           },
           {
             "id": "fin-s1-16",
@@ -137,7 +187,7 @@ export const FINALE_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "ayaka",
-            "text": "像我一样。"
+            "text": "像我一样……"
           },
           {
             "id": "fin-s1-18",
@@ -733,6 +783,16 @@ export const FINALE_CHAPTERS: StoryChapter[] = [
         "label": "下坠",
         "time": "",
         "motif": "void",
+        "inserts": [
+          {
+            "id": "ins-fin-falling",
+            "layout": "drawing",
+            "from": "fin-s5-12",
+            "to": "fin-s5-12",
+            "art": "/media/story/inserts/ayaka-unfinished-window.png",
+            "alt": "彩加的画：一扇窗，窗外是傍晚的天，云是亮的，右下角空着一块。"
+          }
+        ],
         "beats": [
           {
             "id": "fin-s5-01",
@@ -904,22 +964,6 @@ export const FINALE_CHAPTERS: StoryChapter[] = [
             "text": "他从那栋楼上跳了下去。"
           },
           {
-            "id": "fin-s6-04",
-            "kind": "line",
-            "mode": "narration",
-            "who": "narrator",
-            "text": "这一次，他死在了现实里。",
-            "effect": "shake-red"
-          },
-          {
-            "id": "fin-s6-05",
-            "kind": "line",
-            "mode": "narration",
-            "who": "narrator",
-            "text": "后藤死了。",
-            "effect": "shake-red"
-          },
-          {
             "id": "fin-s6-06",
             "kind": "line",
             "mode": "narration",
@@ -934,6 +978,43 @@ export const FINALE_CHAPTERS: StoryChapter[] = [
         "label": "早上六点多",
         "time": "清晨",
         "motif": "dawn",
+        "inserts": [
+          {
+            "id": "ins-fin-book-final",
+            "layout": "book",
+            "from": "fin-s7-07",
+            "to": "fin-s7-09",
+            "kicker": "《恢复术》最后一页",
+            "lines": [
+              {
+                "id": "l1",
+                "text": "假设：余晖可以被触发。",
+                "style": "item"
+              },
+              {
+                "id": "l2",
+                "text": "步骤：……",
+                "style": "item"
+              },
+              {
+                "id": "l3",
+                "text": "现象：……",
+                "style": "item"
+              },
+              {
+                "id": "l4",
+                "text": "结论：",
+                "style": "item"
+              },
+              {
+                "id": "l5",
+                "text": "无实数解。",
+                "style": "signature",
+                "strikeAt": "fin-s7-07"
+              }
+            ]
+          }
+        ],
         "beats": [
           {
             "id": "fin-s7-01",
@@ -1063,6 +1144,71 @@ export const FINALE_CHAPTERS: StoryChapter[] = [
         "label": "冷尾",
         "time": "",
         "motif": "epilogue",
+        "inserts": [
+          {
+            "id": "ins-epi-post",
+            "layout": "post",
+            "from": "epi-s1-03",
+            "to": "epi-s1-12",
+            "kicker": "一条帖子 · 一个还在吃药的人",
+            "lines": [
+              {
+                "id": "l1",
+                "text": "五朵金花对我压根没有用。",
+                "style": "item",
+                "at": "epi-s1-04"
+              },
+              {
+                "id": "l2",
+                "text": "它广泛用在精神科，只是因为它吃起来不会让人开心，仅此而已。",
+                "style": "item",
+                "at": "epi-s1-05"
+              },
+              {
+                "id": "l3",
+                "text": "要不是右美沙芬和普瑞巴林，我早就跳楼了。",
+                "style": "item",
+                "at": "epi-s1-06"
+              },
+              {
+                "id": "l4",
+                "text": "是它们让我变成一个健全人。",
+                "style": "item",
+                "at": "epi-s1-07"
+              },
+              {
+                "id": "l5",
+                "text": "可药买不到了。",
+                "style": "item",
+                "at": "epi-s1-08"
+              },
+              {
+                "id": "l6",
+                "text": "医生只让我先稳定。",
+                "style": "item",
+                "at": "epi-s1-09"
+              },
+              {
+                "id": "l7",
+                "text": "最高赞回复",
+                "style": "meta",
+                "at": "epi-s1-10"
+              },
+              {
+                "id": "l8",
+                "text": "你们精神有病的不就是自己心里脆弱吗？",
+                "style": "note",
+                "at": "epi-s1-11"
+              },
+              {
+                "id": "l9",
+                "text": "早点死了算了，不要浪费社会资源。",
+                "style": "note",
+                "at": "epi-s1-12"
+              }
+            ]
+          }
+        ],
         "beats": [
           {
             "id": "epi-s1-01",
