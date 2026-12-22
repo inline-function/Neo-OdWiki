@@ -1,3 +1,6 @@
+import { ACT1_CHAPTERS } from './chapters/act1'
+import { ACT2_CHAPTERS } from './chapters/act2'
+import { FINALE_CHAPTERS } from './chapters/finale'
 import { PROLOGUE } from './chapters/prologue'
 import type {
   StoryBeat,
@@ -9,11 +12,22 @@ import type {
   StoryScene,
 } from './types'
 
-export const STORY_CHAPTERS: StoryChapter[] = [PROLOGUE]
+export const STORY_CHAPTERS: StoryChapter[] = [PROLOGUE, ...ACT1_CHAPTERS, ...ACT2_CHAPTERS, ...FINALE_CHAPTERS].sort(
+  (a, b) => a.order - b.order,
+)
 
 const CHAPTER_MAP: Record<string, StoryChapter> = Object.fromEntries(
   STORY_CHAPTERS.map((chapter) => [chapter.id, chapter]),
 )
+
+export function getChapter(id: string): StoryChapter | undefined {
+  return CHAPTER_MAP[id]
+}
+
+export function getNextChapter(id: string): StoryChapter | undefined {
+  const idx = STORY_CHAPTERS.findIndex((chapter) => chapter.id === id)
+  return idx >= 0 ? STORY_CHAPTERS[idx + 1] : undefined
+}
 
 export interface BeatLocation {
   beat: StoryBeat
@@ -21,10 +35,6 @@ export interface BeatLocation {
   sceneIndex: number
   beatIndex: number
   globalIndex: number
-}
-
-export function getChapter(id: string): StoryChapter | undefined {
-  return CHAPTER_MAP[id]
 }
 
 export function flattenBeats(chapter: StoryChapter): BeatLocation[] {
