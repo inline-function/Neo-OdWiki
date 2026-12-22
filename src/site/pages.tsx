@@ -308,14 +308,20 @@ const SITE_NEWS = [
   {
     date: '2026.11.18',
     title: '右美沙芬列管',
-    text: '右美沙芬列入管制。墙内买不到常用药，有人开始乱吃；墙外有人转去碰更危险的东西。南鸢把列管的功过从“三七开”改成了“一九开”。',
+    text: '右美沙芬列入管制，墙内缺药，墙外转向更危险的东西。',
     href: '#/fragment/f06',
   },
   {
-    date: '2026.11.12',
-    title: '愈美片与普瑞巴林加强管制',
-    text: '愈美片、普瑞巴林加强管制。药店货架空了一排；需要它们的人，也跟着买不到了。',
-    href: '#/fragment/f06',
+    date: '2026.04.12',
+    title: '紧急委员会处置公告',
+    text: '原编辑组成员 Sakura 被除名并逐出高原，紧急委员会随后闭会。',
+    href: '#/notice/2026-04',
+  },
+  {
+    date: '2026.04.08',
+    title: '禁毒视频点名「境外 OD 教程网」',
+    text: '视频点名“境外 OD 教程网”，圈里恐慌互责；模因部当日介入降噪。',
+    href: '#/news/2026-04-08',
   },
 ]
 
@@ -340,6 +346,24 @@ export function HomePage() {
           <a className="btn btn-enter btn-enter-lg" href="#/play">
             <span aria-hidden="true">▶</span> {t('走入高原')}
           </a>
+          <button
+            type="button"
+            className="btn btn-enter btn-enter-lg preface-cta-dlc"
+            disabled
+            title={t('DLC 筹备中')}
+          >
+            <span aria-hidden="true">▶</span> {t('稍尽春风')}
+            <em className="preface-dlc-tag">DLC</em>
+          </button>
+          <button
+            type="button"
+            className="btn btn-enter btn-enter-lg preface-cta-dlc"
+            disabled
+            title={t('DLC 筹备中')}
+          >
+            <span aria-hidden="true">▶</span> {t('敬请期待')}
+            <em className="preface-dlc-tag">DLC</em>
+          </button>
         </div>
       </section>
 
@@ -349,7 +373,13 @@ export function HomePage() {
           <a className="wf-treaty-strip" href="#/entry/e-bukuosan">
             <span className="treaty-title">{t('OD 不扩散条约')}</span>
             <span className="treaty-desc">
-              {t('2024 年 1 月立下的一份公约：od 的信息不往外传。它只撑了不到两年，到 2025 年夏天已经没人当回事。')}
+              {t('2024 年 1 月立下，现行有效。它被架空过，却始终没有失效；2026 年 4 月，紧急委员会裁定它继续有效。')}
+            </span>
+          </a>
+          <a className="wf-treaty-strip wf-declare-strip" href="#/notice/statement">
+            <span className="treaty-title">{t('站点声明')}</span>
+            <span className="treaty-desc">
+              {t('本站点从来不卖药，也不与任何药商合作。凡以本站名义卖药、招揽合作或代购的，均与本站无关。')}
             </span>
           </a>
         </section>
@@ -362,11 +392,13 @@ export function HomePage() {
             <ul className="news-list">
               {SITE_NEWS.map((n) => (
                 <li key={n.title} className="news-item">
-                  <span className="news-date">{n.date}</span>
                   <div className="news-body">
-                    <a className="news-title" href={n.href}>
-                      {t(n.title)}
-                    </a>
+                    <div className="news-head-row">
+                      <a className="news-title" href={n.href}>
+                        {t(n.title)}
+                      </a>
+                      <span className="news-date">{n.date}</span>
+                    </div>
                     <p>{t(n.text)}</p>
                   </div>
                 </li>
@@ -860,11 +892,6 @@ export function EntriesPage({ initialCat }: { initialCat?: string } = {}) {
 export function EntryReader({ id }: { id?: string }) {
   const entry = getEntry(id)
   if (!entry) return <NotFound title={t('没有这个词条')} />
-  const people = entry.people.map(getPerson).filter(Boolean) as Person[]
-  const isDrug = !!(entry.drugTags && entry.drugMeta)
-  const backlinks = FRAGMENTS.filter(
-    (f) => !f.locked && (f.entries.includes(entry.id) || entry.related.includes(f.id)),
-  )
   return (
     <div className="reader">
       <div className="reader-head">
@@ -926,59 +953,12 @@ export function EntryReader({ id }: { id?: string }) {
           </>
         )}
       </div>
-      <div className={isDrug ? 'reader-layout drug-reader-layout' : 'reader-layout'}>
+      <div className="reader-layout entry-reader-layout">
         <article className="paper">
           <span className="paper-stamp">{t('词条')} · {entry.code}</span>
           {entry.drugTags && entry.drugMeta && <h2 className="drug-desc-title">{t('药品描述')}</h2>}
           <Blocks blocks={entry.body} />
         </article>
-        {!isDrug && (
-          <aside className="reader-aside">
-            <div className="aside-card">
-              <div className="aside-title">{t('词条')}</div>
-              <dl className="kv">
-                <div>
-                  <dt>{t('分类')}</dt>
-                  <dd>{t(entry.category)}</dd>
-                </div>
-                <div>
-                  <dt>{t('编码')}</dt>
-                  <dd>{entry.code}</dd>
-                </div>
-                <div>
-                  <dt>{t('出现于')}</dt>
-                  <dd>{t('{n} 片碎片', { n: backlinks.length })}</dd>
-                </div>
-              </dl>
-            </div>
-            {people.length > 0 && (
-              <div className="aside-card">
-                <div className="aside-title">{t('人物')}</div>
-                <div className="aside-list">
-                  {people.map((p) => (
-                    <a key={p.id} className="aside-link" href={`#/person/${p.id}`}>
-                      <span>{p.name}</span>
-                      <em>→</em>
-                    </a>
-                  ))}
-                </div>
-              </div>
-            )}
-            {backlinks.length > 0 && (
-              <div className="aside-card">
-                <div className="aside-title">{t('碎片')}</div>
-                <div className="aside-list">
-                  {backlinks.map((f) => (
-                    <a key={f.id} className="aside-link" href={`#/fragment/${f.id}`}>
-                      <span>{f.title}</span>
-                      <em>{f.code} →</em>
-                    </a>
-                  ))}
-                </div>
-              </div>
-            )}
-          </aside>
-        )}
       </div>
     </div>
   )
