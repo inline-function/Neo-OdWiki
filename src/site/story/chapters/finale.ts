@@ -962,14 +962,6 @@ export const FINALE_CHAPTERS: StoryChapter[] = [
             "mode": "narration",
             "who": "narrator",
             "text": "他从那栋楼上跳了下去。"
-          },
-          {
-            "id": "fin-s6-06",
-            "kind": "line",
-            "mode": "narration",
-            "who": "narrator",
-            "text": "第二次余晖也是最后一次余晖。",
-            "effect": "big"
           }
         ]
       },
@@ -1293,35 +1285,6 @@ export const FINALE_CHAPTERS: StoryChapter[] = [
             "mode": "narration",
             "who": "narrator",
             "text": "早点死了算了，不要浪费社会资源。"
-          },
-          {
-            "id": "epi-s1-13",
-            "kind": "line",
-            "mode": "narration",
-            "who": "narrator",
-            "text": "他们不是在找乐子。"
-          },
-          {
-            "id": "epi-s1-14",
-            "kind": "line",
-            "mode": "narration",
-            "who": "narrator",
-            "text": "他们不是想死。"
-          },
-          {
-            "id": "epi-s1-15",
-            "kind": "line",
-            "mode": "narration",
-            "who": "narrator",
-            "text": "他们只是不想那么难受。"
-          },
-          {
-            "id": "epi-s1-16",
-            "kind": "line",
-            "mode": "narration",
-            "who": "narrator",
-            "text": "人们将往何处去？",
-            "effect": "big"
           }
         ]
       }

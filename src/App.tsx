@@ -3,7 +3,7 @@ import './styles.css'
 import './site/scp.css'
 import { Footer, Sidebar, SiteHeader, TopStrip } from './site/chrome'
 import { getEntry, getFragment, getPerson, setContentLocale } from './site/content'
-import { setLocale, t } from './site/i18n'
+import { setLocale, t, type Locale } from './site/i18n'
 import { ConsentModal, SearchOverlay } from './site/overlays'
 import {
   EntriesPage,
@@ -17,13 +17,18 @@ import {
   SettingsPage,
 } from './site/pages'
 import { useRoute, type Route } from './site/router'
+import { DepartmentsPage } from './site/DepartmentsPage'
+import { DepartmentPage } from './site/DepartmentPage'
+import { IntroPage } from './site/IntroPage'
+import { getDepartment } from './site/departments'
+import { localizeDepartment } from './site/departments.en'
 import { SceneRoute } from './site/SceneRoute'
 import { PlayRoute } from './site/story/PlayRoute'
 import { useBgm } from './site/audio/useBgm'
 import { WIKI_TRACK } from './site/audio/tracks'
 import { useProgress } from './site/store'
 
-function titleFor(route: Route): string {
+function titleFor(route: Route, locale: Locale): string {
   switch (route.name) {
     case 'home':
       return t('OverdoseWiki · 档案站')
@@ -45,6 +50,14 @@ function titleFor(route: Route): string {
       const p = getPerson(route.id)
       return `${p ? p.name : t('人物')} · OverdoseWiki`
     }
+    case 'departments':
+      return t('部门 · OverdoseWiki')
+    case 'department': {
+      const d = getDepartment(route.id)
+      return `${d ? localizeDepartment(d, locale).name : t('部门')} · OverdoseWiki`
+    }
+    case 'intro':
+      return t('简介 · OverdoseWiki')
     case 'settings':
       return t('设置 · OverdoseWiki')
     case 'scene':
@@ -96,7 +109,7 @@ export default function App() {
   }, [searchOpen, route.name])
 
   useEffect(() => {
-    document.title = titleFor(route)
+    document.title = titleFor(route, progress.locale)
   }, [route, progress.locale])
 
   useEffect(() => {
@@ -126,7 +139,10 @@ export default function App() {
           {route.name === 'entries' && <EntriesPage initialCat={route.query.cat} />}
           {route.name === 'entry' && <EntryReader id={route.id} />}
           {route.name === 'people' && <PeoplePage />}
+          {route.name === 'departments' && <DepartmentsPage />}
+          {route.name === 'department' && <DepartmentPage id={route.id} />}
           {route.name === 'person' && <PersonReader id={route.id} />}
+          {route.name === 'intro' && <IntroPage />}
           {route.name === 'settings' && <SettingsPage />}
           {route.name === 'notfound' && <NotFound />}
         </main>

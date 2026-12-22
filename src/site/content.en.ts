@@ -189,7 +189,7 @@ export const EN_FRAGMENTS: Record<string, FragmentText> = {
       },
       {
         "type": "p",
-        "text": "This fight was the deepest cut in the site. Walking toward \"moralizing\" failed; letting the libertarian side have its way also failed. This work takes the third position: no slogans, no methods, only a record of what happened."
+        "text": "This fight was the deepest cut in the site. Walking toward \"moralizing\" failed; letting the libertarian side have its way also failed. This work takes the third position: no slogans. Only a record of what happened."
       }
     ],
     "tags": [
@@ -3014,7 +3014,7 @@ export const EN_FRAGMENTS: Record<string, FragmentText> = {
         }
       ],
       "dual": {
-        "heading": "Two readings · no verdict",
+        "heading": "Two readings",
         "a": {
           "label": "Reading A · What was said in public",
           "body": "\"I never saved Ayaka. I had it straight by March 2024 that she was a complete wreck, beyond saving.\" That is what Goto said in public. Look at it kindly: by the end he really had let go. Look at it unkindly: he could not admit \"I tried to save her and still failed\", because that would make the thing he believed in fall apart.",
@@ -3022,7 +3022,7 @@ export const EN_FRAGMENTS: Record<string, FragmentText> = {
         },
         "b": {
           "label": "Reading B · What the DMs show",
-          "body": "But the care in the private messages isn't fake either. \"There's still time. There's always still time,\" late-night replies, asking her to play games. And he wasn't the only one caring for her: in the end the one who stayed with her was the Sister; he was far away. Both readings stay on file. This page does not stamp either one.",
+          "body": "But the care in the private messages isn't fake either. \"There's still time. There's always still time,\" late-night replies, asking her to play games. And he wasn't the only one caring for her: in the end the one who stayed with her was the Sister; he was far away. Both readings stay on file.",
           "cite": "RP-49:933,1172"
         }
       },
@@ -3194,7 +3194,7 @@ export const EN_ENTRIES: Record<string, EntryText> = {
   },
   "e-luoshengmen": {
     "title": "Rashomon",
-    "summary": "The same event always has several versions. This archive does not judge who is right, only records who stood where and said what.",
+    "summary": "The same event always has several versions. The archive records who stood where and said what.",
     "body": [
       {
         "type": "p",
@@ -3206,7 +3206,7 @@ export const EN_ENTRIES: Record<string, EntryText> = {
       },
       {
         "type": "quote",
-        "text": "We record the infighting without judging who was right. We record only one thing: how a site that tried to reduce harm was torn apart by the very people it meant to protect.",
+        "text": "We record one thing: how a site that tried to reduce harm was torn apart by the very people it meant to protect.",
         "cite": "Civil War feature · Closing note"
       }
     ]

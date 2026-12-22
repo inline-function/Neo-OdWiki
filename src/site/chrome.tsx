@@ -1,4 +1,4 @@
-import { ENTRIES, getEntry } from './content'
+import { getEntry } from './content'
 import { t } from './i18n'
 import type { Route } from './router'
 import { patchProgress, useProgress } from './store'
@@ -120,6 +120,16 @@ export function Sidebar({ route }: { route: Route }) {
             </a>
           </li>
           <li>
+            <a className={route.name === 'intro' ? 'side-link active' : 'side-link'} href="#/intro">
+              {t('简介')}
+            </a>
+          </li>
+          <li>
+            <a className={route.name === 'departments' || route.name === 'department' ? 'side-link active' : 'side-link'} href="#/departments">
+              {t('部门')}
+            </a>
+          </li>
+          <li>
             <a className={route.name === 'settings' ? 'side-link active' : 'side-link'} href="#/settings">
               {t('设置')}
             </a>
@@ -137,7 +147,6 @@ export function Sidebar({ route }: { route: Route }) {
                 href={`#/entries?cat=${encodeURIComponent(cat)}`}
               >
                 {t(cat)}
-                <kbd>{ENTRIES.filter((e) => e.category === cat).length}</kbd>
               </a>
             </li>
           ))}
@@ -147,7 +156,6 @@ export function Sidebar({ route }: { route: Route }) {
               href={`#/entries?cat=${encodeURIComponent('学科引论')}`}
             >
               {t('学科引论')}
-              <kbd>{ENTRIES.filter((e) => e.category === '学科引论').length}</kbd>
             </a>
             <ul className="side-sub">
               {PRIMERS.map((d) => (
