@@ -50,7 +50,7 @@ export function CastPreview() {
             </div>
             <div className="play-hud-right">
               <a className="play-back" href="#/play">
-                {t('序章')} →
+                {t('剧情目录')} →
               </a>
             </div>
           </div>

@@ -70,7 +70,7 @@ export function parseRoute(hash: string): Route {
     case 'play':
       return b
         ? { name: 'play', id: b, path: withQ(`/play/${b}`), query }
-        : { name: 'play', id: 'prologue', path: withQ('/play'), query }
+        : { name: 'play', id: 'catalog', path: withQ('/play'), query }
     default:
       return { name: 'notfound', path: withQ('/' + raw), query }
   }

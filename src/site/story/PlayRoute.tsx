@@ -7,6 +7,7 @@ import {
   firstBeatId,
   flattenBeats,
   getChapter,
+  getNextChapter,
   locateBeat,
   nextBeatId,
   resolveResumeBeat,
@@ -14,10 +15,12 @@ import {
 import { MINI_GAME_REGISTRY, type MiniGameResult } from './mini-games/registry'
 import { getStoryBeatText, getStoryChapterMeta, getStorySceneMeta, localizeBeat } from './localize'
 import { CastPreview } from './CastPreview'
+import { StoryCatalog } from './StoryCatalog'
 import { getSpeakerPortrait, PORTRAIT_SPEAKERS } from './cast'
 import {
   STORY_WHO_NAME,
   STORY_WHO_TONE,
+  type StoryChoiceOption,
   type StoryFlags,
   type StoryLineBeat,
   type StoryLogEntry,
@@ -40,6 +43,8 @@ const SPEAKER_AVATAR: Record<Exclude<StoryWho, 'narrator'>, string> = {
   ayakaSister: '/media/story/av-sister.png',
   sister: '/media/story/av-sister.png',
   police: '/media/story/av-police.png',
+  youzai: '/media/story/av-youzai.png',
+  xiaoyu: '/media/story/av-xiaoyu.png',
 }
 
 function typingDelay(ch: string, next: string | undefined): number {
@@ -189,7 +194,9 @@ function StoryPlayer({ chapterId = 'prologue' }: { chapterId?: string }) {
   // warm the scene art so scene changes don't flash
   useEffect(() => {
     if (!chapter) return
-    const urls = new Set(chapter.scenes.map((s) => `/media/story/bg-${s.motif}.png`))
+    const urls = new Set(
+      chapter.scenes.filter((s) => s.motif !== 'void').map((s) => `/media/story/bg-${s.motif}.png`),
+    )
     urls.add('/media/story/bg-cover.png')
     PORTRAIT_SPEAKERS.forEach((speaker) => {
       const p = getSpeakerPortrait(speaker)
@@ -264,6 +271,30 @@ function StoryPlayer({ chapterId = 'prologue' }: { chapterId?: string }) {
       persist(nextId, false, nextFlags, logAfter)
     },
     [chapter, beat, flags, log, persist, reduceMotion],
+  )
+
+  const chooseOption = useCallback(
+    (option: StoryChoiceOption) => {
+      if (!chapter || !beat || beat.kind !== 'choice' || menuOpen || backlogOpen) return
+      const nextFlags = { ...flags, ...(option.flags ?? {}) }
+      const nextLog = appendLog(log, { id: beat.id, option: option.id })
+      setFlags(nextFlags)
+      const nextId = nextBeatId(chapter, beat.id)
+      if (!nextId) {
+        setLog(nextLog)
+        persist(beat.id, true, nextFlags, nextLog)
+        setMode('end')
+        return
+      }
+      const nextLoc = locateBeat(chapter, nextId)
+      const logAfter = nextLoc?.beat.kind === 'line' ? appendLog(nextLog, { id: nextId }) : nextLog
+      setLog(logAfter)
+      setCurrentId(nextId)
+      setVisible(0)
+      setTyping(nextLoc?.beat.kind === 'line' && !reduceMotion)
+      persist(nextId, false, nextFlags, logAfter)
+    },
+    [chapter, beat, menuOpen, backlogOpen, flags, log, persist, reduceMotion],
   )
 
   const openMenu = useCallback(() => {
@@ -353,7 +384,10 @@ function StoryPlayer({ chapterId = 'prologue' }: { chapterId?: string }) {
               <h1 className="play-end-title">{t('本章尚未开放')}</h1>
               <div className="play-cover-rule" aria-hidden="true" />
               <div className="play-end-actions">
-                <a className="btn btn-enter" href="#/">
+                <a className="btn btn-enter" href="#/play">
+                  {t('剧情目录')}
+                </a>
+                <a className="btn btn-ghost" href="#/">
                   {t('返回档案')}
                 </a>
               </div>
@@ -367,6 +401,8 @@ function StoryPlayer({ chapterId = 'prologue' }: { chapterId?: string }) {
   const chapterMeta = getStoryChapterMeta(chapter, progress.locale)
   const chapterLabel = `${chapterMeta.numberLabel} · ${chapterMeta.title}`
   const sceneMeta = scene ? getStorySceneMeta(chapter.id, scene, progress.locale) : null
+  const nextChapter = getNextChapter(chapter.id)
+  const nextChapterMeta = nextChapter ? getStoryChapterMeta(nextChapter, progress.locale) : null
 
   const finalLine = (() => {
     const all = flattenBeats(chapter)
@@ -400,6 +436,17 @@ function StoryPlayer({ chapterId = 'prologue' }: { chapterId?: string }) {
               : t('一张图片')
         return { key: `${entry.id}-${i}`, kind: 'system', who: 'narrator' as const, text, meta: undefined }
       }
+      if (b.kind === 'choice') {
+        const opt = b.options.find((o) => o.id === entry.option)
+        if (!opt) return null
+        return {
+          key: `${entry.id}-${i}`,
+          kind: 'choice',
+          who: 'narrator' as const,
+          text: opt.label,
+          meta: undefined,
+        }
+      }
       return null
     })
     .filter(Boolean) as {
@@ -417,7 +464,7 @@ function StoryPlayer({ chapterId = 'prologue' }: { chapterId?: string }) {
         ? t('你没有点开')
         : ''
 
-  const motif = mode === 'cover' ? 'cover' : mode === 'end' ? 'dusk' : scene?.motif ?? 'night'
+  const motif = mode === 'cover' ? 'cover' : scene?.motif ?? 'dusk'
   const stageTone =
     localizedBeat?.kind === 'line' && localizedBeat.who !== 'narrator'
       ? STORY_WHO_TONE[localizedBeat.who]
@@ -451,10 +498,14 @@ function StoryPlayer({ chapterId = 'prologue' }: { chapterId?: string }) {
         <div className="play-hud-right">
           {mode === 'stage' && sceneMeta && (
             <span className="play-hud-scene">
-              <span className="play-hud-time">{sceneMeta.time}</span>
-              <span className="play-hud-sep" aria-hidden="true">
-                /
-              </span>
+              {sceneMeta.time && (
+                <>
+                  <span className="play-hud-time">{sceneMeta.time}</span>
+                  <span className="play-hud-sep" aria-hidden="true">
+                    /
+                  </span>
+                </>
+              )}
               <span>{sceneMeta.label}</span>
             </span>
           )}
@@ -493,8 +544,14 @@ function StoryPlayer({ chapterId = 'prologue' }: { chapterId?: string }) {
         <div className="story-beat story-choice">
           {localizedBeat.prompt && <p className="story-line-text">{localizedBeat.prompt}</p>}
           <div className="choice-row">
-            {localizedBeat.options.map((opt) => (
-              <button key={opt.id} type="button" className="choice-opt">
+            {localizedBeat.options.map((opt, idx) => (
+              <button
+                key={opt.id}
+                type="button"
+                className="choice-opt"
+                onClick={() => chooseOption(opt)}
+                autoFocus={idx === 0}
+              >
                 {opt.label}
               </button>
             ))}
@@ -571,7 +628,9 @@ function StoryPlayer({ chapterId = 'prologue' }: { chapterId?: string }) {
               <p className="play-cover-kicker">
                 {t('剧情档案')} / {chapterMeta.numberLabel}
               </p>
-              <h1 className="play-cover-title">{chapterMeta.title}</h1>
+              <h1 className={`play-cover-title${Array.from(chapterMeta.title).length > 5 ? ' is-long' : ''}`}>
+                {chapterMeta.title}
+              </h1>
               <div className="play-cover-rule" aria-hidden="true" />
               <div className="play-cover-meta">
                 <span className="play-cover-date">{chapterMeta.date}</span>
@@ -614,15 +673,23 @@ function StoryPlayer({ chapterId = 'prologue' }: { chapterId?: string }) {
               {finalLine && <p className="play-end-line">{finalLineText}</p>}
               {echo && <p className="play-end-echo">{echo}</p>}
               <div className="play-end-actions">
+                {nextChapter && nextChapterMeta ? (
+                  <a className="btn btn-enter play-end-next-btn" href={`#/play/${nextChapter.id}`}>
+                    {t('下一章')} · {nextChapterMeta.title}
+                    <span aria-hidden="true"> ▸</span>
+                  </a>
+                ) : (
+                  <span className="play-end-fin">{t('全书完')}</span>
+                )}
                 <button type="button" className="btn btn-ghost" onClick={restartChapter}>
-                  {t('重看序章')}
+                  {t('重看本章')}
                 </button>
-                <a className="btn btn-enter" href="#/">
+                <a className="btn btn-ghost" href="#/play">
+                  {t('剧情目录')}
+                </a>
+                <a className="btn btn-ghost" href="#/">
                   {t('返回档案')}
                 </a>
-              </div>
-              <div className="play-end-next">
-                <span className="play-coming">{t('第一幕 · 制作中')}</span>
               </div>
             </div>
           </main>
@@ -659,7 +726,7 @@ function StoryPlayer({ chapterId = 'prologue' }: { chapterId?: string }) {
                 {t('场景')} {String(sceneIndex + 1).padStart(2, '0')}
               </span>
               <span className="play-scene-name">{sceneMeta?.label}</span>
-              <span className="play-scene-time">{sceneMeta?.time}</span>
+              {sceneMeta?.time && <span className="play-scene-time">{sceneMeta.time}</span>}
             </div>
           </div>
 
@@ -762,6 +829,9 @@ function StoryPlayer({ chapterId = 'prologue' }: { chapterId?: string }) {
                 <span>{t('减少动态效果')}</span>
                 <span>{progress.reduceMotion ? t('开') : t('关')}</span>
               </button>
+              <a className="btn btn-ghost btn-block" href="#/play">
+                {t('剧情目录')}
+              </a>
               <a className="btn btn-ghost btn-block" href="#/settings">
                 {t('站点设置')}
               </a>
@@ -807,7 +877,9 @@ function StoryPlayer({ chapterId = 'prologue' }: { chapterId?: string }) {
                       {t(STORY_WHO_NAME[item.who])}
                     </span>
                   ) : (
-                    <span className="story-log-who story-log-who-narr">{t('旁白')}</span>
+                    <span className="story-log-who story-log-who-narr">
+                      {item.kind === 'choice' ? t('选项') : t('旁白')}
+                    </span>
                   )}
                   <span className="story-log-text">{item.text}</span>
                 </div>
@@ -822,7 +894,8 @@ function StoryPlayer({ chapterId = 'prologue' }: { chapterId?: string }) {
   )
 }
 
-export function PlayRoute({ chapterId = 'prologue' }: { chapterId?: string }) {
+export function PlayRoute({ chapterId = 'catalog' }: { chapterId?: string }) {
+  if (chapterId === 'catalog') return <StoryCatalog />
   if (chapterId === 'cast') return <CastPreview />
   return <StoryPlayer chapterId={chapterId} />
 }
