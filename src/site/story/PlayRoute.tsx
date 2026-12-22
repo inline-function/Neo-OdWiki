@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type MouseEvent } from 'react'
 import { ConsentModal } from '../overlays'
 import { t } from '../i18n'
-import { patchProgress, resetStoryChapter, saveStoryChapter, useProgress } from '../store'
+import { patchProgress, resetStory, resetStoryChapter, saveStoryChapter, useProgress } from '../store'
 import {
   appendLog,
   firstBeatId,
@@ -15,12 +15,16 @@ import {
 import { MINI_GAME_REGISTRY, type MiniGameResult } from './mini-games/registry'
 import { getStoryBeatText, getStoryChapterMeta, getStorySceneMeta, localizeBeat } from './localize'
 import { CastPreview } from './CastPreview'
-import { StoryCatalog } from './StoryCatalog'
+import { StoryGate } from './StoryGate'
 import { getSpeakerPortrait, PORTRAIT_SPEAKERS } from './cast'
+import { pauseStoryMusic, setStoryMusic } from './music'
+import { clearAutoContinue, markAutoContinue, peekAutoContinue } from './flow'
 import {
   STORY_WHO_NAME,
   STORY_WHO_TONE,
   type StoryChoiceOption,
+  type StoryEmote,
+  type StoryFilter,
   type StoryFlags,
   type StoryLineBeat,
   type StoryLogEntry,
@@ -45,6 +49,13 @@ const SPEAKER_AVATAR: Record<Exclude<StoryWho, 'narrator'>, string> = {
   police: '/media/story/av-police.png',
   youzai: '/media/story/av-youzai.png',
   xiaoyu: '/media/story/av-xiaoyu.png',
+}
+
+const EMOTE_GLYPH: Record<StoryEmote, string> = {
+  question: '?',
+  exclaim: '!',
+  dots: '…',
+  heart: '♥',
 }
 
 function typingDelay(ch: string, next: string | undefined): number {
@@ -93,14 +104,21 @@ function initialFromSave(
   return { mode: 'stage' as Mode, id, flags: save.flags ?? {}, log }
 }
 
-function StoryPlayer({ chapterId = 'prologue' }: { chapterId?: string }) {
+function StoryPlayer({ chapterId = 'higan' }: { chapterId?: string }) {
   const progress = useProgress()
   const chapter = getChapter(chapterId)
   const prefersReduce = usePrefersReducedMotion()
   const reduceMotion = progress.reduceMotion || prefersReduce
 
   const saved = progress.story.chapters[chapterId]
-  const initial = useMemo(() => initialFromSave(chapterId, saved), []) // eslint-disable-line react-hooks/exhaustive-deps
+  const autoStart = useMemo(() => !!chapter && peekAutoContinue(chapterId), []) // eslint-disable-line react-hooks/exhaustive-deps
+  const initial = useMemo(() => {
+    if (autoStart && chapter) {
+      const id = firstBeatId(chapter)
+      return { mode: 'stage' as Mode, id, flags: {} as StoryFlags, log: [{ id }] as StoryLogEntry[] }
+    }
+    return initialFromSave(chapterId, saved)
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
   const [mode, setMode] = useState<Mode>(initial.mode)
   const [currentId, setCurrentId] = useState(initial.id)
@@ -110,6 +128,8 @@ function StoryPlayer({ chapterId = 'prologue' }: { chapterId?: string }) {
   const [typing, setTyping] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [backlogOpen, setBacklogOpen] = useState(false)
+  const [menuConfirmReset, setMenuConfirmReset] = useState(false)
+  const [chapterCut, setChapterCut] = useState(autoStart)
 
   const timerRef = useRef<number | null>(null)
   const menuFirstRef = useRef<HTMLButtonElement>(null)
@@ -141,6 +161,19 @@ function StoryPlayer({ chapterId = 'prologue' }: { chapterId?: string }) {
     [chapter],
   )
 
+  useEffect(() => {
+    if (!autoStart || !chapter) return
+    clearAutoContinue(chapter.id)
+    const id = firstBeatId(chapter)
+    saveStoryChapter(chapter.id, { at: id, done: false, flags: {}, log: [{ id }] })
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
+    if (!chapterCut) return
+    const timer = window.setTimeout(() => setChapterCut(false), 1250)
+    return () => window.clearTimeout(timer)
+  }, [chapterCut])
+
   const completeTyping = useCallback(() => {
     stopTimer()
     setVisible(chars.length)
@@ -150,7 +183,7 @@ function StoryPlayer({ chapterId = 'prologue' }: { chapterId?: string }) {
   // typewriter for the current line (re-runs when the localized text changes, e.g. locale switch)
   useEffect(() => {
     stopTimer()
-    if (mode !== 'stage' || !localizedBeat || localizedBeat.kind !== 'line') {
+    if (mode !== 'stage' || !localizedBeat || localizedBeat.kind !== 'line' || chapterCut) {
       setVisible(0)
       setTyping(false)
       return
@@ -181,7 +214,7 @@ function StoryPlayer({ chapterId = 'prologue' }: { chapterId?: string }) {
       cancelled = true
       stopTimer()
     }
-  }, [mode, currentId, localizedBeat, chars, reduceMotion, stopTimer])
+  }, [mode, currentId, localizedBeat, chars, reduceMotion, stopTimer, chapterCut])
 
   // focus management for overlays
   useEffect(() => {
@@ -200,9 +233,29 @@ function StoryPlayer({ chapterId = 'prologue' }: { chapterId?: string }) {
     urls.add('/media/story/bg-cover.png')
     PORTRAIT_SPEAKERS.forEach((speaker) => {
       const p = getSpeakerPortrait(speaker)
-      if (!p) return
-      urls.add(p.sprite)
-      urls.add(p.face)
+      if (p) {
+        urls.add(p.sprite)
+        urls.add(p.face)
+      }
+    })
+    chapter.scenes.forEach((s) => {
+      Object.entries(s.mood ?? {}).forEach(([who, expr]) => {
+        if (!expr || who === 'narrator') return
+        const p = getSpeakerPortrait(who as StorySpeaker, expr)
+        if (p) {
+          urls.add(p.sprite)
+          urls.add(p.face)
+        }
+      })
+      s.beats.forEach((b) => {
+        if (b.kind === 'line' && b.expression && b.who !== 'narrator') {
+          const p = getSpeakerPortrait(b.who, b.expression)
+          if (p) {
+            urls.add(p.sprite)
+            urls.add(p.face)
+          }
+        }
+      })
     })
     urls.forEach((url) => {
       const img = new Image()
@@ -225,8 +278,23 @@ function StoryPlayer({ chapterId = 'prologue' }: { chapterId?: string }) {
     saveStoryChapter(chapter.id, { at: id, done: false, flags: {}, log: nextLog })
   }, [chapter, reduceMotion])
 
+  const finishChapter = useCallback(
+    (doneAt: string, doneFlags: StoryFlags, doneLog: StoryLogEntry[]) => {
+      if (!chapter) return
+      persist(doneAt, true, doneFlags, doneLog)
+      const next = getNextChapter(chapter.id)
+      if (next) {
+        markAutoContinue(next.id)
+        window.location.hash = `#/play/${next.id}`
+        return
+      }
+      setMode('end')
+    },
+    [chapter, persist],
+  )
+
   const advance = useCallback(() => {
-    if (!chapter || mode !== 'stage' || !beat || menuOpen || backlogOpen) return
+    if (!chapter || mode !== 'stage' || !beat || menuOpen || backlogOpen || chapterCut) return
     if (beat.kind === 'miniGame') return
     if (beat.kind === 'choice') return
     if (!fullLineDone) {
@@ -235,9 +303,7 @@ function StoryPlayer({ chapterId = 'prologue' }: { chapterId?: string }) {
     }
     const nextId = nextBeatId(chapter, beat.id)
     if (!nextId) {
-      const doneFlags = flags
-      persist(beat.id, true, doneFlags, log)
-      setMode('end')
+      finishChapter(beat.id, flags, log)
       return
     }
     const nextLoc = locateBeat(chapter, nextId)
@@ -247,7 +313,21 @@ function StoryPlayer({ chapterId = 'prologue' }: { chapterId?: string }) {
     setVisible(0)
     setTyping(nextLoc?.beat.kind === 'line' && !reduceMotion)
     persist(nextId, false, flags, nextLog)
-  }, [chapter, mode, beat, menuOpen, backlogOpen, fullLineDone, completeTyping, flags, log, persist, reduceMotion])
+  }, [
+    chapter,
+    mode,
+    beat,
+    menuOpen,
+    backlogOpen,
+    chapterCut,
+    fullLineDone,
+    completeTyping,
+    flags,
+    log,
+    persist,
+    reduceMotion,
+    finishChapter,
+  ])
 
   const completeMiniGame = useCallback(
     (result: MiniGameResult) => {
@@ -258,8 +338,7 @@ function StoryPlayer({ chapterId = 'prologue' }: { chapterId?: string }) {
       const nextId = nextBeatId(chapter, beat.id)
       if (!nextId) {
         setLog(nextLog)
-        persist(beat.id, true, nextFlags, nextLog)
-        setMode('end')
+        finishChapter(beat.id, nextFlags, nextLog)
         return
       }
       const nextLoc = locateBeat(chapter, nextId)
@@ -270,7 +349,7 @@ function StoryPlayer({ chapterId = 'prologue' }: { chapterId?: string }) {
       setTyping(nextLoc?.beat.kind === 'line' && !reduceMotion)
       persist(nextId, false, nextFlags, logAfter)
     },
-    [chapter, beat, flags, log, persist, reduceMotion],
+    [chapter, beat, flags, log, persist, reduceMotion, finishChapter],
   )
 
   const chooseOption = useCallback(
@@ -282,8 +361,7 @@ function StoryPlayer({ chapterId = 'prologue' }: { chapterId?: string }) {
       const nextId = nextBeatId(chapter, beat.id)
       if (!nextId) {
         setLog(nextLog)
-        persist(beat.id, true, nextFlags, nextLog)
-        setMode('end')
+        finishChapter(beat.id, nextFlags, nextLog)
         return
       }
       const nextLoc = locateBeat(chapter, nextId)
@@ -294,24 +372,43 @@ function StoryPlayer({ chapterId = 'prologue' }: { chapterId?: string }) {
       setTyping(nextLoc?.beat.kind === 'line' && !reduceMotion)
       persist(nextId, false, nextFlags, logAfter)
     },
-    [chapter, beat, menuOpen, backlogOpen, flags, log, persist, reduceMotion],
+    [chapter, beat, menuOpen, backlogOpen, flags, log, persist, reduceMotion, finishChapter],
   )
 
   const openMenu = useCallback(() => {
     if (beat?.kind === 'line' && !fullLineDone) completeTyping()
+    setMenuConfirmReset(false)
     setMenuOpen(true)
   }, [beat, fullLineDone, completeTyping])
 
-  const openBacklog = useCallback(() => {
-    if (beat?.kind === 'line' && !fullLineDone) completeTyping()
-    setBacklogOpen(true)
-  }, [beat, fullLineDone, completeTyping])
+  const restartWholeStory = useCallback(() => {
+    resetStory()
+    setMenuOpen(false)
+    setBacklogOpen(false)
+    setMenuConfirmReset(false)
+    markAutoContinue('higan')
+    window.location.hash = '#/play/higan?restart=1'
+  }, [])
 
   const restartChapter = useCallback(() => {
     if (!chapter) return
     resetStoryChapter(chapter.id)
     beginFromStart()
   }, [chapter, beginFromStart])
+
+  useEffect(() => {
+    setStoryMusic(progress.storyMusic)
+    return () => pauseStoryMusic()
+  }, [progress.storyMusic])
+
+  // auto-advance: wait for the line to finish typing, then move on by itself
+  useEffect(() => {
+    if (!progress.storyAuto || mode !== 'stage' || menuOpen || backlogOpen || chapterCut) return
+    if (!beat || beat.kind !== 'line' || !fullLineDone) return
+    const delay = Math.min(4600, 1300 + chars.length * 30)
+    const timer = window.setTimeout(() => advance(), delay)
+    return () => window.clearTimeout(timer)
+  }, [progress.storyAuto, mode, menuOpen, backlogOpen, beat, fullLineDone, chars.length, advance, chapterCut])
 
   // keyboard: Esc menu/backlog, Space/Enter advance (skip interactive targets)
   useEffect(() => {
@@ -385,7 +482,7 @@ function StoryPlayer({ chapterId = 'prologue' }: { chapterId?: string }) {
               <div className="play-cover-rule" aria-hidden="true" />
               <div className="play-end-actions">
                 <a className="btn btn-enter" href="#/play">
-                  {t('剧情目录')}
+                  {t('返回标题')}
                 </a>
                 <a className="btn btn-ghost" href="#/">
                   {t('返回档案')}
@@ -477,6 +574,21 @@ function StoryPlayer({ chapterId = 'prologue' }: { chapterId?: string }) {
     localizedBeat.who !== 'narrator'
       ? localizedBeat.who
       : undefined
+  const activeExpression =
+    localizedBeat?.kind === 'line' &&
+    localizedBeat.mode === 'dialogue' &&
+    localizedBeat.who !== 'narrator'
+      ? localizedBeat.expression ?? scene?.mood?.[localizedBeat.who] ?? 'main'
+      : 'main'
+  const activeEmote =
+    localizedBeat?.kind === 'line' &&
+    localizedBeat.mode === 'dialogue' &&
+    localizedBeat.who !== 'narrator'
+      ? localizedBeat.emote
+      : undefined
+  const beatFilter: StoryFilter | undefined =
+    localizedBeat?.kind === 'line' ? localizedBeat.filter : undefined
+  const stageFilter: StoryFilter | undefined = mode === 'stage' ? beatFilter ?? scene?.filter : undefined
   const sceneCast = (scene?.cast ?? []).filter((who) => getSpeakerPortrait(who))
   const castList: StorySpeaker[] =
     sceneCast.length > 0
@@ -579,46 +691,63 @@ function StoryPlayer({ chapterId = 'prologue' }: { chapterId?: string }) {
     if (localizedBeat.mode === 'narration' || localizedBeat.who === 'narrator') {
       return (
         <div className="story-beat story-beat-narration">
-          <div className="story-narration-head">
-            <span className="story-narration-tag">{t('旁白')}</span>
-            <span className="story-narration-rule" aria-hidden="true" />
-          </div>
-          <p className="story-line-text">{typed}</p>
+          <p className={`story-line-text${localizedBeat.effect ? ` is-${localizedBeat.effect}` : ''}`}>{typed}</p>
         </div>
       )
     }
 
+    return (
+      <div className="story-beat story-beat-dialogue">
+        <p className={`story-line-text${localizedBeat.effect ? ` is-${localizedBeat.effect}` : ''}`}>{typed}</p>
+      </div>
+    )
+  }
+
+  const renderSpeakerBar = () => {
+    if (!localizedBeat || localizedBeat.kind !== 'line') return null
+    if (localizedBeat.mode === 'narration' || localizedBeat.who === 'narrator') {
+      return (
+        <div key={`speaker-${currentId}`} className="play-speaker-bar play-speaker-bar-narr" onClick={onDialogueClick}>
+          <span className="story-narration-tag">{t('旁白')}</span>
+        </div>
+      )
+    }
     const speaker = localizedBeat.who
     const isMessage = localizedBeat.mode === 'message'
-    const portrait = isMessage ? undefined : getSpeakerPortrait(speaker)
+    const expr = localizedBeat.expression ?? scene?.mood?.[speaker] ?? 'main'
+    const portrait = isMessage ? undefined : getSpeakerPortrait(speaker, expr)
     const avatarSrc = portrait?.face ?? SPEAKER_AVATAR[speaker]
     return (
-      <div className={`story-beat ${isMessage ? 'story-beat-message' : 'story-beat-dialogue'}`}>
-        <div className="story-portrait" aria-hidden="true">
+      <div key={`speaker-${currentId}`} className="play-speaker-bar" onClick={onDialogueClick}>
+        <div className="play-speaker-avatar">
           <img src={avatarSrc} alt="" draggable={false} />
         </div>
-        <div className="story-body">
-          <div className="story-line-head">
-            <span className="story-speaker">{t(STORY_WHO_NAME[speaker])}</span>
-            {isMessage && localizedBeat.meta && (
-              <span className="story-line-meta">{localizedBeat.meta}</span>
-            )}
-            {isMessage && <span className="story-msg-tag">{t('群消息')}</span>}
-          </div>
-          <p className="story-line-text">{typed}</p>
+        <div className="play-speaker-name">
+          <span className="story-speaker">{t(STORY_WHO_NAME[speaker])}</span>
+          {isMessage && localizedBeat.meta && <span className="story-line-meta">{localizedBeat.meta}</span>}
+          {isMessage && <span className="story-msg-tag">{t('群消息')}</span>}
         </div>
       </div>
     )
   }
 
   return (
-    <div className="play-root" data-mode={mode} data-motif={motif} data-tone={stageTone}>
+    <div className="play-root" data-mode={mode} data-motif={motif} data-tone={stageTone} data-filter={stageFilter}>
       <div className="play-art" aria-hidden="true">
         <div className="play-art-img" key={`${mode}-${motif}`} data-motif={motif} />
         <div className="play-art-shade" />
         <div className="play-art-frame" />
       </div>
       <div className="scanlines" aria-hidden="true" />
+
+      {chapterCut && mode === 'stage' && (
+        <div className="play-chapter-cut" aria-hidden="true">
+          <div className="play-chapter-cut-card">
+            <span className="play-chapter-cut-no">{chapterMeta.numberLabel}</span>
+            <span className="play-chapter-cut-title">{chapterMeta.title}</span>
+          </div>
+        </div>
+      )}
 
       {mode === 'cover' && (
         <div className="play-cover">
@@ -673,20 +802,25 @@ function StoryPlayer({ chapterId = 'prologue' }: { chapterId?: string }) {
               {finalLine && <p className="play-end-line">{finalLineText}</p>}
               {echo && <p className="play-end-echo">{echo}</p>}
               <div className="play-end-actions">
-                {nextChapter && nextChapterMeta ? (
+                {nextChapter && nextChapterMeta && (
                   <a className="btn btn-enter play-end-next-btn" href={`#/play/${nextChapter.id}`}>
                     {t('下一章')} · {nextChapterMeta.title}
                     <span aria-hidden="true"> ▸</span>
                   </a>
-                ) : (
-                  <span className="play-end-fin">{t('全书完')}</span>
                 )}
-                <button type="button" className="btn btn-ghost" onClick={restartChapter}>
-                  {t('重看本章')}
-                </button>
-                <a className="btn btn-ghost" href="#/play">
-                  {t('剧情目录')}
-                </a>
+                {!nextChapter && (
+                  <>
+                    <button type="button" className="btn btn-enter" onClick={restartWholeStory}>
+                      {t('重读')}
+                    </button>
+                    <span className="play-end-fin">{t('全书完')}</span>
+                  </>
+                )}
+                {nextChapter && (
+                  <button type="button" className="btn btn-ghost" onClick={restartChapter}>
+                    {t('重看本章')}
+                  </button>
+                )}
                 <a className="btn btn-ghost" href="#/">
                   {t('返回档案')}
                 </a>
@@ -698,27 +832,60 @@ function StoryPlayer({ chapterId = 'prologue' }: { chapterId?: string }) {
 
       {mode === 'stage' && (
         <div className="play-stage">
-          {renderHud()}
+          <div className="play-top-actions">
+            <button
+              type="button"
+              className="play-top-btn"
+              aria-pressed={progress.storyMusic}
+              onClick={() => patchProgress({ storyMusic: !progress.storyMusic })}
+            >
+              {t('音乐')}
+            </button>
+            <button
+              type="button"
+              className="play-top-btn"
+              aria-pressed={progress.storyAuto}
+              onClick={() => patchProgress({ storyAuto: !progress.storyAuto })}
+            >
+              {t('自动')}
+            </button>
+            <button type="button" className="play-top-btn" onClick={openMenu}>
+              {t('菜单')}
+            </button>
+          </div>
 
           {castList.length > 0 && (
             <div className="play-cast" aria-hidden="true">
               {castList.map((who) => {
-                const p = getSpeakerPortrait(who)
+                const expr = who === activeSpeaker ? activeExpression : scene?.mood?.[who] ?? 'main'
+                const p = getSpeakerPortrait(who, expr)
                 if (!p) return null
+                const isActive = who === activeSpeaker
+                const emote = isActive ? activeEmote : undefined
                 return (
-                  <img
-                    key={`${who}-${p.side}`}
-                    className="play-cast-item"
+                  <div
+                    key={`${who}-${p.side}-${expr}`}
+                    className="play-cast-slot"
                     data-side={p.side}
-                    data-active={who === activeSpeaker ? 'true' : 'false'}
-                    src={p.sprite}
-                    alt=""
-                    draggable={false}
-                  />
+                    data-active={isActive ? 'true' : 'false'}
+                  >
+                    <img className="play-cast-item" src={p.sprite} alt="" draggable={false} />
+                    {emote && (
+                      <span
+                        key={`${currentId}-${emote}`}
+                        className={`play-emote play-emote-${emote}`}
+                        aria-hidden="true"
+                      >
+                        {EMOTE_GLYPH[emote]}
+                      </span>
+                    )}
+                  </div>
                 )
               })}
             </div>
           )}
+
+          {stageFilter && <div key={`fx-${scene?.id ?? 'scene'}-${stageFilter}`} className="play-fx" aria-hidden="true" />}
 
           <div className="play-scene-space">
             <div className="play-scene-chip" key={scene?.id ?? 'scene'} aria-hidden="true">
@@ -730,35 +897,18 @@ function StoryPlayer({ chapterId = 'prologue' }: { chapterId?: string }) {
             </div>
           </div>
 
+          <div
+            className="play-scene-cut"
+            key={`cut-${chapter.id}-${scene?.id ?? 'scene'}`}
+            data-filter={stageFilter ?? 'none'}
+            aria-hidden="true"
+          />
+
           <div className="play-dock" data-kind={beatKind}>
+            {renderSpeakerBar()}
             <div className="play-dialogue" data-kind={beatKind} onClick={onDialogueClick}>
               <div className="play-dialogue-inner" key={currentId}>
                 {renderBeat()}
-              </div>
-            </div>
-
-            <div className="play-controls">
-              <span className="play-hint">
-                <span className="play-hint-pip" aria-hidden="true" />
-                {beatKind === 'miniGame' || beatKind === 'choice'
-                  ? t('请选择')
-                  : t('点击或按空格继续')}
-              </span>
-              <div className="play-controls-btns">
-                <button type="button" className="play-btn play-btn-backlog" onClick={openBacklog}>
-                  {t('回顾')}
-                </button>
-                <button
-                  type="button"
-                  className="play-btn play-btn-next"
-                  onClick={advance}
-                  disabled={beatKind === 'miniGame' || beatKind === 'choice'}
-                >
-                  {t('继续')}
-                  <span className="play-next-arrow" aria-hidden="true">
-                    ▸
-                  </span>
-                </button>
               </div>
             </div>
           </div>
@@ -786,59 +936,81 @@ function StoryPlayer({ chapterId = 'prologue' }: { chapterId?: string }) {
               </button>
             </div>
             <div className="story-menu-chapter">{chapterLabel}</div>
-            <div className="story-menu-body">
-              <button
-                ref={menuFirstRef}
-                type="button"
-                className="btn btn-ghost btn-block"
-                onClick={() => setMenuOpen(false)}
-              >
-                {t('继续阅读')}
-              </button>
-              <button
-                type="button"
-                className="btn btn-ghost btn-block"
-                onClick={() => {
-                  setMenuOpen(false)
-                  setBacklogOpen(true)
-                }}
-              >
-                {t('回顾')}
-              </button>
-              <div className="story-menu-row">
-                <span>{t('字号')}</span>
-                <div className="seg" role="group" aria-label={t('字号')}>
-                  {(['sm', 'md', 'lg'] as const).map((size) => (
-                    <button
-                      key={size}
-                      type="button"
-                      className={progress.fontSize === size ? 'active' : undefined}
-                      onClick={() => patchProgress({ fontSize: size })}
-                    >
-                      {t(size === 'sm' ? '小' : size === 'md' ? '中' : '大')}
-                    </button>
-                  ))}
+            {menuConfirmReset ? (
+              <div className="story-menu-confirm" role="alertdialog" aria-label={t('重读')}>
+                <p>{t('重读会清空当前全部进度，从序章第一句重新开始。')}</p>
+                <div className="story-menu-confirm-actions">
+                  <button type="button" className="btn btn-danger" onClick={restartWholeStory}>
+                    {t('确认重读')}
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-ghost"
+                    onClick={() => setMenuConfirmReset(false)}
+                  >
+                    {t('取消')}
+                  </button>
                 </div>
               </div>
-              <button
-                type="button"
-                className="btn btn-ghost btn-block story-menu-toggle"
-                aria-pressed={progress.reduceMotion}
-                onClick={() => patchProgress({ reduceMotion: !progress.reduceMotion })}
-              >
-                <span>{t('减少动态效果')}</span>
-                <span>{progress.reduceMotion ? t('开') : t('关')}</span>
-              </button>
-              <a className="btn btn-ghost btn-block" href="#/play">
-                {t('剧情目录')}
-              </a>
-              <a className="btn btn-ghost btn-block" href="#/settings">
-                {t('站点设置')}
-              </a>
-              <a className="btn btn-ghost btn-block" href="#/">
-                {t('返回档案')}
-              </a>
-            </div>
+            ) : (
+              <div className="story-menu-body">
+                <button
+                  ref={menuFirstRef}
+                  type="button"
+                  className="btn btn-ghost btn-block"
+                  onClick={() => setMenuOpen(false)}
+                >
+                  {t('继续阅读')}
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-ghost btn-block"
+                  onClick={() => {
+                    setMenuOpen(false)
+                    setBacklogOpen(true)
+                  }}
+                >
+                  {t('回顾')}
+                </button>
+                <div className="story-menu-row">
+                  <span>{t('字号')}</span>
+                  <div className="seg" role="group" aria-label={t('字号')}>
+                    {(['sm', 'md', 'lg'] as const).map((size) => (
+                      <button
+                        key={size}
+                        type="button"
+                        className={progress.fontSize === size ? 'active' : undefined}
+                        onClick={() => patchProgress({ fontSize: size })}
+                      >
+                        {t(size === 'sm' ? '小' : size === 'md' ? '中' : '大')}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  className="btn btn-ghost btn-block story-menu-toggle"
+                  aria-pressed={progress.reduceMotion}
+                  onClick={() => patchProgress({ reduceMotion: !progress.reduceMotion })}
+                >
+                  <span>{t('减少动态效果')}</span>
+                  <span>{progress.reduceMotion ? t('开') : t('关')}</span>
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-ghost btn-block"
+                  onClick={() => setMenuConfirmReset(true)}
+                >
+                  {t('重读')}
+                </button>
+                <a className="btn btn-ghost btn-block" href="#/settings">
+                  {t('站点设置')}
+                </a>
+                <a className="btn btn-ghost btn-block" href="#/">
+                  {t('返回档案')}
+                </a>
+              </div>
+            )}
           </div>
         </div>
       )}
@@ -894,8 +1066,8 @@ function StoryPlayer({ chapterId = 'prologue' }: { chapterId?: string }) {
   )
 }
 
-export function PlayRoute({ chapterId = 'catalog' }: { chapterId?: string }) {
-  if (chapterId === 'catalog') return <StoryCatalog />
+export function PlayRoute({ chapterId = 'gate' }: { chapterId?: string }) {
+  if (chapterId === 'gate' || chapterId === 'catalog') return <StoryGate />
   if (chapterId === 'cast') return <CastPreview />
   return <StoryPlayer chapterId={chapterId} />
 }

@@ -214,7 +214,7 @@ export function Footer() {
               {t('回到顶部 ↑')}
             </button>
           </div>
-          <div className="footer-meta">odw.local · v0.3.1 像素重构 · Unifont 16 / Fusion Pixel 12</div>
+          <div className="footer-meta">{t('odw.local · v0.3.1 像素重构 · Unifont 16 / Fusion Pixel 12')}</div>
         </div>
       </div>
     </footer>

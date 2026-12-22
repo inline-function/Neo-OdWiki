@@ -32,6 +32,32 @@ export type StoryMotif =
   | 'epilogue'
   | 'void'
   | 'cover'
+  | 'feast'
+  | 'higan-room'
+  | 'ayaka-chat'
+  | 'ayaka-room'
+  | 'report-desk'
+  | 'bridge-night'
+  | 'glass-room'
+  | 'ward-night'
+  | 'classroom'
+  | 'group-chat'
+  | 'higan-bright'
+  | 'higan-insomnia'
+  | 'ayaka-sunlight'
+  | 'goto-rain'
+  | 'goto-dark'
+  | 'station'
+  | 'precinct'
+  | 'ayaka-living'
+  | 'home-dusk'
+  | 'ayaka-empty'
+
+export type StoryFilter = 'dissociation' | 'anti' | 'delirium' | 'psychedelic'
+
+export type StoryEmote = 'question' | 'exclaim' | 'dots' | 'heart'
+
+export type StoryTextEffect = 'shake-red' | 'glitch' | 'big'
 
 export type StoryFlags = Record<string, string | number | boolean>
 
@@ -59,6 +85,9 @@ export interface StoryLineBeat {
   text: string
   meta?: string
   expression?: string
+  emote?: StoryEmote
+  effect?: StoryTextEffect
+  filter?: StoryFilter
 }
 
 export interface StoryChoiceOption {
@@ -98,6 +127,8 @@ export interface StoryScene {
   time: string
   motif: StoryMotif
   cast?: StorySpeaker[]
+  mood?: Partial<Record<StorySpeaker, string>>
+  filter?: StoryFilter
   beats: StoryBeat[]
 }
 

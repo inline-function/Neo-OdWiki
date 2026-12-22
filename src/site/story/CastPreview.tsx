@@ -2,31 +2,48 @@ import { useEffect, useState } from 'react'
 import { ConsentModal } from '../overlays'
 import { t } from '../i18n'
 import { useProgress } from '../store'
-import { getSpeakerPortrait, PORTRAIT_SPEAKERS } from './cast'
+import { getSpeakerExpressions, getSpeakerPortrait, EXPRESSION_LABEL, PORTRAIT_SPEAKERS } from './cast'
 import { STORY_WHO_NAME, STORY_WHO_TONE, type StorySpeaker } from './types'
 import './story.css'
 
-const PREVIEW_LINES: Partial<Record<StorySpeaker, string>> = {
-  goto: '来得及。总是来得及的。',
-  higan: '老师，你还好吗？今天都没回我。',
-  ayaka: '大大，你居然就是群里的后藤老师。（崇拜ing）',
+const PREVIEW_LINES: Partial<Record<StorySpeaker, Record<string, string>>> = {
+  goto: {
+    main: '来得及。总是来得及的。',
+    soft: '来得及。总是来得及的。',
+    tired: '今天怎么样。吃了没。明天继续。',
+  },
+  higan: {
+    main: '老师，你还好吗？今天都没回我。',
+    soft: '好舒服。像夏天舒爽的微风轻轻抚过身体。',
+    intense: '老师，如果我死了，你会难过多久？',
+    tired: '老师，我撑不住了。这次不用来找我了。',
+  },
+  ayaka: {
+    main: '大大，你居然就是群里的后藤老师。（崇拜ing）',
+    sad: '对不起。我不配。',
+    scared: '波奇，我房间里好多虫子。全是碎玻璃。',
+    blank: '我是疯子。（结论）',
+  },
 }
 
 export function CastPreview() {
   const progress = useProgress()
   const [who, setWho] = useState<StorySpeaker>('goto')
-  const portrait = getSpeakerPortrait(who) ?? getSpeakerPortrait('goto')!
+  const [expr, setExpr] = useState('main')
+  const portrait = getSpeakerPortrait(who, expr) ?? getSpeakerPortrait('goto', 'main')!
   const tone = STORY_WHO_TONE[who]
-  const line = PREVIEW_LINES[who] ?? ''
+  const line = PREVIEW_LINES[who]?.[expr] ?? ''
 
   useEffect(() => {
     PORTRAIT_SPEAKERS.forEach((speaker) => {
-      const p = getSpeakerPortrait(speaker)
-      if (!p) return
-      for (const src of [p.sprite, p.face]) {
-        const img = new Image()
-        img.src = src
-      }
+      getSpeakerExpressions(speaker).forEach((e) => {
+        const p = getSpeakerPortrait(speaker, e)
+        if (!p) return
+        for (const src of [p.sprite, p.face]) {
+          const img = new Image()
+          img.src = src
+        }
+      })
     })
   }, [])
 
@@ -50,60 +67,81 @@ export function CastPreview() {
             </div>
             <div className="play-hud-right">
               <a className="play-back" href="#/play">
-                {t('剧情目录')} →
+                {t('返回标题')} →
               </a>
             </div>
           </div>
         </header>
 
         <div className="play-scene-space">
-          <div className="cast-picker" role="group" aria-label={t('选择角色')}>
-            {PORTRAIT_SPEAKERS.map((speaker) => {
-              const p = getSpeakerPortrait(speaker)
-              if (!p) return null
-              const active = speaker === who
-              return (
-                <button
-                  key={speaker}
-                  type="button"
-                  className={`cast-picker-btn${active ? ' is-active' : ''}`}
-                  data-tone={STORY_WHO_TONE[speaker]}
-                  aria-pressed={active}
-                  onClick={() => setWho(speaker)}
-                >
-                  <img src={p.face} alt="" draggable={false} />
-                  <span>{t(STORY_WHO_NAME[speaker])}</span>
-                </button>
-              )
-            })}
+          <div className="cast-picker-stack">
+            <div className="cast-picker" role="group" aria-label={t('选择角色')}>
+              {PORTRAIT_SPEAKERS.map((speaker) => {
+                const p = getSpeakerPortrait(speaker)
+                if (!p) return null
+                const active = speaker === who
+                return (
+                  <button
+                    key={speaker}
+                    type="button"
+                    className={`cast-picker-btn${active ? ' is-active' : ''}`}
+                    data-tone={STORY_WHO_TONE[speaker]}
+                    aria-pressed={active}
+                    onClick={() => {
+                      setWho(speaker)
+                      setExpr('main')
+                    }}
+                  >
+                    <img src={p.face} alt="" draggable={false} />
+                    <span>{t(STORY_WHO_NAME[speaker])}</span>
+                  </button>
+                )
+              })}
+            </div>
+            <div className="cast-picker cast-expr-picker" role="group" aria-label={t('选择表情')}>
+              {getSpeakerExpressions(who).map((e) => {
+                const active = e === expr
+                return (
+                  <button
+                    key={e}
+                    type="button"
+                    className={`cast-picker-btn${active ? ' is-active' : ''}`}
+                    aria-pressed={active}
+                    onClick={() => setExpr(e)}
+                  >
+                    <span>{t(EXPRESSION_LABEL[e] ?? e)}</span>
+                  </button>
+                )
+              })}
+            </div>
           </div>
         </div>
 
         <div className="play-cast" aria-hidden="true">
-          <img
-            key={who}
-            className="play-cast-item"
-            data-side={portrait.side}
-            data-active="true"
-            src={portrait.sprite}
-            alt=""
-            draggable={false}
-          />
+          <div className="play-cast-slot" data-side={portrait.side} data-active="true">
+            <img
+              key={`${who}-${expr}`}
+              className="play-cast-item"
+              src={portrait.sprite}
+              alt=""
+              draggable={false}
+            />
+          </div>
         </div>
 
         <div className="play-dock" data-kind="preview">
+          <div className="play-speaker-bar" key={`speaker-${who}-${expr}`}>
+            <div className="play-speaker-avatar">
+              <img src={portrait.face} alt="" draggable={false} />
+            </div>
+            <div className="play-speaker-name">
+              <span className="story-speaker">{t(STORY_WHO_NAME[who])}</span>
+            </div>
+          </div>
           <div className="play-dialogue play-dialogue-static" data-kind="preview">
-            <div className="play-dialogue-inner" key={`line-${who}`}>
+            <div className="play-dialogue-inner" key={`line-${who}-${expr}`}>
               <div className="story-beat story-beat-dialogue">
-                <div className="story-portrait" aria-hidden="true">
-                  <img src={portrait.face} alt="" draggable={false} />
-                </div>
-                <div className="story-body">
-                  <div className="story-line-head">
-                    <span className="story-speaker">{t(STORY_WHO_NAME[who])}</span>
-                  </div>
-                  <p className="story-line-text">{line}</p>
-                </div>
+                <p className="story-line-text">{t(line)}</p>
               </div>
             </div>
           </div>
