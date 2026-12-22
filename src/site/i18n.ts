@@ -61,6 +61,9 @@ export const EN_UI: Record<string, string> = {
   '搜索碎片、词条、人物…': 'Search shards, entries, people…',
   搜索: 'Search',
   走入高原: 'Enter the Plateau',
+  稍尽春风: 'A Brief Spring Breeze',
+  敬请期待: 'Coming Soon',
+  'DLC 筹备中': 'DLC in development',
   已读: 'Read',
   未读: 'Unread',
   首页: 'Home',
@@ -195,6 +198,18 @@ export const EN_UI: Record<string, string> = {
     'The Braided Edition is live: three threads interleaved into the main line, 18 sections and 26 shards.',
   查看: 'View',
   'OD 不扩散条约': 'Overdose Non-proliferation',
+  '2024 年 1 月立下，现行有效。它被架空过，却始终没有失效；2026 年 4 月，紧急委员会裁定它继续有效。':
+    'Established January 2024 and still in force. It was sidelined, never repealed; in April 2026 the Emergency Committee ruled that it remains in force.',
+  站点声明: 'Site Statement',
+  '本站点从来不卖药，也不与任何药商合作。凡以本站名义卖药、招揽合作或代购的，均与本站无关。':
+    'This site has never sold drugs and does not work with any drug seller. Anyone selling drugs, soliciting partnerships, or running a proxy under the site’s name has nothing to do with us.',
+  '紧急委员会 · 处置公告': 'Emergency Committee · Disposal Notice',
+  紧急委员会处置公告: 'Emergency Committee Disposal Notice',
+  '禁毒视频点名「境外 OD 教程网」': 'Anti-Drug Video Names an "Overseas OD Tutorial Site"',
+  '视频点名“境外 OD 教程网”，圈里恐慌互责；模因部当日介入降噪。':
+    'A video naming an "overseas OD tutorial site" sparked panic and mutual blame. Memetics steps in to cut the noise.',
+  '原编辑组成员 Sakura 被除名并逐出高原，紧急委员会随后闭会。':
+    'Sakura, a founding member of the Editorial Group, was struck from the rolls and expelled from the Plateau. The Emergency Committee then adjourned.',
   第一条: 'Article 1',
   第二条: 'Article 2',
   第三条: 'Article 3',
@@ -208,11 +223,8 @@ export const EN_UI: Record<string, string> = {
   '词条 · od 不扩散 →': 'Entry · Overdose Non-proliferation →',
   高原新闻: 'Plateau News',
   右美沙芬列管: 'Dextromethorphan Scheduled',
-  '右美沙芬列入管制。墙内买不到常用药，有人开始乱吃；墙外有人转去碰更危险的东西。南鸢把列管的功过从“三七开”改成了“一九开”。':
-    'Dextromethorphan is now scheduled. Inside the wall, common medicines are harder to buy and some start taking the wrong things; outside, some move on to something more dangerous. Kite revised the verdict from "three parts merit, seven parts harm" to "one part merit, nine parts harm".',
-  愈美片与普瑞巴林加强管制: 'DXM–Guaifenesin Tablets and Pregabalin Under Tighter Control',
-  '愈美片、普瑞巴林加强管制。药店货架空了一排；需要它们的人，也跟着买不到了。':
-    'DXM–guaifenesin tablets and pregabalin are under tighter control. Another row of pharmacy shelves is empty; the people who actually need them can no longer get them either.',
+  '右美沙芬列入管制，墙内缺药，墙外转向更危险的东西。':
+    'Dextromethorphan is scheduled. Inside the wall, medicine runs short; outside, some turn to something more dangerous.',
   文章发布: 'New Pages',
   编号: 'Code',
   '篇目 / 标题': 'Series / Title',

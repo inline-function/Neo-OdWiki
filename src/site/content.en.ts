@@ -201,11 +201,15 @@ export const EN_FRAGMENTS: Record<string, FragmentText> = {
   "f06": {
     "date": "2026.04.12",
     "title": "The Last Name on the List",
-    "summary": "The Iron Fist came faster than anyone expected. The scene was like a room whose breaker was suddenly pulled.",
+    "summary": "The Emergency Committee posted its list first. Before long, the Iron Fist had one too. The scene was like a room whose breaker was suddenly pulled.",
     "body": [
       {
         "type": "p",
-        "text": "That spring, word came that a special operation had closed its net. Several names appeared in the same notice, and one of them was the person who had first put up the site."
+        "text": "That spring, the Emergency Committee’s list went up first. It was not long. At the top was Sakura, a founding member of the Editorial Group. He wanted to abolish the Overdose Non-proliferation pact so he could sell drugs; after Goto refused, he threatened to destroy the site and dox Goto. The Committee struck him from the rolls and expelled him from the Plateau."
+      },
+      {
+        "type": "p",
+        "text": "Before long, the scheduling notices landed, and another notice came with them. The last name on that list was the person who had first put up the site: Goto."
       },
       {
         "type": "p",
@@ -223,7 +227,8 @@ export const EN_FRAGMENTS: Record<string, FragmentText> = {
     ],
     "tags": [
       "Endgame",
-      "Scheduling"
+      "Scheduling",
+      "Emergency Committee"
     ]
   },
   "f10": {
@@ -3162,19 +3167,27 @@ export const EN_ENTRIES: Record<string, EntryText> = {
   },
   "e-bukuosan": {
     "title": "Overdose Non-proliferation",
-    "summary": "A pact made to protect passers-by. Later it warped, and then it became waste paper.",
+    "summary": "A pact made to protect passers-by. It was sidelined, then hauled back by a single ruling.",
     "body": [
       {
         "type": "p",
-        "text": "In January 2024, someone in the scene proposed it: keep od information inside, do not let passers-by see it, let the circle handle its own things and reduce its own harm."
+        "text": "In January 2024, Goto proposed it: keep od information inside, do not let passers-by see it, let the circle handle its own things and reduce its own harm."
       },
       {
         "type": "p",
-        "text": "At first it did work. Not long after, \"protecting passers-by\" turned into \"protecting the drug trade\": people who told passers-by not to touch it were scolded as \"spreading\", while dealers got quietly invited in through the front door. By the summer of 2025 nobody took the pact seriously anymore."
+        "text": "At first it did work. Not long after, \"protecting passers-by\" turned into \"protecting the drug trade\": people who told passers-by not to touch it were scolded as \"spreading\", while dealers got quietly invited in through the front door. By the summer of 2025 most people acted as if it no longer existed."
       },
       {
         "type": "p",
-        "text": "The trouble is that some statements are two-edged by nature. Black-and-white knowledge is one thing; what is frightening is a sentence that can both spare a person suffering and teach a person how to hurt. You want to draw a line and cut it apart, and the line will not cut."
+        "text": "It had no repeal clause, though. In April 2026, Sakura, a founding member of the Editorial Group, proposed abolishing the pact so he could sell drugs openly. Goto refused. When the talks broke down, Sakura threatened to destroy the site and dox Goto."
+      },
+      {
+        "type": "p",
+        "text": "That was enough to convene the Emergency Committee — the only recorded time it has ever been called. The ruling came quickly: Sakura was struck from the rolls, expelled from the Plateau, his permissions and mirrors sealed. The Committee adjourned, and the pact remained in force."
+      },
+      {
+        "type": "p",
+        "text": "The trouble is that some statements are two-edged by nature. Black-and-white knowledge is one thing; what is frightening is a sentence that can both spare a person suffering and teach a person how to hurt. You want to draw a line and cut it apart, and the line will not cut. The pact is still in force. It just isn't being read by the people who wrote it anymore."
       }
     ]
   },
@@ -3425,37 +3438,123 @@ export const EN_ENTRIES: Record<string, EntryText> = {
   },
   "e-yinlun": {
     "title": "Introduction",
-    "summary": "Overdose, an introduction: where it all starts. First separate od, abuse and \"drugs\".",
+    "summary": "Overdose, an introduction: where it all starts. Get the words straight first, then the drugs, the receptors, and the aftereffects nobody likes to look at.",
     "body": [
       {
         "type": "p",
-        "text": "Overdose, od for short; strictly it means \"overdose\" and carries no sense of \"abuse\". Drug abuse is another term in English: Drug abuse. The Chinese word for \"drugs\" is something else again: it means highly threatening psychotropic substances, and is not the same as the very broad English word Drug."
+        "text": "Overdose, od for short. Strictly it means \"overdose\" — it doesn’t carry a hint of abuse. Drug abuse is a separate English term: Drug abuse. And the Chinese word for \"drugs\" is its own thing: high-threat psychotropic substances, not the broad English word Drug. Get these three mixed up on page one and the rest of the book goes sideways."
       },
       {
         "type": "p",
-        "text": "A drug entering the body roughly goes through three roads: absorption in the stomach and gut, transformation in the liver, excretion by the kidneys. How fast it is absorbed depends on the form; the more turns the transformation takes, the more it hurts the liver; the stranger the molecule, the more it hurts the kidneys. Many drugs do not act themselves, and only start working after the liver turns them into something else — dextromethorphan is like that."
+        "text": "A drug going through the body has three roads to take: absorbed in the gut, converted by the liver, dumped out by the kidneys. How fast it hits depends on the form — big tablet, small tablet, dispersible tablet, injection, in that order. The more detours the liver has to run, the worse for the liver. The weirder the molecule, the worse for the kidneys. Plenty of drugs don’t do anything themselves; the liver has to turn them into something else first. Dextromethorphan is the usual example."
       },
       {
         "type": "p",
-        "text": "Drug products come as tablets, injections, inhaled gases and other forms; one that holds a single ingredient is a single-ingredient preparation, one that holds more than one is a combination. These are just a few words to sort out before reading the entries that follow."
+        "text": "t is short for tablet. Tablets, capsules, injections, inhaled gas — those are all forms. One ingredient in a tablet is a single-ingredient prep; two or more is a combination. A combination isn’t buy-one-get-one. It’s several ingredients going down together, and if they start fighting each other, that’s still part of the deal. Ask anyone who’s had a bad night with a cold medicine."
+      },
+      {
+        "type": "p",
+        "text": "Drug action produces drug effects. Main effect and side effect are sorted by hand, and they switch places depending on what you’re doing. Quetiapine’s drowsiness is a side effect when you’re treating mania; when you’re treating insomnia, it’s the main event. Same with acute versus chronic: what happens now is acute; what doesn’t leave is the lasting damage. The slice of a side effect that leaves wreckage behind is toxicity."
+      },
+      {
+        "type": "p",
+        "text": "Some chemicals in the body already carry nerve signals. Those are neurotransmitters. Here you’ll run into eight names mostly: dopamine, noradrenaline (norepinephrine), serotonin (5-HT), glutamate, acetylcholine, GABA, endorphins, substance P. They sit in receptors like keys in locks. Agonism turns the lock. Inverse agonism jams the keyhole. Antagonism shoves a wrong key in and blocks the hole. Blocking just puts tape over it. Drugs use the same handful of moves."
+      },
+      {
+        "type": "p",
+        "text": "od drugs can put out a lot of effects. The obvious main ones: personality change, mood change, cognitive change, memory loss. Acute main effects: dissociation, SRI, antidepressant action, stimulation, delirium, sedation, hypnosis, opioid anesthesia, hallucination, anti-dissociation, the rest of the list. Side effects run longer: schizophrenia, depersonalization, dissociative disorder, Alzheimer’s, depression, mania, bipolar, anxiety, dropped intelligence and memory, dependence, withdrawal... And on the body: organ damage, nerve damage, brain damage, disability. I’m not listing all of it. You wouldn’t remember it anyway."
+      },
+      {
+        "type": "p",
+        "text": "While we’re here, separate the diagnoses that always get cooked together: schizophrenia is not depersonalization, and neither one is multiple personality disorder. Schizophrenia is hallucination, illusion, delusion, odd behavior and thought — amantadine is the poster child. Depersonalization is loss of reality, loss of interest, a sense of falseness — dextromethorphan is the poster child there. Dissociative disorder is closer to \"the soul leaving the body,\" heavier than depersonalization, with more of a psychological cause. Don’t turn them into one pot of porridge."
+      },
+      {
+        "type": "p",
+        "text": "Then there’s mania, depression, bipolar, serotonin syndrome, anticholinergic syndrome, cholinergic syndrome, Alzheimer’s, ADHD. Under od, Alzheimer’s has three roads in: too much NMDA antagonism (reversible low down, irreversible high up), too much muscarinic blockade (reversible), too much NMDA agonism (irreversible). I’m not writing this for memorization. I’m writing it so next time you read \"forgot how to order takeout,\" you don’t shrug and call it bad memory."
+      },
+      {
+        "type": "p",
+        "text": "On lethality — and I really hate this line — \"bigger dose, better effect\" is how people fool themselves. Tolerance, liver and kidneys, whatever’s left over from last time: all of it changes the effect. And the heaviest hit od lands is psychological. Physical comes second. A broken liver shows up on a test. When the thing in your head breaks, you don’t even know it’s broken. As for which drug is worst: physically I’d say amantadine, ethanol, memantine. Psychologically, memantine. For hallucinations, amantadine out the eyes, zolpidem in the head. Addiction, opioids top it. Those are rankings. Not talismans."
+      },
+      {
+        "type": "p",
+        "text": "Dirty drug is an informal word: a drug doing several jobs at once, messily. Dextromethorphan is the classic — it hits sigma-1 to quiet a cough while also dragging NMDA and dissociation along, so it’s dirty. Quetiapine’s dirty. Meth’s dirty. Soft drug and hard drug are a separate scale: soft doesn’t mean safe, and hard means one touch can leave something you can’t undo."
+      },
+      {
+        "type": "p",
+        "text": "Broadly, three families. Stimulants push excitation up. Depressants push inhibition down. Hallucinogens scramble the signal. One line worth keeping: a drug that can hallucinate isn’t necessarily a hallucinogen, but a hallucinogen will always make you hallucinate."
+      },
+      {
+        "type": "p",
+        "text": "The word \"毒品\" is Chinese through and through. In 1729 the Qing court banned opium. Later opium got tied to poison and turned into \"smoke poison,\" then \"毒品.\" The word came out utilitarian from day one: anyone who sees the character for poison doesn’t need a lecture to know it’s bad. Whether cannabis, LSD and DMT are victims of stigma or simply deserve what they got — I won’t decide that for you here. I’ll only say this: a psychoactive drug will act on the mind. That includes changing how you see things. Even my own judgment smells of where I’m standing. Take it as one person’s position."
+      },
+      {
+        "type": "quote",
+        "text": "Patients have a right to know. Everything you should know is here.",
+        "cite": "Goto · afterword to the Introduction"
+      },
+      {
+        "type": "p",
+        "text": "That’s the Introduction. The pharmacology isn’t deep and it isn’t exact, but it gets someone who knows nothing to see where they’re standing. If you’re going further in, that’s what Distinctions is for."
       }
     ]
   },
   "e-fenlun": {
     "title": "Distinctions",
-    "summary": "Overdose, the second part: where it ends. od, drug abuse and drug taking overlap without being the same thing.",
+    "summary": "Overdose, the second part: where it ends. od, drug abuse and drug taking are not the same thing; Category Three don’t use od because they want to, but because they can’t find a better way out.",
     "body": [
       {
         "type": "p",
-        "text": "Under what circumstances a drug counts as which has to be said separately. Anything with psychoactive effect is a psychotropic substance; used in a medical setting it is a legal medical psychotropic substance; with recreational value in a non-medical setting, it is a recreational psychoactive drug."
+        "text": "The Introduction opens it; Distinctions closes it. Start with the definition chain: anything with a psychoactive drug effect is a psychotropic substance. Used in a medical setting, it’s a legal medical psychotropic substance. With recreational value outside medicine, it’s a recreational psychoactive drug. Only then do you split recreational drugs into drugs, abused drugs, and od drugs."
       },
       {
         "type": "p",
-        "text": "Among recreational psychoactive drugs there are then drugs, abused drugs and od drugs. Those with no medical use at all and hard to control are drugs; those whose harm and toxicity are hard to reverse count as drugs too; those that are not drugs and yet keep getting abused are abused drugs; and among those, the ones commonly called od when abused are od drugs."
+        "text": "No medical use and hard to control? A drug. Damage and toxicity hard to reverse? That can count as a drug too. Not a drug, yet it keeps getting abused? An abused drug. Among those, the ones people call od when they abuse them are od drugs. Quick comparison: amantadine is only an od drug, tramadol is an abused drug, heroin is a drug."
       },
       {
         "type": "p",
-        "text": "Sorting these apart is not making excuses for anyone. od, drug abuse and drug taking can be seen as separate horrors, but they should not be treated as one thing; and it is precisely because they can be separated that we can see how each boundary was drawn."
+        "text": "People ask why I don’t throw od, drug abuse and drug taking in the same drawer. Because they’re different in substance, in law, in what the person wants, and in how much they kill. The drug used for od can be legal. An abused drug can be illegal. Drug taking is always illegal. Reversibility runs roughly od drugs < abused drugs < drugs. I’m not washing od clean. Mixing the three just makes a hard problem stupid."
+      },
+      {
+        "type": "p",
+        "text": "Which ones are od drugs? Dextromethorphan (dissociative anesthetic, SRI), amantadine (dissociation, hallucination, schizogenic), pregabalin (antiepileptic, anxiolytic), codeine and dihydrocodeine (opioids), memantine (dissociation, hallucination, schizogenic), tramadol (opioids), trihexyphenidyl, diphenhydramine and dimenhydrinate (antimuscarinic, deliriant), benzodiazepines (sedatives). Legal recreational ones: ethanol, nicotine, arecoline, caffeine. What each one threatens belongs in its own entry. Here I’m just putting the teams in rows."
+      },
+      {
+        "type": "p",
+        "text": "What really stops me from lumping od in with drug taking is the people. Three cases from actual reports. R: high schooler, father in prison for schizophrenia, mother can’t keep him, school’s gone. He ods, and every waking hour he wants out. A: middle schooler, pulled in by classmates. T: master’s student, used meth, cannabis and cocaine overseas, came home, couldn’t reach them anymore, found dextromethorphan. Calling all three \"addict\" is easy. It’s also wrong."
+      },
+      {
+        "type": "p",
+        "text": "So people get sorted into B (normal medication), E (non-medical, non-abuse), MA (medical abuse), and then Three, Two, One, A. Three uses od for psychological problems. Two uses it for fun. One treats od drugs as drugs. A treats abused drugs as drugs. R is Three. A is Two. T is One. R’s problem is wrong drug use. A gets one extra count of \"heretic pleasure.\" T is the one carrying the drug-taking charge."
+      },
+      {
+        "type": "p",
+        "text": "Three don’t want od. They can’t find a better way out. In the report from back then, Three made up more than seventy percent. Depression causes od, not the other way around. And the causes are always the same handful: new ideas slamming into traditional families, study and house rules squeezing the air out, domestic violence and bullying, therapy that pushes symptoms down and never touches the cause. Parents won’t admit fault, won’t think, won’t cooperate, won’t feel. Schools play dead. Hospitals write a prescription. Everyone treats the symptom. Nobody touches the cause."
+      },
+      {
+        "type": "p",
+        "text": "I came into od through Three, so everything I read has that bias in it. Three, Two, One aren’t ranks. They’re entrances. But let me say it plainly: even for Three, od is wrong. You don’t praise someone for using well because you feel sorry for them, and you don’t make them a criminal just because they used."
+      },
+      {
+        "type": "quote",
+        "text": "Three don’t want od. They can’t find a better way out.",
+        "cite": "Goto · Distinctions"
+      },
+      {
+        "type": "p",
+        "text": "Someone always says: if you’re mentally ill, go to a hospital, don’t swallow pills by yourself. Easy to say. Three usually don’t have the energy to run hospitals, don’t have money, don’t have family cooperation. What they get is mostly SSRIs and a bed. The symptom gets pressed down and the cause stays exactly where it was. Three’s root is family, school, money — not the prescription pad."
+      },
+      {
+        "type": "p",
+        "text": "My scale, then: if dissociation has taken away someone’s ability to judge, don’t sort them yet. Two, One and A all count as drug taking. So does anyone who has a way out and refuses to leave. MA and E are wrong drug use. Someone willing to leave, or already gone, can be spared the drug-taking label for now and called simply mistaken. This isn’t a legal definition. It’s my arithmetic."
+      },
+      {
+        "type": "p",
+        "text": "What to do about it — this is as far as I go: Three need the psychological trouble behind them dealt with, or stopping one drug just lines up the next. Two, One and A are the ones to pin down hard. After May 7, 2024, dextromethorphan can be handled as a drug, and anyone still in od had better find a way out soon."
+      },
+      {
+        "type": "p",
+        "text": "One last time: I’m not defending od. od is wrong. I’m putting a person’s original purpose back where it belongs. If even \"Three don’t want od\" can’t get through, then there’s nothing left to talk about."
       }
     ]
   },

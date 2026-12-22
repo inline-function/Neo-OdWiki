@@ -20,6 +20,8 @@ import { useRoute, type Route } from './site/router'
 import { DepartmentsPage } from './site/DepartmentsPage'
 import { DepartmentPage } from './site/DepartmentPage'
 import { IntroPage } from './site/IntroPage'
+import { NoticePage, noticeTitle } from './site/NoticePage'
+import { NewsPage } from './site/NewsPage'
 import { getDepartment } from './site/departments'
 import { localizeDepartment } from './site/departments.en'
 import { SceneRoute } from './site/SceneRoute'
@@ -58,6 +60,10 @@ function titleFor(route: Route, locale: Locale): string {
     }
     case 'intro':
       return t('简介 · OverdoseWiki')
+    case 'notice':
+      return `${noticeTitle(route.id, locale)} · OverdoseWiki`
+    case 'news':
+      return `${t('禁毒视频点名「境外 OD 教程网」')} · OverdoseWiki`
     case 'settings':
       return t('设置 · OverdoseWiki')
     case 'scene':
@@ -143,6 +149,8 @@ export default function App() {
           {route.name === 'department' && <DepartmentPage id={route.id} />}
           {route.name === 'person' && <PersonReader id={route.id} />}
           {route.name === 'intro' && <IntroPage />}
+          {route.name === 'notice' && <NoticePage id={route.id} />}
+          {route.name === 'news' && <NewsPage />}
           {route.name === 'settings' && <SettingsPage />}
           {route.name === 'notfound' && <NotFound />}
         </main>

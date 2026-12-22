@@ -10,6 +10,8 @@ export type RouteName =
   | 'person'
   | 'departments'
   | 'department'
+  | 'notice'
+  | 'news'
   | 'settings'
   | 'intro'
   | 'scene'
@@ -76,6 +78,10 @@ export function parseRoute(hash: string): Route {
         : { name: 'departments', path: withQ('/departments'), query }
     case 'intro':
       return { name: 'intro', path: withQ('/intro'), query }
+    case 'notice':
+      return { name: 'notice', id: b, path: withQ(b ? `/notice/${b}` : '/notice'), query }
+    case 'news':
+      return { name: 'news', id: b, path: withQ(b ? `/news/${b}` : '/news'), query }
     case 'settings':
       return { name: 'settings', path: withQ('/settings'), query }
     case 'scene':
