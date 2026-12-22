@@ -1,6 +1,6 @@
 import { ENTRIES, getEntry } from './content'
 import { t } from './i18n'
-import type { Route, RouteName } from './router'
+import type { Route } from './router'
 import { patchProgress, useProgress } from './store'
 import { IconSearch } from './ui'
 
@@ -21,6 +21,15 @@ export function TopStrip() {
             aria-label="Switch language"
           >
             {progress.locale === 'zh' ? 'EN' : '中文'}
+          </button>
+          <span className="ts-dim">/</span>
+          <button
+            type="button"
+            className="ts-link ts-link-music"
+            aria-pressed={progress.storyMusic}
+            onClick={() => patchProgress({ storyMusic: !progress.storyMusic })}
+          >
+            {t('音乐')}
           </button>
           <span className="ts-dim">/</span>
           <a className="ts-link" href="#/settings">
@@ -56,39 +65,6 @@ export function SiteHeader({ onSearch }: { onSearch: () => void }) {
         </button>
       </div>
     </header>
-  )
-}
-
-const TABS: { to: string; label: string; match: RouteName[] }[] = [
-  { to: '/', label: '首页', match: ['home'] },
-  { to: '/fragments', label: '碎片', match: ['fragments', 'fragment'] },
-  { to: '/entries', label: '词条', match: ['entries', 'entry'] },
-  { to: '/people', label: '人物', match: ['people', 'person'] },
-  { to: '/settings', label: '设置', match: ['settings'] },
-]
-
-export function WikiTabs({ route }: { route: Route }) {
-  return (
-    <nav className="wiki-tabs" aria-label={t('站点导航')}>
-      <div className="wiki-tabs-inner">
-        <div className="tabs-left">
-          {TABS.map((tab) => {
-            const active = tab.match.includes(route.name)
-            return (
-              <a
-                key={tab.to}
-                href={'#' + tab.to}
-                className={active ? 'wiki-tab active' : 'wiki-tab'}
-                aria-current={active ? 'page' : undefined}
-              >
-                <span className="wt-cn">{t(tab.label)}</span>
-              </a>
-            )
-          })}
-        </div>
-        <span className="tabs-path">odw.local{route.path === '/' ? '/' + t('首页') : decodeURIComponent(route.path)}</span>
-      </div>
-    </nav>
   )
 }
 

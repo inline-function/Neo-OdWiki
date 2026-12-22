@@ -39,7 +39,7 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "higan",
-            "text": "今天都没回我。"
+            "text": "今天都没回我……"
           },
           {
             "id": "a100-s1-04",
@@ -89,14 +89,14 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "higan",
-            "text": "好。"
+            "text": "好……我记下了。谢谢老师。"
           },
           {
             "id": "a100-s1-11",
             "kind": "line",
             "mode": "dialogue",
             "who": "higan",
-            "text": "我是你的助手哦老师。"
+            "text": "老师，我是你的助手哦。"
           },
           {
             "id": "a100-s1-12",
@@ -136,7 +136,7 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "higan",
-            "text": "老师，有没有一种方法，可以让我在无意识中去世。"
+            "text": "老师，有没有一种方法……可以让我在无意识中去世？"
           },
           {
             "id": "a100-s2-03",
@@ -164,7 +164,7 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "higan",
-            "text": "确实稳定了。像死了一样稳定。"
+            "text": "确实稳定了……像死了一样稳定。"
           },
           {
             "id": "a100-s2-07",
@@ -234,28 +234,28 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "higan",
-            "text": "那老师有办法吗。"
+            "text": "那老师有办法吗？"
           },
           {
             "id": "a100-s2-17",
             "kind": "line",
             "mode": "dialogue",
             "who": "higan",
-            "text": "老师求你，能不能把最好的方法告诉我？什么条件我都可以给你。"
+            "text": "老师，求你了……能不能把最好的方法告诉我？什么条件我都可以给。"
           },
           {
             "id": "a100-s2-18",
             "kind": "line",
             "mode": "dialogue",
             "who": "goto",
-            "text": "先吃东西。"
+            "text": "先吃东西。吃了再说。"
           },
           {
             "id": "a100-s2-19",
             "kind": "line",
             "mode": "dialogue",
             "who": "goto",
-            "text": "别人教会你走的，是撤离点“死亡”。那是不认知的路。"
+            "text": "别人教你走的，是撤离点“死亡”。那不叫认知。"
           },
           {
             "id": "a100-s2-20",
@@ -269,21 +269,21 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "goto",
-            "text": "先按我说的，去吃左苏。"
+            "text": "先吃左苏。按我说的做。"
           },
           {
             "id": "a100-s2-22",
             "kind": "line",
             "mode": "dialogue",
             "who": "goto",
-            "text": "认清自己的目的！"
+            "text": "认清你的目的。"
           },
           {
             "id": "a100-s2-23",
             "kind": "line",
             "mode": "dialogue",
             "who": "higan",
-            "text": "好。那我再试一次。"
+            "text": "好……那我再试一次。"
           },
           {
             "id": "a100-s2-24",
@@ -297,7 +297,7 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "higan",
-            "text": "好舒服。",
+            "text": "好舒服……",
             "expression": "soft"
           },
           {
@@ -327,7 +327,7 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "higan",
-            "text": "我是不是好了？",
+            "text": "老师，我是不是好了？",
             "expression": "soft",
             "emote": "question"
           },
@@ -343,7 +343,7 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "higan",
-            "text": "好。只要老师看着我，我就继续。"
+            "text": "好……只要老师看着我，我就继续。"
           },
           {
             "id": "a100-s2-32",
@@ -407,6 +407,41 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
           "goto": "main",
           "higan": "soft"
         },
+        "inserts": [
+          {
+            "id": "ins-a100-task",
+            "layout": "task",
+            "from": "a100-s3-17",
+            "to": "a100-s3-22",
+            "kicker": "新文档",
+            "lines": [
+              {
+                "id": "l1",
+                "text": "《反解离任务表》",
+                "style": "title",
+                "at": "a100-s3-18"
+              },
+              {
+                "id": "l2",
+                "text": "第一条：左苏。",
+                "style": "item",
+                "at": "a100-s3-19"
+              },
+              {
+                "id": "l3",
+                "text": "第二条：茶氨酸。",
+                "style": "item",
+                "at": "a100-s3-20"
+              },
+              {
+                "id": "l4",
+                "text": "第三条：记录。",
+                "style": "item",
+                "at": "a100-s3-21"
+              }
+            ]
+          }
+        ],
         "beats": [
           {
             "id": "a100-s3-01",
@@ -448,7 +483,7 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "higan",
-            "text": "好。"
+            "text": "好……我记下了。"
           },
           {
             "id": "a100-s3-07",
@@ -606,11 +641,58 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
         "id": "a101-s1",
         "label": "第一张表",
         "time": "2024.05",
-        "motif": "dusk",
+        "motif": "goto-desk-day",
         "mood": {
           "goto": "main",
           "higan": "main"
         },
+        "inserts": [
+          {
+            "id": "ins-a101-task",
+            "layout": "task",
+            "from": "a101-s1-03",
+            "to": "a101-s1-19",
+            "kicker": "反解离任务表",
+            "lines": [
+              {
+                "id": "l1",
+                "text": "3g 左苏。",
+                "style": "item",
+                "at": "a101-s1-03"
+              },
+              {
+                "id": "l2",
+                "text": "3g 茶氨酸。",
+                "style": "item",
+                "at": "a101-s1-03"
+              },
+              {
+                "id": "l3",
+                "text": "2t 舍曲林。",
+                "style": "item",
+                "at": "a101-s1-03"
+              },
+              {
+                "id": "l4",
+                "text": "先吃饭。吃完再吃。",
+                "style": "note",
+                "at": "a101-s1-04"
+              },
+              {
+                "id": "l5",
+                "text": "吃完汇报。",
+                "style": "note",
+                "at": "a101-s1-05"
+              },
+              {
+                "id": "l6",
+                "text": "实验对象：彼岸境",
+                "style": "meta",
+                "at": "a101-s1-19"
+              }
+            ]
+          }
+        ],
         "beats": [
           {
             "id": "a101-s1-01",
@@ -652,7 +734,7 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "higan",
-            "text": "好。"
+            "text": "好……我会照做的，老师。"
           },
           {
             "id": "a101-s1-07",
@@ -666,14 +748,14 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "goto",
-            "text": "紧张什么。"
+            "text": "紧张什么？"
           },
           {
             "id": "a101-s1-09",
             "kind": "line",
             "mode": "dialogue",
             "who": "higan",
-            "text": "像考试。",
+            "text": "像考试……我有点怕考砸。",
             "emote": "dots"
           },
           {
@@ -688,7 +770,7 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "higan",
-            "text": "吃完了。"
+            "text": "老师，吃完了。都按你说的。"
           },
           {
             "id": "a101-s1-12",
@@ -848,7 +930,7 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "goto",
-            "text": "内感觉在恢复。这是好事。"
+            "text": "内感觉在恢复。好事。"
           },
           {
             "id": "a101-s2-07",
@@ -891,7 +973,7 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
         "id": "a101-s3",
         "label": "凌晨 05:46",
         "time": "2024.05 — 06",
-        "motif": "dusk",
+        "motif": "goto-desk-dawn",
         "mood": {
           "goto": "tired",
           "higan": "main"
@@ -959,7 +1041,7 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "goto",
-            "text": "怎么了。"
+            "text": "怎么了？"
           },
           {
             "id": "a101-s3-10",
@@ -987,14 +1069,14 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "goto",
-            "text": "把梦里对我说的话，在现境里再说一遍吧。"
+            "text": "梦里对我说的话，现在再说一遍。"
           },
           {
             "id": "a101-s3-14",
             "kind": "line",
             "mode": "dialogue",
             "who": "higan",
-            "text": "忘了。"
+            "text": "忘了……想不起来了。"
           },
           {
             "id": "a101-s3-15",
@@ -1015,14 +1097,14 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "goto",
-            "text": "什么别人。"
+            "text": "什么别人？"
           },
           {
             "id": "a101-s3-18",
             "kind": "line",
             "mode": "dialogue",
             "who": "higan",
-            "text": "也会给她们排任务吗。"
+            "text": "也会给她们排任务吗？"
           },
           {
             "id": "a101-s3-19",
@@ -1036,7 +1118,7 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "higan",
-            "text": "那我是不是不一样。"
+            "text": "老师，那我是不是不一样？"
           },
           {
             "id": "a101-s3-21",
@@ -1065,7 +1147,7 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "higan",
-            "text": "开玩笑的。"
+            "text": "开玩笑的……老师别当真。"
           },
           {
             "id": "a101-s3-25",
@@ -1086,7 +1168,7 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "higan",
-            "text": "真的睡觉。嗯，睡吧。"
+            "text": "真的睡觉。嗯……睡吧。"
           },
           {
             "id": "a101-s3-28",
@@ -1127,6 +1209,47 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
           "goto": "tired",
           "higan": "soft"
         },
+        "inserts": [
+          {
+            "id": "ins-a101-add",
+            "layout": "task",
+            "from": "a101-s4-24",
+            "to": "a101-s4-29",
+            "kicker": "反解离任务表",
+            "lines": [
+              {
+                "id": "l1",
+                "text": "八克，就在他说的那条线上。",
+                "style": "item",
+                "at": "a101-s4-25"
+              },
+              {
+                "id": "l2",
+                "text": "备注：",
+                "style": "meta",
+                "at": "a101-s4-26"
+              },
+              {
+                "id": "l3",
+                "text": "她不是想嗨。",
+                "style": "signature",
+                "at": "a101-s4-27"
+              },
+              {
+                "id": "l4",
+                "text": "她只是想亮一点。",
+                "style": "signature",
+                "at": "a101-s4-28"
+              },
+              {
+                "id": "l5",
+                "text": "她不会知道的。",
+                "style": "signature",
+                "at": "a101-s4-29"
+              }
+            ]
+          }
+        ],
         "beats": [
           {
             "id": "a101-s4-01",
@@ -1182,7 +1305,7 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "higan",
-            "text": "就一点。"
+            "text": "就一点……老师，求你了。"
           },
           {
             "id": "a101-s4-09",
@@ -1228,14 +1351,14 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "higan",
-            "text": "呜呜呜。不要。"
+            "text": "呜呜呜……不要。"
           },
           {
             "id": "a101-s4-15",
             "kind": "line",
             "mode": "dialogue",
             "who": "higan",
-            "text": "老师那么好，我才不舍得。"
+            "text": "老师那么好……我才不舍得。"
           },
           {
             "id": "a101-s4-16",
@@ -1279,21 +1402,21 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "goto",
-            "text": "超不超任务那条线，你自己守。每一步，汇报感觉。"
+            "text": "任务那条线，你自己守。每一步，汇报感觉。"
           },
           {
             "id": "a101-s4-22",
             "kind": "line",
             "mode": "dialogue",
             "who": "higan",
-            "text": "好！"
+            "text": "好！我听老师的！"
           },
           {
             "id": "a101-s4-23",
             "kind": "line",
             "mode": "dialogue",
             "who": "higan",
-            "text": "我是你的助手哦老师。我会听你的。"
+            "text": "我是你的助手哦，老师。我会听你的。"
           },
           {
             "id": "a101-s4-24",
@@ -1499,7 +1622,7 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "higan",
-            "text": "辣是疼。疼得很亮。"
+            "text": "辣是疼……疼得很亮。"
           },
           {
             "id": "a102-s1-17",
@@ -1534,14 +1657,14 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "goto",
-            "text": "现在怎么样。难受吗？"
+            "text": "现在怎么样？难受吗？"
           },
           {
             "id": "a102-s1-22",
             "kind": "line",
             "mode": "dialogue",
             "who": "higan",
-            "text": "不难受。"
+            "text": "不难受……一点都不难受，老师。"
           },
           {
             "id": "a102-s1-23",
@@ -1571,7 +1694,7 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "higan",
-            "text": "好像就在我面前。"
+            "text": "好像就在我面前……伸手就能碰到。"
           },
           {
             "id": "a102-s1-27",
@@ -1639,7 +1762,7 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "higan",
-            "text": "好！"
+            "text": "好！我去了！"
           }
         ]
       },
@@ -1701,7 +1824,7 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "higan",
-            "text": "气氛很温馨。觉得很幸福，很快乐。"
+            "text": "气氛很温馨……我觉得很幸福，很快乐。"
           },
           {
             "id": "a102-s2-08",
@@ -1722,7 +1845,7 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "goto",
-            "text": "啊？卧槽？继续！",
+            "text": "什么？卧槽？继续。",
             "expression": "soft",
             "emote": "exclaim"
           },
@@ -1835,6 +1958,47 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
           "goto": "main",
           "higan": "tired"
         },
+        "inserts": [
+          {
+            "id": "ins-a102-report",
+            "layout": "report",
+            "from": "a102-s3-17",
+            "to": "a102-s3-24",
+            "kicker": "实验报告",
+            "lines": [
+              {
+                "id": "l1",
+                "text": "实验对象：彼岸境。",
+                "style": "meta",
+                "at": "a102-s3-18"
+              },
+              {
+                "id": "l2",
+                "text": "现象：远航。",
+                "style": "meta",
+                "at": "a102-s3-19"
+              },
+              {
+                "id": "l3",
+                "text": "五克左苏 + 十五克奶酪。",
+                "style": "item",
+                "at": "a102-s3-20"
+              },
+              {
+                "id": "l4",
+                "text": "记忆：冬天家宴。",
+                "style": "meta",
+                "at": "a102-s3-21"
+              },
+              {
+                "id": "l5",
+                "text": "备注：余晖可能存在的证据。",
+                "style": "meta",
+                "at": "a102-s3-22"
+              }
+            ]
+          }
+        ],
         "beats": [
           {
             "id": "a102-s3-01",
@@ -1855,7 +2019,7 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "higan",
-            "text": "可以打语音吗？",
+            "text": "老师……可以打语音吗？",
             "emote": "question"
           },
           {
@@ -1893,14 +2057,14 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "goto",
-            "text": "正常。所以不要停，按任务走。"
+            "text": "正常。不要停。按任务走。"
           },
           {
             "id": "a102-s3-09",
             "kind": "line",
             "mode": "dialogue",
             "who": "higan",
-            "text": "嗯。"
+            "text": "嗯……"
           },
           {
             "id": "a102-s3-10",
@@ -1944,14 +2108,14 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "higan",
-            "text": "算了。"
+            "text": "算了……当我没问。"
           },
           {
             "id": "a102-s3-16",
             "kind": "line",
             "mode": "dialogue",
             "who": "higan",
-            "text": "我先睡一觉。",
+            "text": "我先睡一觉……老师也早点睡。",
             "expression": "tired"
           },
           {
@@ -2115,7 +2279,7 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "higan",
-            "text": "坏记忆出来，是在排吗？"
+            "text": "老师，坏记忆出来，是在排吗？"
           },
           {
             "id": "a103-s1-09",
@@ -2129,7 +2293,7 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "goto",
-            "text": "剂量守任务，不要停。"
+            "text": "剂量按任务。不要停。"
           },
           {
             "id": "a103-s1-11",
@@ -2150,7 +2314,7 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "higan",
-            "text": "我睡不着。"
+            "text": "老师，我睡不着。"
           },
           {
             "id": "a103-s1-14",
@@ -2164,7 +2328,7 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "higan",
-            "text": "数到九百多。"
+            "text": "数到九百多……还没数完。"
           },
           {
             "id": "a103-s1-16",
@@ -2243,7 +2407,7 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "higan",
-            "text": "那你怎么撑的？"
+            "text": "那老师是怎么撑的？"
           },
           {
             "id": "a103-s1-27",
@@ -2272,7 +2436,7 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
         "id": "a103-s2",
         "label": "都在响",
         "time": "2024.06",
-        "motif": "chat",
+        "motif": "chat-glitch-night",
         "mood": {
           "goto": "main",
           "higan": "tired"
@@ -2379,7 +2543,7 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "higan",
-            "text": "好。"
+            "text": "好……都记下来了，老师。"
           },
           {
             "id": "a103-s2-15",
@@ -2440,7 +2604,7 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "goto",
-            "text": "别闹了。"
+            "text": "别闹。"
           },
           {
             "id": "a103-s3-06",
@@ -2482,7 +2646,7 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "goto",
-            "text": "休息一下。明天继续。"
+            "text": "休息。明天继续。"
           }
         ]
       },
@@ -2522,7 +2686,7 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "higan",
-            "text": "谢谢你。"
+            "text": "谢谢老师……"
           },
           {
             "id": "a103-s4-05",
@@ -2606,6 +2770,29 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
           "higan": "tired"
         },
         "filter": "delirium",
+        "inserts": [
+          {
+            "id": "ins-a103-longmsg",
+            "layout": "message",
+            "from": "a103-s5-02",
+            "to": "a103-s5-06",
+            "kicker": "未读消息",
+            "lines": [
+              {
+                "id": "l1",
+                "text": "对不起老师我看到了世间万物交织在我的大脑里灯和声音和楼下那辆车和冰箱和旧报纸上的字和心跳全在一起它们在同一个地方说话我分不清哪个是我了老师我好难受再见啦老师",
+                "style": "item",
+                "at": "a103-s5-05"
+              },
+              {
+                "id": "l2",
+                "text": "发送时间：凌晨三点零四分。",
+                "style": "meta",
+                "at": "a103-s5-06"
+              }
+            ]
+          }
+        ],
         "beats": [
           {
             "id": "a103-s5-01",
@@ -2696,6 +2883,53 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
           "goto": "main",
           "higan": "tired"
         },
+        "inserts": [
+          {
+            "id": "ins-a103-lastmsgs",
+            "layout": "message",
+            "from": "a103-s6-02",
+            "to": "a103-s6-07",
+            "kicker": "最后几条",
+            "lines": [
+              {
+                "id": "l1",
+                "text": "老师……对不起。",
+                "style": "item",
+                "at": "a103-s6-02"
+              },
+              {
+                "id": "l2",
+                "text": "老师，我是不是又让你失望了？",
+                "style": "item",
+                "at": "a103-s6-03"
+              },
+              {
+                "id": "l3",
+                "text": "不是老师的错……",
+                "style": "item",
+                "at": "a103-s6-04"
+              },
+              {
+                "id": "l4",
+                "text": "老师……我撑不住了。",
+                "style": "item",
+                "at": "a103-s6-05"
+              },
+              {
+                "id": "l5",
+                "text": "老师，这次不用来找我了。",
+                "style": "item",
+                "at": "a103-s6-06"
+              },
+              {
+                "id": "l6",
+                "text": "我下辈子一定会如愿的。",
+                "style": "item",
+                "at": "a103-s6-07"
+              }
+            ]
+          }
+        ],
         "beats": [
           {
             "id": "a103-s6-01",
@@ -2709,28 +2943,28 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "higan",
-            "text": "老师，对不起。"
+            "text": "老师……对不起。"
           },
           {
             "id": "a103-s6-03",
             "kind": "line",
             "mode": "dialogue",
             "who": "higan",
-            "text": "我是不是又让你失望了。"
+            "text": "老师，我是不是又让你失望了？"
           },
           {
             "id": "a103-s6-04",
             "kind": "line",
             "mode": "dialogue",
             "who": "higan",
-            "text": "不是老师的错。"
+            "text": "不是老师的错……"
           },
           {
             "id": "a103-s6-05",
             "kind": "line",
             "mode": "dialogue",
             "who": "higan",
-            "text": "我撑不住了。"
+            "text": "老师……我撑不住了。"
           },
           {
             "id": "a103-s6-06",
@@ -2845,6 +3079,43 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
         "mood": {
           "goto": "tired"
         },
+        "inserts": [
+          {
+            "id": "ins-a103-draft",
+            "layout": "report",
+            "from": "a103-s8-01",
+            "to": "a103-s8-13",
+            "kicker": "报告草稿",
+            "lines": [
+              {
+                "id": "l1",
+                "text": "我们根本找不到报告者。",
+                "style": "item",
+                "at": "a103-s8-02"
+              },
+              {
+                "id": "l2",
+                "text": "警方也根本找不到。",
+                "style": "item",
+                "at": "a103-s8-03"
+              },
+              {
+                "id": "l3",
+                "text": "她没死。",
+                "style": "item",
+                "at": "a103-s8-08",
+                "strikeAt": "a103-s8-09"
+              },
+              {
+                "id": "l4",
+                "text": "她只是躲起来了。",
+                "style": "item",
+                "at": "a103-s8-11",
+                "strikeAt": "a103-s8-12"
+              }
+            ]
+          }
+        ],
         "beats": [
           {
             "id": "a103-s8-01",
@@ -3004,14 +3275,14 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "goto",
-            "text": "今天怎么样。"
+            "text": "今天怎么样？"
           },
           {
             "id": "a104-s1-04",
             "kind": "line",
             "mode": "dialogue",
             "who": "goto",
-            "text": "吃了没。"
+            "text": "吃了没？"
           },
           {
             "id": "a104-s1-05",
@@ -3107,6 +3378,40 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
         "mood": {
           "goto": "tired"
         },
+        "inserts": [
+          {
+            "id": "ins-a104-paper",
+            "layout": "task",
+            "from": "a104-s2-17",
+            "to": "a104-s2-21",
+            "kicker": "桌上的任务表",
+            "lines": [
+              {
+                "id": "l1",
+                "text": "反解离任务表",
+                "style": "title"
+              },
+              {
+                "id": "l2",
+                "text": "第一条：左苏。",
+                "style": "item",
+                "at": "a104-s2-20"
+              },
+              {
+                "id": "l3",
+                "text": "第二条：茶氨酸。",
+                "style": "signature",
+                "at": "a104-s2-20"
+              },
+              {
+                "id": "l4",
+                "text": "第三条：记录。",
+                "style": "signature",
+                "at": "a104-s2-20"
+              }
+            ]
+          }
+        ],
         "beats": [
           {
             "id": "a104-s2-01",
@@ -3408,7 +3713,7 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "goto",
-            "text": "你带伞了吗。"
+            "text": "你带伞了吗？"
           }
         ]
       },
@@ -3433,7 +3738,7 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "goto",
-            "text": "你在哪。"
+            "text": "你在哪？"
           },
           {
             "id": "a104-s5-03",
@@ -3454,7 +3759,7 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "goto",
-            "text": "左苏的事，我们不做了。",
+            "text": "左苏的事，不做了。",
             "expression": "soft"
           },
           {
@@ -3582,7 +3887,7 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
         "id": "a104-s6",
         "label": "电话",
         "time": "第八天 夜",
-        "motif": "hotel",
+        "motif": "hotel-night",
         "mood": {
           "goto": "tired"
         },
@@ -3711,6 +4016,29 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
         "mood": {
           "goto": "tired"
         },
+        "inserts": [
+          {
+            "id": "ins-a105-wet",
+            "layout": "task",
+            "from": "a105-s1-19",
+            "to": "a105-s1-25",
+            "kicker": "反解离任务表（副本）",
+            "lines": [
+              {
+                "id": "l1",
+                "text": "第一条：左苏。",
+                "style": "item",
+                "at": "a105-s1-22"
+              },
+              {
+                "id": "l2",
+                "text": "……",
+                "style": "note",
+                "at": "a105-s1-22"
+              }
+            ]
+          }
+        ],
         "beats": [
           {
             "id": "a105-s1-01",
@@ -3974,7 +4302,7 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
         "id": "a105-s3",
         "label": "两种活法",
         "time": "回忆",
-        "motif": "river",
+        "motif": "river-dusk",
         "mood": {
           "goto": "tired"
         },
@@ -4090,7 +4418,7 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
         "id": "a105-s4",
         "label": "最后几小时",
         "time": "她想",
-        "motif": "river",
+        "motif": "river-dusk",
         "mood": {
           "goto": "tired"
         },
@@ -4526,6 +4854,23 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
         "mood": {
           "goto": "tired"
         },
+        "inserts": [
+          {
+            "id": "ins-a105-back",
+            "layout": "note",
+            "from": "a105-s7-05",
+            "to": "a105-s7-14",
+            "kicker": "任务表背面",
+            "lines": [
+              {
+                "id": "l1",
+                "text": "老师，我死了，是不是对不起你。",
+                "style": "signature",
+                "at": "a105-s7-10"
+              }
+            ]
+          }
+        ],
         "beats": [
           {
             "id": "a105-s7-01",
@@ -4698,10 +5043,40 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
         "id": "a105-s9",
         "label": "“已故”",
         "time": "那天晚上",
-        "motif": "report-desk",
+        "motif": "report-night",
         "mood": {
           "goto": "tired"
         },
+        "inserts": [
+          {
+            "id": "ins-a105-dead",
+            "layout": "report",
+            "from": "a105-s9-01",
+            "to": "a105-s9-10",
+            "kicker": "死亡报告",
+            "lines": [
+              {
+                "id": "l1",
+                "text": "我们根本找不到报告者。",
+                "style": "item",
+                "at": "a105-s9-03"
+              },
+              {
+                "id": "l2",
+                "text": "后来，我们认为报告者已故。",
+                "style": "item",
+                "at": "a105-s9-05"
+              },
+              {
+                "id": "l3",
+                "text": "她没死。",
+                "style": "item",
+                "at": "a105-s9-09",
+                "strikeAt": "a105-s9-10"
+              }
+            ]
+          }
+        ],
         "beats": [
           {
             "id": "a105-s9-01",
@@ -4786,7 +5161,7 @@ export const ACT1_CHAPTERS: StoryChapter[] = [
         "id": "a105-s10",
         "label": "河底",
         "time": "",
-        "motif": "river",
+        "motif": "river-bottom",
         "mood": {
           "goto": "tired"
         },

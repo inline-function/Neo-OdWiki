@@ -4,30 +4,33 @@ import { t } from '../i18n'
 import { useProgress } from '../store'
 import { getSpeakerExpressions, getSpeakerPortrait, EXPRESSION_LABEL, PORTRAIT_SPEAKERS } from './cast'
 import { STORY_WHO_NAME, STORY_WHO_TONE, type StorySpeaker } from './types'
+import { useBgm } from '../audio/useBgm'
+import { WIKI_TRACK } from '../audio/tracks'
 import './story.css'
 
 const PREVIEW_LINES: Partial<Record<StorySpeaker, Record<string, string>>> = {
   goto: {
     main: '来得及。总是来得及的。',
     soft: '来得及。总是来得及的。',
-    tired: '今天怎么样。吃了没。明天继续。',
+    tired: '今天怎么样？吃了没？明天继续。',
   },
   higan: {
-    main: '老师，你还好吗？今天都没回我。',
-    soft: '好舒服。像夏天舒爽的微风轻轻抚过身体。',
+    main: '老师，你还好吗？今天都没回我……',
+    soft: '好舒服……像夏天舒爽的微风轻轻抚过身体。',
     intense: '老师，如果我死了，你会难过多久？',
-    tired: '老师，我撑不住了。这次不用来找我了。',
+    tired: '老师……我撑不住了。这次不用来找我了。',
   },
   ayaka: {
-    main: '大大，你居然就是群里的后藤老师。（崇拜ing）',
-    sad: '对不起。我不配。',
-    scared: '波奇，我房间里好多虫子。全是碎玻璃。',
+    main: '大大！你居然就是群里的后藤老师！（崇拜ing）',
+    sad: '对不起……我不配。',
+    scared: '波奇，我房间里好多虫子……全是碎玻璃。',
     blank: '我是疯子。（结论）',
   },
 }
 
 export function CastPreview() {
   const progress = useProgress()
+  useBgm(WIKI_TRACK, progress.storyMusic)
   const [who, setWho] = useState<StorySpeaker>('goto')
   const [expr, setExpr] = useState('main')
   const portrait = getSpeakerPortrait(who, expr) ?? getSpeakerPortrait('goto', 'main')!

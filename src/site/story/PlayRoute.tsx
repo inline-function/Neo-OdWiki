@@ -8,16 +8,19 @@ import {
   flattenBeats,
   getChapter,
   getNextChapter,
+  lastBeatId,
   locateBeat,
   nextBeatId,
   resolveResumeBeat,
 } from './engine'
 import { MINI_GAME_REGISTRY, type MiniGameResult } from './mini-games/registry'
-import { getStoryBeatText, getStoryChapterMeta, getStorySceneMeta, localizeBeat } from './localize'
+import { getStoryBeatText, getStoryChapterMeta, getStorySceneMeta, localizeBeat, localizeSceneInserts } from './localize'
 import { CastPreview } from './CastPreview'
 import { StoryGate } from './StoryGate'
+import { StoryInsertCard } from './StoryInsert'
 import { getSpeakerPortrait, PORTRAIT_SPEAKERS } from './cast'
-import { pauseStoryMusic, setStoryMusic } from './music'
+import { useBgm } from '../audio/useBgm'
+import { getSceneTrack } from '../audio/tracks'
 import { clearAutoContinue, markAutoContinue, peekAutoContinue } from './flow'
 import {
   STORY_WHO_NAME,
@@ -34,6 +37,8 @@ import {
 import './story.css'
 
 type Mode = 'cover' | 'stage' | 'end'
+
+const NO_GLITCH_SCENES = new Set(['fin-s2', 'fin-s3'])
 
 const TYPING_MS = 34
 const PAUSE_SENTENCE = 190
@@ -149,6 +154,25 @@ function StoryPlayer({ chapterId = 'higan' }: { chapterId?: string }) {
     () => (chapter && beat ? localizeBeat(chapter.id, beat, progress.locale) : undefined),
     [chapter, beat, progress.locale],
   )
+  const sceneInserts = useMemo(
+    () => (scene ? localizeSceneInserts(scene, progress.locale) : []),
+    [scene, progress.locale],
+  )
+  const sceneBeatIds = useMemo(() => scene?.beats.map((b) => b.id) ?? [], [scene])
+  useBgm(
+    chapter && (mode === 'stage' || mode === 'end') ? getSceneTrack(chapter.id, scene?.id) : null,
+    progress.storyMusic,
+  )
+  const currentBeatIndex = sceneBeatIds.indexOf(currentId)
+  const activeInsert = useMemo(
+    () =>
+      sceneInserts.find((ins) => {
+        const fromIdx = sceneBeatIds.indexOf(ins.from)
+        const toIdx = sceneBeatIds.indexOf(ins.to)
+        return fromIdx >= 0 && toIdx >= fromIdx && currentBeatIndex >= fromIdx && currentBeatIndex <= toIdx
+      }),
+    [sceneInserts, sceneBeatIds, currentBeatIndex],
+  )
   const lineText = localizedBeat?.kind === 'line' ? localizedBeat.text : ''
   const chars = useMemo(() => Array.from(lineText), [lineText])
   const fullLineDone = beat?.kind !== 'line' || visible >= chars.length
@@ -256,6 +280,9 @@ function StoryPlayer({ chapterId = 'higan' }: { chapterId?: string }) {
           }
         }
       })
+      s.inserts?.forEach((ins) => {
+        if (ins.art) urls.add(ins.art)
+      })
     })
     urls.forEach((url) => {
       const img = new Image()
@@ -292,6 +319,13 @@ function StoryPlayer({ chapterId = 'higan' }: { chapterId?: string }) {
     },
     [chapter, persist],
   )
+
+  const skipChapter = useCallback(() => {
+    if (!chapter || mode !== 'stage') return
+    setMenuOpen(false)
+    setBacklogOpen(false)
+    finishChapter(lastBeatId(chapter), flags, log)
+  }, [chapter, mode, flags, log, finishChapter])
 
   const advance = useCallback(() => {
     if (!chapter || mode !== 'stage' || !beat || menuOpen || backlogOpen || chapterCut) return
@@ -396,10 +430,6 @@ function StoryPlayer({ chapterId = 'higan' }: { chapterId?: string }) {
     beginFromStart()
   }, [chapter, beginFromStart])
 
-  useEffect(() => {
-    setStoryMusic(progress.storyMusic)
-    return () => pauseStoryMusic()
-  }, [progress.storyMusic])
 
   // auto-advance: wait for the line to finish typing, then move on by itself
   useEffect(() => {
@@ -588,7 +618,26 @@ function StoryPlayer({ chapterId = 'higan' }: { chapterId?: string }) {
       : undefined
   const beatFilter: StoryFilter | undefined =
     localizedBeat?.kind === 'line' ? localizedBeat.filter : undefined
-  const stageFilter: StoryFilter | undefined = mode === 'stage' ? beatFilter ?? scene?.filter : undefined
+  const afterglowScene = chapter.id === 'goto' && !!scene && NO_GLITCH_SCENES.has(scene.id)
+  const stageFilter: StoryFilter | undefined =
+    mode === 'stage'
+      ? afterglowScene
+        ? 'anti'
+        : beatFilter ?? scene?.filter ?? (chapter.id === 'goto' ? 'unstable' : undefined)
+      : undefined
+  const glitchLevel = useMemo(() => {
+    if (!chapter || mode !== 'stage' || chapter.id !== 'goto' || !scene || NO_GLITCH_SCENES.has(scene.id)) {
+      return 0
+    }
+    const all = flattenBeats(chapter)
+    const idx = all.findIndex((loc) => loc.beat.id === currentId)
+    const ratio = idx >= 0 ? idx / Math.max(1, all.length) : 0
+    if (ratio < 0.1) return 1
+    if (ratio < 0.19) return 2
+    if (ratio < 0.58) return 3
+    if (ratio < 0.78) return 4
+    return 5
+  }, [chapter, mode, scene, currentId])
   const sceneCast = (scene?.cast ?? []).filter((who) => getSpeakerPortrait(who))
   const castList: StorySpeaker[] =
     sceneCast.length > 0
@@ -718,7 +767,7 @@ function StoryPlayer({ chapterId = 'higan' }: { chapterId?: string }) {
     const portrait = isMessage ? undefined : getSpeakerPortrait(speaker, expr)
     const avatarSrc = portrait?.face ?? SPEAKER_AVATAR[speaker]
     return (
-      <div key={`speaker-${currentId}`} className="play-speaker-bar" onClick={onDialogueClick}>
+      <div key={`speaker-${currentId}`} className="play-speaker-bar" data-who={speaker} onClick={onDialogueClick}>
         <div className="play-speaker-avatar">
           <img src={avatarSrc} alt="" draggable={false} />
         </div>
@@ -732,7 +781,15 @@ function StoryPlayer({ chapterId = 'higan' }: { chapterId?: string }) {
   }
 
   return (
-    <div className="play-root" data-mode={mode} data-motif={motif} data-tone={stageTone} data-filter={stageFilter}>
+    <div
+      className="play-root"
+      data-mode={mode}
+      data-motif={motif}
+      data-tone={stageTone}
+      data-filter={stageFilter}
+      data-chapter={chapter.id}
+      data-glitch={glitchLevel || undefined}
+    >
       <div className="play-art" aria-hidden="true">
         <div className="play-art-img" key={`${mode}-${motif}`} data-motif={motif} />
         <div className="play-art-shade" />
@@ -849,6 +906,9 @@ function StoryPlayer({ chapterId = 'higan' }: { chapterId?: string }) {
             >
               {t('自动')}
             </button>
+            <button type="button" className="play-top-btn" onClick={skipChapter}>
+              {t('快进')}
+            </button>
             <button type="button" className="play-top-btn" onClick={openMenu}>
               {t('菜单')}
             </button>
@@ -866,6 +926,7 @@ function StoryPlayer({ chapterId = 'higan' }: { chapterId?: string }) {
                   <div
                     key={`${who}-${p.side}-${expr}`}
                     className="play-cast-slot"
+                    data-who={who}
                     data-side={p.side}
                     data-active={isActive ? 'true' : 'false'}
                   >
@@ -903,6 +964,12 @@ function StoryPlayer({ chapterId = 'higan' }: { chapterId?: string }) {
             data-filter={stageFilter ?? 'none'}
             aria-hidden="true"
           />
+
+          {activeInsert && (
+            <div className="play-insert-layer">
+              <StoryInsertCard key={activeInsert.id} insert={activeInsert} beatIds={sceneBeatIds} beatId={currentId} />
+            </div>
+          )}
 
           <div className="play-dock" data-kind={beatKind}>
             {renderSpeakerBar()}

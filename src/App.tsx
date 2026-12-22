@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import './styles.css'
 import './site/scp.css'
-import { Footer, Sidebar, SiteHeader, TopStrip, WikiTabs } from './site/chrome'
+import { Footer, Sidebar, SiteHeader, TopStrip } from './site/chrome'
 import { getEntry, getFragment, getPerson, setContentLocale } from './site/content'
 import { setLocale, t } from './site/i18n'
 import { ConsentModal, SearchOverlay } from './site/overlays'
@@ -19,6 +19,8 @@ import {
 import { useRoute, type Route } from './site/router'
 import { SceneRoute } from './site/SceneRoute'
 import { PlayRoute } from './site/story/PlayRoute'
+import { useBgm } from './site/audio/useBgm'
+import { WIKI_TRACK } from './site/audio/tracks'
 import { useProgress } from './site/store'
 
 function titleFor(route: Route): string {
@@ -58,6 +60,8 @@ export default function App() {
   const route = useRoute()
   const progress = useProgress()
   const [searchOpen, setSearchOpen] = useState(false)
+  const siteRoute = route.name !== 'play' && route.name !== 'scene'
+  useBgm(siteRoute ? WIKI_TRACK : null, progress.storyMusic)
 
   // 同步模块级语言状态，保证子组件渲染时 t() 与内容集合已是当前语言
   setLocale(progress.locale)
@@ -113,7 +117,6 @@ export default function App() {
       <div className="scanlines" aria-hidden="true" />
       <TopStrip />
       <SiteHeader onSearch={() => setSearchOpen(true)} />
-      <WikiTabs route={route} />
       <div className="wiki-body">
         <Sidebar route={route} />
         <main className="wiki-main" key={route.path}>

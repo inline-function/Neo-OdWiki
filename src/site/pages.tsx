@@ -320,8 +320,6 @@ const SITE_NEWS = [
 ]
 
 export function HomePage() {
-  const progress = useProgress()
-  const last = getFragment(progress.last)
   const articles = ['e-yinlun', 'e-fenlun', 'e-huifushu'].map((id) => getEntry(id)).filter(Boolean) as Entry[]
   return (
     <>
@@ -342,15 +340,6 @@ export function HomePage() {
           <a className="btn btn-enter btn-enter-lg" href="#/play">
             <span aria-hidden="true">▶</span> {t('走入高原')}
           </a>
-          {last ? (
-            <a className="btn btn-ghost" href={`#/fragment/${last.id}`}>
-              {t('继续上次 · {code} {title}', { code: last.code, title: last.title })}
-            </a>
-          ) : (
-            <a className="btn btn-ghost" href="#/fragment/f00">
-              {t('从头开始 · F-00')}
-            </a>
-          )}
         </div>
       </section>
 
@@ -690,6 +679,11 @@ export function FragmentReader({ id }: { id?: string }) {
               </nav>
               <div id="sec-body" className="article-body">
                 <Blocks blocks={fragment.body} />
+                {fragment.illustration && (
+                  <figure className="paper-illustration">
+                    <img src={fragment.illustration.src} alt={fragment.illustration.alt} />
+                  </figure>
+                )}
               </div>
               {fragment.dual && (
                 <section className="dual" id="sec-dual">

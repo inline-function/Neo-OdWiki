@@ -19,6 +19,23 @@ export const ACT2_CHAPTERS: StoryChapter[] = [
           "goto": "main",
           "ayaka": "main"
         },
+        "inserts": [
+          {
+            "id": "ins-a201-request",
+            "layout": "message",
+            "from": "a201-s1-09",
+            "to": "a201-s1-10",
+            "kicker": "好友申请",
+            "lines": [
+              {
+                "id": "l1",
+                "text": "我看了你所有的文章。",
+                "style": "item",
+                "at": "a201-s1-10"
+              }
+            ]
+          }
+        ],
         "beats": [
           {
             "id": "a201-s1-01",
@@ -39,7 +56,7 @@ export const ACT2_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "ayaka",
-            "text": "大大你居然就是群里的后藤老师",
+            "text": "大大！你居然就是群里的后藤老师！",
             "emote": "exclaim"
           },
           {
@@ -62,7 +79,7 @@ export const ACT2_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "goto",
-            "text": "啊"
+            "text": "什么？"
           },
           {
             "id": "a201-s1-07",
@@ -76,7 +93,7 @@ export const ACT2_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "goto",
-            "text": "居然在群里"
+            "text": "居然在群里。"
           },
           {
             "id": "a201-s1-09",
@@ -117,6 +134,24 @@ export const ACT2_CHAPTERS: StoryChapter[] = [
           "goto": "main",
           "ayaka": "main"
         },
+        "inserts": [
+          {
+            "id": "ins-a201-cat",
+            "layout": "drawing",
+            "from": "a201-s2-06",
+            "to": "a201-s2-10",
+            "art": "/media/story/inserts/ayaka-feral-cat.png",
+            "alt": "彩加的画：一只歪着耳朵、眼神很凶的猫，铅笔线压得很重。"
+          },
+          {
+            "id": "ins-a201-ultramarine",
+            "layout": "drawing",
+            "from": "a201-s2-11",
+            "to": "a201-s2-21",
+            "art": "/media/story/inserts/ayaka-ultramarine.png",
+            "alt": "彩加的画：纸上一片很沉的灰蓝，只有纸边留着一道窄窄的亮。"
+          }
+        ],
         "beats": [
           {
             "id": "a201-s2-01",
@@ -130,7 +165,7 @@ export const ACT2_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "ayaka",
-            "text": "你们那篇文档，配图能换成我画的吗？我照着步骤画的。"
+            "text": "那个……你们那篇文档，配图能换成我画的吗？我照着步骤画的。"
           },
           {
             "id": "a201-s2-03",
@@ -144,7 +179,7 @@ export const ACT2_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "ayaka",
-            "text": "这还要问嘛。"
+            "text": "这还要问嘛？"
           },
           {
             "id": "a201-s2-05",
@@ -179,7 +214,7 @@ export const ACT2_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "ayaka",
-            "text": "改天画张好的。"
+            "text": "改天画张好的！"
           },
           {
             "id": "a201-s2-10",
@@ -214,7 +249,7 @@ export const ACT2_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "ayaka",
-            "text": "不是灰。是群青加白。"
+            "text": "才不是灰。是群青加白。"
           },
           {
             "id": "a201-s2-15",
@@ -277,6 +312,24 @@ export const ACT2_CHAPTERS: StoryChapter[] = [
           "ayaka": "main"
         },
         "filter": "dissociation",
+        "inserts": [
+          {
+            "id": "ins-a201-kitchen",
+            "layout": "drawing",
+            "from": "a201-s3-02",
+            "to": "a201-s3-09",
+            "art": "/media/story/inserts/ayaka-kitchen.png",
+            "alt": "彩加的画：深夜的厨房，炖锅坐在灶上，雾气糊住了窗，外面的路灯光毛茸茸的。"
+          },
+          {
+            "id": "ins-a201-sketches",
+            "layout": "drawing",
+            "from": "a201-s3-10",
+            "to": "a201-s3-10",
+            "art": "/media/story/inserts/ayaka-sketches.png",
+            "alt": "彩加的速写：楼下的猫、雨后的水洼、凌晨还亮着的便利店。"
+          }
+        ],
         "beats": [
           {
             "id": "a201-s3-01",
@@ -311,7 +364,7 @@ export const ACT2_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "ayaka",
-            "text": "画完了。",
+            "text": "画完了！",
             "emote": "heart"
           },
           {
@@ -333,7 +386,7 @@ export const ACT2_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "ayaka",
-            "text": "嗯。她睡了才行。"
+            "text": "嗯！她睡了才行。"
           },
           {
             "id": "a201-s3-09",
@@ -376,7 +429,7 @@ export const ACT2_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "ayaka",
-            "text": "每次我都撑不到下床。"
+            "text": "每次我都撑不到下床……"
           },
           {
             "id": "a201-s3-15",
@@ -390,7 +443,7 @@ export const ACT2_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "goto",
-            "text": "那个深渊，是不是一个黑色的空洞。"
+            "text": "那个深渊，是不是一个黑色的空洞？"
           },
           {
             "id": "a201-s3-17",
@@ -404,7 +457,7 @@ export const ACT2_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "ayaka",
-            "text": "是的。"
+            "text": "对呀。"
           },
           {
             "id": "a201-s3-19",
@@ -444,7 +497,7 @@ export const ACT2_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "goto",
-            "text": "什么医院。"
+            "text": "什么医院？"
           },
           {
             "id": "a201-s4-04",
@@ -472,14 +525,14 @@ export const ACT2_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "ayaka",
-            "text": "又问我，有没有想伤害自己。"
+            "text": "又问我有没有想伤害自己。"
           },
           {
             "id": "a201-s4-08",
             "kind": "line",
             "mode": "dialogue",
             "who": "ayaka",
-            "text": "问我还能不能上课。"
+            "text": "还问我还能不能上课。"
           },
           {
             "id": "a201-s4-09",
@@ -493,7 +546,7 @@ export const ACT2_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "goto",
-            "text": "什么药。"
+            "text": "什么药？"
           },
           {
             "id": "a201-s4-11",
@@ -507,7 +560,7 @@ export const ACT2_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "ayaka",
-            "text": "我问他，吃了会开心吗。",
+            "text": "我问他，吃了会开心吗？",
             "emote": "question"
           },
           {
@@ -529,7 +582,7 @@ export const ACT2_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "ayaka",
-            "text": "我是不想这么难受。"
+            "text": "我就是不想这么难受嘛。"
           },
           {
             "id": "a201-s4-16",
@@ -578,7 +631,7 @@ export const ACT2_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "ayaka",
-            "text": "那怎么办。"
+            "text": "那怎么办？"
           },
           {
             "id": "a201-s4-23",
@@ -592,7 +645,7 @@ export const ACT2_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "ayaka",
-            "text": "复诊呢。"
+            "text": "复诊呢？"
           },
           {
             "id": "a201-s4-25",
@@ -634,7 +687,7 @@ export const ACT2_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "ayaka",
-            "text": "稳定到底是什么。"
+            "text": "稳定到底是什么？"
           },
           {
             "id": "a201-s4-31",
@@ -648,7 +701,7 @@ export const ACT2_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "ayaka",
-            "text": "那不是死人吗。",
+            "text": "那不是死人吗？",
             "effect": "big"
           },
           {
@@ -677,7 +730,7 @@ export const ACT2_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "ayaka",
-            "text": "一道题，如果老师说无解，是不是就真的没有答案了。"
+            "text": "一道题，如果出题老师说无解，是不是就真的没有答案了？"
           },
           {
             "id": "a201-s4-37",
@@ -705,7 +758,7 @@ export const ACT2_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "ayaka",
-            "text": "那它算存在吗。"
+            "text": "那它算存在吗？"
           },
           {
             "id": "a201-s4-41",
@@ -930,14 +983,14 @@ export const ACT2_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "goto",
-            "text": "是。我也只能这么祈愿着了。"
+            "text": "是。我也只能这么盼着。"
           },
           {
             "id": "a201-s5-17",
             "kind": "line",
             "mode": "dialogue",
             "who": "ayaka",
-            "text": "不要说得我好像无药可救了一样啊。",
+            "text": "不要说得我好像无药可救了一样啊！",
             "expression": "sad"
           },
           {
@@ -952,7 +1005,7 @@ export const ACT2_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "ayaka",
-            "text": "你的言语我一直听着的。"
+            "text": "你说的话我一直听着的。"
           },
           {
             "id": "a201-s5-20",
@@ -967,7 +1020,7 @@ export const ACT2_CHAPTERS: StoryChapter[] = [
         "id": "a201-s6",
         "label": "一月凌晨",
         "time": "2024.01",
-        "motif": "ayaka-chat",
+        "motif": "ayaka-chat-dawn",
         "mood": {
           "goto": "main",
           "ayaka": "sad"
@@ -985,7 +1038,7 @@ export const ACT2_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "goto",
-            "text": "认知和感知，是两个玩意。"
+            "text": "认知和感知，两回事。"
           },
           {
             "id": "a201-s6-03",
@@ -1106,14 +1159,14 @@ export const ACT2_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "ayaka",
-            "text": "梦到你跑到我们学校，坐我旁边，是同桌。"
+            "text": "梦到你跑到我们学校，坐我旁边，成我同桌了！"
           },
           {
             "id": "a201-s7-06",
             "kind": "line",
             "mode": "dialogue",
             "who": "ayaka",
-            "text": "上化学课的时候，你和我聊 OverdoseWiki。"
+            "text": "上化学课的时候，你还跟我聊 OverdoseWiki。"
           },
           {
             "id": "a201-s7-07",
@@ -1128,21 +1181,21 @@ export const ACT2_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "ayaka",
-            "text": "嗯。你拿了厚厚一沓打印稿。"
+            "text": "嗯！你拿了厚厚一沓打印稿。"
           },
           {
             "id": "a201-s7-09",
             "kind": "line",
             "mode": "dialogue",
             "who": "ayaka",
-            "text": "我偷偷看了一眼，上面全是字。"
+            "text": "我偷偷看了一眼，上面全是字……"
           },
           {
             "id": "a201-s7-10",
             "kind": "line",
             "mode": "dialogue",
             "who": "goto",
-            "text": "那你还听课吗。"
+            "text": "那你还听课吗？"
           },
           {
             "id": "a201-s7-11",
@@ -1189,7 +1242,7 @@ export const ACT2_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "ayaka",
-            "text": "原理。"
+            "text": "原理嘛。"
           },
           {
             "id": "a201-s8-04",
@@ -1203,7 +1256,7 @@ export const ACT2_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "ayaka",
-            "text": "为什么。"
+            "text": "为什么呀？"
           },
           {
             "id": "a201-s8-06",
@@ -1224,14 +1277,14 @@ export const ACT2_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "ayaka",
-            "text": "你没有做错事。不要给自己心理负担。"
+            "text": "你又没做错事。别给自己心理负担嘛。"
           },
           {
             "id": "a201-s8-09",
             "kind": "line",
             "mode": "dialogue",
             "who": "ayaka",
-            "text": "没事的。没有人会知道是你教我的。"
+            "text": "没事的。不会有人知道是你教我的。"
           },
           {
             "id": "a201-s8-10",
@@ -1317,14 +1370,14 @@ export const ACT2_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "ayaka",
-            "text": "自杀的念头比以前都要强。"
+            "text": "自杀的念头比以前都强……"
           },
           {
             "id": "a201-s9-04",
             "kind": "line",
             "mode": "dialogue",
             "who": "ayaka",
-            "text": "波奇，我是不是很坏。"
+            "text": "波奇，我是不是很坏？"
           },
           {
             "id": "a201-s9-05",
@@ -1338,7 +1391,7 @@ export const ACT2_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "ayaka",
-            "text": "那为什么大家都不要我。"
+            "text": "那为什么大家都不要我？"
           },
           {
             "id": "a201-s9-07",
@@ -1373,7 +1426,7 @@ export const ACT2_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "goto",
-            "text": "我在呢。"
+            "text": "我在。"
           }
         ]
       },
@@ -1413,7 +1466,7 @@ export const ACT2_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "ayaka",
-            "text": "我吞药了。"
+            "text": "我吞药了……"
           }
         ]
       },
@@ -1458,7 +1511,7 @@ export const ACT2_CHAPTERS: StoryChapter[] = [
         "id": "a202-s1",
         "label": "第一次自杀",
         "time": "2024.02",
-        "motif": "clinic",
+        "motif": "clinic-night",
         "mood": {
           "goto": "tired",
           "ayaka": "sad"
@@ -1525,7 +1578,7 @@ export const ACT2_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "ayaka",
-            "text": "我又吞了。",
+            "text": "我又吞了……",
             "effect": "shake-red"
           },
           {
@@ -1561,14 +1614,14 @@ export const ACT2_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "ayaka",
-            "text": "嗯。"
+            "text": "嗯……"
           },
           {
             "id": "a202-s1-15",
             "kind": "line",
             "mode": "dialogue",
             "who": "ayaka",
-            "text": "很冲动，很笨蛋的做法。"
+            "text": "我知道。很冲动，很笨蛋。"
           },
           {
             "id": "a202-s1-16",
@@ -1618,7 +1671,7 @@ export const ACT2_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "ayaka",
-            "text": "不要告诉我没救了。"
+            "text": "不要告诉我没救了……"
           },
           {
             "id": "a202-s2-05",
@@ -1639,7 +1692,7 @@ export const ACT2_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "ayaka",
-            "text": "精神分裂。"
+            "text": "精神分裂……"
           },
           {
             "id": "a202-s2-08",
@@ -1669,7 +1722,7 @@ export const ACT2_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "goto",
-            "text": "怎么个癫狂法。"
+            "text": "怎么个癫狂法？"
           },
           {
             "id": "a202-s2-12",
@@ -1732,7 +1785,7 @@ export const ACT2_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "ayaka",
-            "text": "好。"
+            "text": "好……"
           }
         ]
       },
@@ -1912,14 +1965,14 @@ export const ACT2_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "ayaka",
-            "text": "对不起。"
+            "text": "对不起……"
           },
           {
             "id": "a202-s4-07",
             "kind": "line",
             "mode": "dialogue",
             "who": "ayaka",
-            "text": "我不配。"
+            "text": "我不配……"
           }
         ]
       },
@@ -1973,7 +2026,7 @@ export const ACT2_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "ayaka",
-            "text": "我回头还来得及吗",
+            "text": "我回头还来得及吗？",
             "expression": "sad"
           },
           {
@@ -1988,7 +2041,7 @@ export const ACT2_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "ayaka",
-            "text": "对不起…"
+            "text": "对不起……"
           },
           {
             "id": "a202-s5-09",
@@ -2002,7 +2055,7 @@ export const ACT2_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "ayaka",
-            "text": "我太惭愧太惭愧了。我简直他妈就是个出生。"
+            "text": "我太惭愧了……我简直他妈就是个出生。"
           },
           {
             "id": "a202-s5-11",
@@ -2024,7 +2077,7 @@ export const ACT2_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "ayaka",
-            "text": "R真的对不起她。"
+            "text": "真的对不起R。"
           },
           {
             "id": "a202-s5-14",
@@ -2136,7 +2189,7 @@ export const ACT2_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "ayaka",
-            "text": "好的。"
+            "text": "好嘛。"
           },
           {
             "id": "a202-s6-07",
@@ -2157,14 +2210,14 @@ export const ACT2_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "ayaka",
-            "text": "一觉醒来，变得很健全了。"
+            "text": "一觉醒来，整个人都健全了！"
           },
           {
             "id": "a202-s6-10",
             "kind": "line",
             "mode": "dialogue",
             "who": "ayaka",
-            "text": "回忆起来以前和R的事情，很幸福。然后运动，一种大彻大悟的感觉。"
+            "text": "回忆起来以前和R的事情，好幸福。然后去运动了一下，有一种大彻大悟的感觉。"
           },
           {
             "id": "a202-s6-11",
@@ -2244,7 +2297,7 @@ export const ACT2_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "goto",
-            "text": "全世界都太有意思了。",
+            "text": "什么都有意思。",
             "expression": "soft",
             "effect": "big"
           },
@@ -2253,7 +2306,7 @@ export const ACT2_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "goto",
-            "text": "我现在都还想再来一次。",
+            "text": "现在还想再来一次。",
             "expression": "soft"
           },
           {
@@ -2261,7 +2314,7 @@ export const ACT2_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "ayaka",
-            "text": "那我是不是也能变好。"
+            "text": "那我是不是也能变好？"
           },
           {
             "id": "a202-s6-24",
@@ -2275,14 +2328,14 @@ export const ACT2_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "ayaka",
-            "text": "太好了。"
+            "text": "太好了！"
           },
           {
             "id": "a202-s6-26",
             "kind": "line",
             "mode": "dialogue",
             "who": "ayaka",
-            "text": "那我想好好活着。"
+            "text": "那我想好好活着！"
           }
         ]
       },
@@ -2295,6 +2348,24 @@ export const ACT2_CHAPTERS: StoryChapter[] = [
           "goto": "soft",
           "ayaka": "main"
         },
+        "inserts": [
+          {
+            "id": "ins-a202-meds",
+            "layout": "photo",
+            "from": "a202-s7-08",
+            "to": "a202-s7-10",
+            "art": "/media/story/inserts/ayaka-meds-box.png",
+            "alt": "彩加发来的照片：桌上放着一盒抗抑郁药，塑封没有拆。",
+            "lines": [
+              {
+                "id": "l1",
+                "text": "明天开始吃。",
+                "style": "caption",
+                "at": "a202-s7-10"
+              }
+            ]
+          }
+        ],
         "beats": [
           {
             "id": "a202-s7-01",
@@ -2406,14 +2477,14 @@ export const ACT2_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "ayaka",
-            "text": "波奇，这个药吃了会不会变成木头。"
+            "text": "波奇，这个药吃了会不会变成木头啊？"
           },
           {
             "id": "a202-s7-17",
             "kind": "line",
             "mode": "dialogue",
             "who": "goto",
-            "text": "什么意思。"
+            "text": "什么意思？"
           },
           {
             "id": "a202-s7-18",
@@ -2455,7 +2526,7 @@ export const ACT2_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "ayaka",
-            "text": "好。"
+            "text": "好嘛……"
           },
           {
             "id": "a202-s7-24",
@@ -2491,7 +2562,7 @@ export const ACT2_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "ayaka",
-            "text": "嗯。"
+            "text": "嗯……"
           },
           {
             "id": "a202-s7-29",
@@ -2505,7 +2576,7 @@ export const ACT2_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "goto",
-            "text": "暗区？"
+            "text": "那个打枪的？"
           },
           {
             "id": "a202-s7-31",
@@ -2540,7 +2611,7 @@ export const ACT2_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "ayaka",
-            "text": "波奇，我今天生日。",
+            "text": "波奇！我今天生日！",
             "emote": "heart"
           },
           {
@@ -2555,7 +2626,7 @@ export const ACT2_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "ayaka",
-            "text": "我想要一个礼物。",
+            "text": "我想要一个礼物！",
             "expression": "main",
             "emote": "heart"
           },
@@ -2571,7 +2642,7 @@ export const ACT2_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "ayaka",
-            "text": "等我好了，你陪我玩Minecraft好不好。",
+            "text": "等我好了，你陪我玩那个搭方块的游戏好不好？",
             "expression": "main",
             "emote": "question"
           },
@@ -2616,7 +2687,7 @@ export const ACT2_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "ayaka",
-            "text": "那说定了。",
+            "text": "那说定了！",
             "expression": "main",
             "emote": "heart"
           },
@@ -2971,7 +3042,7 @@ export const ACT2_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "ayaka",
-            "text": "波奇，我房间里好多虫子。",
+            "text": "波奇，我房间里好多虫子……",
             "effect": "glitch"
           },
           {
@@ -3026,7 +3097,7 @@ export const ACT2_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "ayaka",
-            "text": "对不起。我又发病了。",
+            "text": "对不起……我又发病了。",
             "expression": "sad",
             "emote": "dots"
           }
@@ -3036,7 +3107,30 @@ export const ACT2_CHAPTERS: StoryChapter[] = [
         "id": "a203-s3",
         "label": "还在递给别人",
         "time": "04.30",
-        "motif": "ayaka-chat",
+        "motif": "ayaka-rain",
+        "inserts": [
+          {
+            "id": "ins-a203-post",
+            "layout": "post",
+            "from": "a203-s3-01",
+            "to": "a203-s3-05",
+            "kicker": "四月三十日",
+            "lines": [
+              {
+                "id": "l1",
+                "text": "一条动态（后来删了）",
+                "style": "title",
+                "at": "a203-s3-02"
+              },
+              {
+                "id": "l2",
+                "text": "有人截了图。",
+                "style": "note",
+                "at": "a203-s3-03"
+              }
+            ]
+          }
+        ],
         "beats": [
           {
             "id": "a203-s3-01",
@@ -3155,16 +3249,16 @@ export const ACT2_CHAPTERS: StoryChapter[] = [
       },
       {
         "id": "a203-s5",
-        "label": "黑暗之魂",
+        "label": "最后一夜",
         "time": "05.04 夜",
-        "motif": "night",
+        "motif": "ayaka-gaming-night",
         "beats": [
           {
             "id": "a203-s5-01",
             "kind": "line",
             "mode": "narration",
             "who": "narrator",
-            "text": "那天晚上，她还玩了一会儿《黑暗之魂》。"
+            "text": "那天晚上，她还玩了一会儿游戏。"
           },
           {
             "id": "a203-s5-02",
@@ -3401,7 +3495,7 @@ export const ACT2_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "ayaka",
-            "text": "我想画画。",
+            "text": "我想画画……",
             "expression": "main"
           },
           {
@@ -3409,7 +3503,7 @@ export const ACT2_CHAPTERS: StoryChapter[] = [
             "kind": "line",
             "mode": "dialogue",
             "who": "ayaka",
-            "text": "我想画一个很大的东西。",
+            "text": "我想画一个很大的东西！",
             "expression": "main"
           },
           {
@@ -3426,6 +3520,29 @@ export const ACT2_CHAPTERS: StoryChapter[] = [
         "label": "没发出去的话",
         "time": "2024.05.05",
         "motif": "ayaka-empty",
+        "inserts": [
+          {
+            "id": "ins-a203-draft",
+            "layout": "note",
+            "from": "a203-s7-01",
+            "to": "a203-s7-04",
+            "kicker": "没发出去的话",
+            "lines": [
+              {
+                "id": "l1",
+                "text": "波奇。",
+                "style": "item",
+                "at": "a203-s7-03"
+              },
+              {
+                "id": "l2",
+                "text": "我想走出去了。",
+                "style": "item",
+                "at": "a203-s7-04"
+              }
+            ]
+          }
+        ],
         "beats": [
           {
             "id": "a203-s7-01",
@@ -3462,6 +3579,16 @@ export const ACT2_CHAPTERS: StoryChapter[] = [
         "label": "未完成的画",
         "time": "05.03 夜",
         "motif": "cover",
+        "inserts": [
+          {
+            "id": "ins-a203-window",
+            "layout": "drawing",
+            "from": "a203-s8-03",
+            "to": "a203-s8-11",
+            "art": "/media/story/inserts/ayaka-unfinished-window.png",
+            "alt": "彩加的画：一扇窗，窗外是傍晚的天，云是亮的，右下角空着一块。"
+          }
+        ],
         "beats": [
           {
             "id": "a203-s8-01",
@@ -3547,6 +3674,24 @@ export const ACT2_CHAPTERS: StoryChapter[] = [
         "label": "挂在墙上",
         "time": "几天后",
         "motif": "cover",
+        "inserts": [
+          {
+            "id": "ins-a203-hanging",
+            "layout": "drawing",
+            "from": "a203-s9-01",
+            "to": "a203-s9-09",
+            "art": "/media/story/inserts/ayaka-unfinished-window.png",
+            "alt": "彩加的画：一扇窗，窗外是傍晚的天，云是亮的，右下角空着一块。",
+            "lines": [
+              {
+                "id": "l1",
+                "text": "给波奇。等我画完。",
+                "style": "caption",
+                "at": "a203-s9-05"
+              }
+            ]
+          }
+        ],
         "beats": [
           {
             "id": "a203-s9-01",
@@ -3618,6 +3763,57 @@ export const ACT2_CHAPTERS: StoryChapter[] = [
         "label": "药盒",
         "time": "2024.05",
         "motif": "ayaka-empty",
+        "inserts": [
+          {
+            "id": "ins-a203-meds2",
+            "layout": "photo",
+            "from": "a203-s10-01",
+            "to": "a203-s10-05",
+            "art": "/media/story/inserts/ayaka-meds-box.png",
+            "alt": "彩加发来的照片：桌上放着一盒抗抑郁药，塑封没有拆。",
+            "lines": [
+              {
+                "id": "l1",
+                "text": "塑封没有拆。",
+                "style": "caption",
+                "at": "a203-s10-01"
+              }
+            ]
+          },
+          {
+            "id": "ins-a203-deathreport",
+            "layout": "report",
+            "from": "a203-s10-06",
+            "to": "a203-s10-10",
+            "kicker": "死亡报告",
+            "lines": [
+              {
+                "id": "l1",
+                "text": "报告者：彩加。",
+                "style": "meta",
+                "at": "a203-s10-07"
+              },
+              {
+                "id": "l2",
+                "text": "处理报告者：后藤。",
+                "style": "meta",
+                "at": "a203-s10-08"
+              },
+              {
+                "id": "l3",
+                "text": "生命存在时间：十六年两个月。",
+                "style": "meta",
+                "at": "a203-s10-09"
+              },
+              {
+                "id": "l4",
+                "text": "死因：......",
+                "style": "meta",
+                "at": "a203-s10-10"
+              }
+            ]
+          }
+        ],
         "beats": [
           {
             "id": "a203-s10-01",
@@ -3752,6 +3948,23 @@ export const ACT2_CHAPTERS: StoryChapter[] = [
         "label": "私信",
         "time": "几天后",
         "motif": "chat",
+        "inserts": [
+          {
+            "id": "ins-a203-dm",
+            "layout": "message",
+            "from": "a203-s11-01",
+            "to": "a203-s11-02",
+            "kicker": "私信 · 姐姐",
+            "lines": [
+              {
+                "id": "l1",
+                "text": "妈让我好好活着。我说，我会的。",
+                "style": "item",
+                "at": "a203-s11-02"
+              }
+            ]
+          }
+        ],
         "beats": [
           {
             "id": "a203-s11-01",
@@ -3781,6 +3994,31 @@ export const ACT2_CHAPTERS: StoryChapter[] = [
         "label": "为什么解离也杀了人",
         "time": "之后",
         "motif": "report-desk",
+        "inserts": [
+          {
+            "id": "ins-a203-doc",
+            "layout": "doc",
+            "from": "a203-s12-01",
+            "to": "a203-s12-03",
+            "kicker": "空白文档",
+            "lines": [
+              {
+                "id": "l1",
+                "text": "“为什么解离也杀了人？”",
+                "style": "title",
+                "at": "a203-s12-03"
+              }
+            ]
+          },
+          {
+            "id": "ins-a203-memory",
+            "layout": "drawing",
+            "from": "a203-s12-04",
+            "to": "a203-s12-08",
+            "art": "/media/story/inserts/ayaka-unfinished-window.png",
+            "alt": "彩加的画：一扇窗，窗外是傍晚的天，云是亮的，右下角空着一块。"
+          }
+        ],
         "beats": [
           {
             "id": "a203-s12-01",

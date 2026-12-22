@@ -2,8 +2,8 @@
 // 不依赖模块级语言状态，调用方传入 locale（来自 progress.locale），切换语言时随之重算。
 
 import { t, type Locale } from '../i18n'
-import { EN_STORY_CHAPTERS, type StoryBeatEn, type StorySceneEn } from './content.en'
-import type { StoryBeat, StoryChapter, StoryLineBeat, StoryScene } from './types'
+import { EN_STORY_CHAPTERS, EN_STORY_INSERTS, type StoryBeatEn, type StorySceneEn } from './content.en'
+import type { StoryBeat, StoryChapter, StoryInsert, StoryLineBeat, StoryScene } from './types'
 
 // Arc chapters merge several legacy parts; scene / beat ids stay unique so lookup by id across all parts.
 const ALL_SCENES_EN: Record<string, StorySceneEn> = {}
@@ -73,4 +73,21 @@ export function localizeBeat(chapterId: string, beat: StoryBeat, locale: Locale)
 export function getStoryBeatText(chapterId: string, beat: StoryLineBeat, locale: Locale): string {
   if (locale !== 'en') return beat.text
   return ALL_BEATS_EN[beat.id]?.text ?? EN_STORY_CHAPTERS[chapterId]?.beats?.[beat.id]?.text ?? beat.text
+}
+
+export function localizeSceneInserts(scene: StoryScene, locale: Locale): StoryInsert[] {
+  const inserts = scene.inserts ?? []
+  if (locale !== 'en' || inserts.length === 0) return inserts
+  const enScenes = EN_STORY_INSERTS[scene.id]
+  if (!enScenes) return inserts
+  return inserts.map((ins) => {
+    const en = enScenes[ins.id]
+    if (!en) return ins
+    return {
+      ...ins,
+      alt: en.alt ?? ins.alt,
+      kicker: en.kicker ?? ins.kicker,
+      lines: ins.lines?.map((line) => ({ ...line, text: en.lines?.[line.id] ?? line.text })),
+    }
+  })
 }
