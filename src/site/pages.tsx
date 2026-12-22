@@ -715,7 +715,7 @@ export function FragmentReader({ id }: { id?: string }) {
                     <p>{activeVoice?.body}</p>
                     {activeVoice?.cite && <cite>{activeVoice.cite}</cite>}
                   </div>
-                  <div className="dual-foot">{t('两种读法都保留在档案里。本站不裁判。')}</div>
+                  <div className="dual-foot">{t('两种读法都保留在档案里。')}</div>
                 </section>
               )}
               {fragment.scene && (
@@ -990,7 +990,7 @@ export function PeoplePage() {
       <PageHead
         kicker={t('人物')}
         title={t('被记录的人')}
-        desc={t('这些人是靠证词、聊天记录和旁人的回忆拼出来的，不是设定集里的角色。他们照顾过人，也伤过人；会辩解，也会自保。')}
+        desc={t('靠证词、聊天记录和旁人的回忆拼出来的人。')}
       />
       <div className="card-grid">
         {PEOPLE.map((p) => (
@@ -1117,7 +1117,7 @@ export function SettingsPage() {
       <PageHead
         kicker={t('设置')}
         title={t('设置')}
-        desc={t('所有设置与进度只保存在这台设备的浏览器里，不会上传到任何地方。')}
+        desc={t('字号、语言与本地进度。')}
       />
       <div className="settings-grid">
         <section className="panel">
@@ -1187,7 +1187,7 @@ export function SettingsPage() {
 
         <section className="panel">
           <h3>{t('本地进度')}</h3>
-          <p className="panel-desc">{t('阅读与归档状态保存在本机；清除浏览器数据后会丢失。')}</p>
+          <p className="panel-desc">{t('阅读与归档状态。')}</p>
           <div className="row">
             <div className="row-label">
               <b>{t('已读 / 已归档')}</b>

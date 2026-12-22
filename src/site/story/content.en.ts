@@ -4245,9 +4245,6 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
       "fin-s6-03": {
         "text": "He jumped from that building."
       },
-      "fin-s6-06": {
-        "text": "The second Afterglow was also the last Afterglow."
-      },
       "fin-s7-01": {
         "text": "A little after six in the morning, a small ring of people gathered downstairs."
       },
@@ -4333,18 +4330,6 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
       "epi-s1-12": {
         "text": "Just die earlier and stop wasting society's resources."
       },
-      "epi-s1-13": {
-        "text": "They aren't looking for fun."
-      },
-      "epi-s1-14": {
-        "text": "They don't want to die."
-      },
-      "epi-s1-15": {
-        "text": "They just don't want to feel this awful."
-      },
-      "epi-s1-16": {
-        "text": "Where will people go?"
-      }
     }
   }
 }

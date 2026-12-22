@@ -65,6 +65,31 @@ export const EN_UI: Record<string, string> = {
   未读: 'Unread',
   首页: 'Home',
   主页: 'Home',
+  部门: 'Departments',
+  简介: 'Introduction',
+  '简介 · OverdoseWiki': 'Introduction · OverdoseWiki',
+  关于本站: 'About This Site',
+  站内导航: 'On This Site',
+  'OverdoseWiki 是一份关于 od 圈层、药物档案与减害的档案式站点。别人说过的话、留下的字，还有后来补上的资料，被收进碎片、词条和人物档案里。':
+    'OverdoseWiki is an archival site about OD circles, drug files, and harm reduction. Words people said, pages they left behind, and material added later are gathered into shards, entries, and people files.',
+  '档案之外，站点里还有一批虚构部门、一个互动剧情游戏，以及一间可以走动的柳岸 3D 房间。':
+    'Beyond the archive, the site also has a set of fictional departments, an interactive story game, and a walkable 3D Willow Shore room.',
+  '不知道从哪里开始的话，先随便翻一片碎片，或者直接走进剧情。':
+    'Not sure where to start? Open any shard, or step straight into the story.',
+  翻翻碎片: 'Browse shards',
+  '部门 · OverdoseWiki': 'Departments · OverdoseWiki',
+  站点部门: 'Site Departments',
+  部门目录: 'Department directory',
+  概述: 'Overview',
+  职能: 'Functions',
+  现行告示: 'Standing Notices',
+  部门信息: 'Department File',
+  权限: 'Clearance',
+  值守: 'Duty Roster',
+  关联档案: 'Related Files',
+  进入档案: 'Open file',
+  返回部门目录: 'Back to departments',
+  没有这个部门: 'No such department',
   碎片: 'Shards',
   词条: 'Entries',
   人物: 'People',
@@ -195,8 +220,6 @@ export const EN_UI: Record<string, string> = {
   栏目: 'Section',
   '全部碎片 →': 'All shards →',
   '全部文章 →': 'All articles →',
-  '“我们记下这一切，不裁判谁对谁错。只记下一件事：一个试图减害的站点，如何被它自己想保护的人群撕碎。”':
-    '"We record all of this without judging who was right or wrong. We record only one thing: how a site that tried to reduce harm was torn apart by the very people it meant to protect."',
   '你曾经来过这里……': 'You were here once…',
   '— 档案整理原则': '— Archive editorial principle',
 
@@ -376,7 +399,7 @@ export const EN_UI: Record<string, string> = {
   场景入口: 'Scene entrance',
   相关碎片: 'Related shards',
   选择读法: 'Choose a reading',
-  '两种读法都保留在档案里。本站不裁判。': 'Both readings stay on file. This page does not stamp either one.',
+  '两种读法都保留在档案里。': 'Both readings stay on file.',
   '3D · 公众线 · 场景 00': '3D · Public thread · Scene 00',
   走进柳岸: 'Walk into West Lake',
   '第一人称，可自由走动 · WASD + 鼠标': 'First person, free to walk · WASD + mouse',
@@ -392,8 +415,8 @@ export const EN_UI: Record<string, string> = {
   出现于: 'Appears in',
   '{n} 片碎片': 'In {n} shards',
   被记录的人: 'People on Record',
-  '这些人是靠证词、聊天记录和旁人的回忆拼出来的，不是设定集里的角色。他们照顾过人，也伤过人；会辩解，也会自保。':
-    "These people are pieced together from testimonies, chat logs and other people's memories, not built like characters in a setting book. They looked after someone, and they hurt someone. They explain themselves, and they cover themselves.",
+  '靠证词、聊天记录和旁人的回忆拼出来的人。':
+    "People pieced together from testimonies, chat logs and other people's memories.",
   没有这个人: 'No such person',
   档案未解封: 'Record sealed',
   '这个人物属于角落线。等 2D 的那间房间准备好，档案会出现在主线里。':
@@ -405,8 +428,7 @@ export const EN_UI: Record<string, string> = {
     'odw.local · v0.3.1 pixel rebuild · Unifont 16 / Fusion Pixel 12',
 
   // ---- 设置页 ----
-  '所有设置与进度只保存在这台设备的浏览器里，不会上传到任何地方。':
-    'All settings and progress are stored only in this device browser. Nothing is sent anywhere.',
+  '字号、语言与本地进度。': 'Text size, language, and local progress.',
   阅读: 'Reading',
   '只影响纸面正文的字号：小＝12px 紧凑，中＝16px 标准，大＝32px 大字。界面其余部分不变。':
     'Changes the paper body text only: S = 12px compact, M = 16px standard, L = 32px large. The rest of the interface stays the same.',
@@ -414,8 +436,7 @@ export const EN_UI: Record<string, string> = {
   '当前：{size}': 'Current: {size}',
   关闭过渡动画与滚动平滑: 'Turns off transitions and smooth scrolling',
   本地进度: 'Local progress',
-  '阅读与归档状态保存在本机；清除浏览器数据后会丢失。':
-    'Read and archive state is stored on this device. Clearing browser data wipes it.',
+  '阅读与归档状态。': 'Reading and archive status.',
   '已读 / 已归档': 'Read / Archived',
   '{r} 片已读 · {a} 片已归档': '{r} shards read · {a} shards archived',
   清除本地进度: 'Clear local progress',
