@@ -73,12 +73,6 @@ export const EN_UI: Record<string, string> = {
   '简介 · OverdoseWiki': 'Introduction · OverdoseWiki',
   关于本站: 'About This Site',
   站内导航: 'On This Site',
-  'OverdoseWiki 是一份关于 od 圈层、药物档案与减害的档案式站点。别人说过的话、留下的字，还有后来补上的资料，被收进碎片、词条和人物档案里。':
-    'OverdoseWiki is an archival site about OD circles, drug files, and harm reduction. Words people said, pages they left behind, and material added later are gathered into shards, entries, and people files.',
-  '档案之外，站点里还有一批虚构部门、一个互动剧情游戏，以及一间可以走动的柳岸 3D 房间。':
-    'Beyond the archive, the site also has a set of fictional departments, an interactive story game, and a walkable 3D Willow Shore room.',
-  '不知道从哪里开始的话，先随便翻一片碎片，或者直接走进剧情。':
-    'Not sure where to start? Open any shard, or step straight into the story.',
   翻翻碎片: 'Browse shards',
   '部门 · OverdoseWiki': 'Departments · OverdoseWiki',
   站点部门: 'Site Departments',
