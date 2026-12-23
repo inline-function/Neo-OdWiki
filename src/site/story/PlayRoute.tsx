@@ -564,7 +564,8 @@ function StoryPlayer({ chapterId = 'higan' }: { chapterId?: string }) {
         return { key: `${entry.id}-${i}`, kind: 'system', who: 'narrator' as const, text, meta: undefined }
       }
       if (b.kind === 'choice') {
-        const opt = b.options.find((o) => o.id === entry.option)
+        const localized = localizeBeat(chapter.id, b, progress.locale)
+        const opt = localized.kind === 'choice' ? localized.options.find((o) => o.id === entry.option) : undefined
         if (!opt) return null
         return {
           key: `${entry.id}-${i}`,

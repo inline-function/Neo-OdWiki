@@ -3183,10 +3183,6 @@ export const EN_ENTRIES: Record<string, EntryText> = {
       },
       {
         "type": "p",
-        "text": "That was enough to convene the Emergency Committee — the only recorded time it has ever been called. The ruling came quickly: Sakura was struck from the rolls, expelled from the Plateau, his permissions and mirrors sealed. The Committee adjourned, and the pact remained in force."
-      },
-      {
-        "type": "p",
         "text": "The trouble is that some statements are two-edged by nature. Black-and-white knowledge is one thing; what is frightening is a sentence that can both spare a person suffering and teach a person how to hurt. You want to draw a line and cut it apart, and the line will not cut. The pact is still in force. It just isn't being read by the people who wrote it anymore."
       }
     ]

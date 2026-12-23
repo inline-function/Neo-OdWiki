@@ -1889,6 +1889,10 @@ kbd {
   align-items: start;
 }
 
+.reader-layout.reader-layout-wide {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 /* article sheet */
 
 .paper {
@@ -2908,6 +2912,37 @@ kbd {
 
 .footer-name span {
   color: var(--paper);
+}
+
+.footer-brand-btn {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.footer-brand-btn:hover {
+  text-decoration: underline;
+}
+
+.odw-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 84px;
+  z-index: 1100;
+  transform: translateX(-50%);
+  padding: 8px 16px;
+  background: var(--ink);
+  color: var(--paper3);
+  border: 2px solid var(--paper3);
+  box-shadow: 4px 4px 0 rgba(23, 21, 31, 0.3);
+  font-family: var(--p16);
+  font-size: 16px;
+  line-height: 24px;
+  white-space: nowrap;
+  pointer-events: none;
 }
 
 .footer-note {

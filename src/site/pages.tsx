@@ -306,10 +306,10 @@ function relatedFragments(current: Fragment, limit = 3): Fragment[] {
 
 const SITE_NEWS = [
   {
-    date: '2026.11.18',
-    title: '右美沙芬列管',
-    text: '右美沙芬列入管制，墙内缺药，墙外转向更危险的东西。',
-    href: '#/fragment/f06',
+    date: '2026.12.20',
+    title: '高原投票：逐出',
+    text: '一名居民 OD 后开车上路，被拦下后自称遭警察殴打，又发争议内容；高原一致投票将其逐出。',
+    href: '#/news/2026-12-20',
   },
   {
     date: '2026.04.12',
@@ -318,10 +318,16 @@ const SITE_NEWS = [
     href: '#/notice/2026-04',
   },
   {
-    date: '2026.04.08',
+    date: '2026.04.10',
     title: '禁毒视频点名「境外 OD 教程网」',
     text: '视频点名“境外 OD 教程网”，圈里恐慌互责；模因部当日介入降噪。',
-    href: '#/news/2026-04-08',
+    href: '#/news/2026-04-10',
+  },
+  {
+    date: '2024.05.07',
+    title: '右美沙芬列管',
+    text: '右美沙芬列入管制，墙内缺药，墙外转向更危险的东西。',
+    href: '#/fragment/f06',
   },
 ]
 
@@ -350,24 +356,16 @@ export function HomePage() {
             type="button"
             className="btn btn-enter btn-enter-lg preface-cta-dlc"
             disabled
-            title={t('DLC 筹备中')}
-          >
-            <span aria-hidden="true">▶</span> {t('稍尽春风')}
-            <em className="preface-dlc-tag">DLC</em>
-          </button>
+          />
           <button
             type="button"
             className="btn btn-enter btn-enter-lg preface-cta-dlc"
             disabled
-            title={t('DLC 筹备中')}
-          >
-            <span aria-hidden="true">▶</span> {t('敬请期待')}
-            <em className="preface-dlc-tag">DLC</em>
-          </button>
+          />
         </div>
       </section>
 
-      <div className="wiki-front-cards">
+      <div className="wiki-front-cards" data-gated>
         <section className="wiki-panel wf-notices">
           <h3 className="wp-title">{t('站点公告')}</h3>
           <a className="wf-treaty-strip" href="#/entry/e-bukuosan">
@@ -1225,22 +1223,10 @@ export function SettingsPage() {
 
         <section className="panel">
           <h3>{t('关于')}</h3>
-          <p className="panel-desc">{t('OverdoseWiki · 千禧像素重构版 v0.3。')}</p>
+          <p className="panel-desc">{t('OverdoseWiki · v0.3。')}</p>
           <div className="row">
             <div className="row-label">
-              <b>{t('档案规模')}</b>
-              <span>
-                {t('{f} 片碎片 · {e} 个词条 · {p} 位人物', {
-                  f: FRAGMENTS.length,
-                  e: ENTRIES.length,
-                  p: PEOPLE.length,
-                })}
-              </span>
-            </div>
-          </div>
-          <div className="row">
-            <div className="row-label">
-              <b>{t('字体')}</b>
+              <b>{t('使用资源')}</b>
               <span>{t('GNU Unifont 16px 子集（正文/界面）· Fusion Pixel 12（小标签）')}</span>
             </div>
           </div>

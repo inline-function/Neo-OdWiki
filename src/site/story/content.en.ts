@@ -115,17 +115,20 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
       "p09": {
         "text": "A lot of people didn't open it."
       },
+      "p09b": {
+        "text": "The ones who opened it didn't say anything either."
+      },
       "p10": {
-        "text": "If she doesn't die today, she'll die tomorrow. If she doesn't die tomorrow, she'll die the day after."
+        "text": "The detective said, \"If she doesn't die today, she'll die tomorrow. If she doesn't die tomorrow, she'll die the day after.\""
       },
       "p11": {
-        "text": "I'm sorry. I didn't take care of her well enough."
+        "text": "The Sister said, \"I'm sorry. I didn't take care of her well enough.\""
       },
       "p12": {
-        "text": "Her mother asked me why I didn't let her take her home."
+        "text": "She added, \"Her mother asked me why I didn't let her take her home.\""
       },
       "p13": {
-        "text": "Because Ayaka was afraid of her mother."
+        "text": "\"Because Ayaka was afraid of her mother.\""
       },
       "p14": {
         "text": "That morning, day broke."
@@ -387,6 +390,12 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
       },
       "a100-s3-22": {
         "text": "That night, he drew up the first list for her."
+      },
+      "a100-s3-23": {
+        "text": "He kept at it past midnight."
+      },
+      "a100-s3-24": {
+        "text": "He thought: there was still time."
       }
     }
   },
@@ -579,7 +588,10 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "I forgot… I can't remember."
       },
       "a101-s3-15": {
-        "text": "A while later."
+        "text": "He waited a while."
+      },
+      "a101-s3-15b": {
+        "text": "She never remembered it again."
       },
       "a101-s3-16": {
         "text": "Teacher, will you teach other people like this later?"
@@ -804,7 +816,7 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "It was a long while before she sent again."
       },
       "a102-s1-19": {
-        "text": "Is the wall soft or hard. I touched it three times."
+        "text": "Is the wall soft or hard? I touched it three times."
       },
       "a102-s1-20": {
         "text": "All three times were different. Every time was too clear."
@@ -2097,6 +2109,9 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
       "a105-s7-04": {
         "text": "A white cat-face charm, its string frayed fuzzy."
       },
+      "a105-s7-04b": {
+        "text": "She wore it for a long time."
+      },
       "a105-s7-05": {
         "text": "And a folded sheet of paper."
       },
@@ -2197,13 +2212,13 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "Ayaka's chat logs were saved in it."
       },
       "a105-s11-03": {
-        "text": "He thought: why did Anti-Dissociation still kill someone."
+        "text": "He thought: why did Anti-Dissociation still kill someone?"
       },
       "a105-s11-04": {
         "text": "After a while he thought again:"
       },
       "a105-s11-05": {
-        "text": "Then what about Dissociation."
+        "text": "Then what about Dissociation?"
       }
     }
   },
@@ -2973,7 +2988,7 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "Should I"
       },
       "a202-s3-03": {
-        "text": "have jumped already"
+        "text": "have jumped already?"
       },
       "a202-s3-04": {
         "text": "He saw the messages and called her at once."
@@ -3045,7 +3060,7 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "Bocchi"
       },
       "a202-s5-04": {
-        "text": "Am I stupid and awful and did I do right by nobody, I wronged R so badly"
+        "text": "Am I stupid and awful and did I let R down so badly?"
       },
       "a202-s5-05": {
         "text": "I'm scared, I'm terrified"
@@ -3105,7 +3120,7 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "Bocchi"
       },
       "a202-s6-03": {
-        "text": "you there"
+        "text": "you there?"
       },
       "a202-s6-04": {
         "text": "I want to ask what Afterglow feels like, the symptoms."
@@ -3325,6 +3340,12 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
       },
       "a202-s7-50": {
         "text": "About wanting to draw a bigger picture, and mail it to him once it was done."
+      },
+      "a202-s7-50b": {
+        "text": "About wanting to draw a window."
+      },
+      "a202-s7-50c": {
+        "text": "About the evening sky outside it, because there was still light then."
       },
       "a202-s7-51": {
         "text": "He read them one by one, now and then replying with an \"mm\"."
@@ -3871,6 +3892,10 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "label": "Just past six in the morning",
         "time": "Early morning"
       },
+      "fin-s7b": {
+        "label": "Afterglow",
+        "time": ""
+      },
       "fin-s8": {
         "label": "Closing",
         "time": ""
@@ -3954,8 +3979,17 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
       "fin-s1-23": {
         "text": "Of Gin's water-wrinkled task list, still reading \"MgT\" on the first line."
       },
+      "fin-s1-23b": {
+        "text": "Of the time Ayaka said, \"Deal.\""
+      },
       "fin-s1-24": {
         "text": "Of his own life, which seemed to have been spent always writing conclusions for other people, while the one page that was his own stayed empty forever."
+      },
+      "fin-s1-24b": {
+        "text": "After the glass broke, what came clear was not the world. It was that he had no way out left."
+      },
+      "fin-s1-24c": {
+        "text": "\"Abuse for the weak,\" he wrote. Only later did he understand: he had written it about himself."
       },
       "fin-s1-25": {
         "text": "He stood up, drew the curtain closed, then opened it again."
@@ -4027,7 +4061,7 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
         "text": "Sneakers scraping the ground, the ball hitting the backboard, someone calling a name. Every sound arrived clear, and every sound came through a layer of warm water."
       },
       "fin-s3-06": {
-        "text": "He couldn't see their faces clearly, but he knew who they were: the one who loved to steal the ball, the one with the ugly shot, the one shouting over here, come play."
+        "text": "He couldn't see their faces clearly, but he knew who they were: the one who loved to steal the ball, the one with the ugly shot, the one over there shouting, \"Come play!\""
       },
       "fin-s3-07": {
         "text": "He waved at them."
@@ -4091,6 +4125,9 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
       },
       "fin-s3-27": {
         "text": "He peeled one. It was hot. He couldn't bring himself to spit it out."
+      },
+      "fin-s3-28": {
+        "text": "He wanted it to stay like this."
       },
       "fin-s4-01": {
         "text": "After that, the dream began to come apart."
@@ -4221,6 +4258,15 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
       "fin-s5-15": {
         "text": "The first line of the task list: MgT."
       },
+      "fin-s5-15b": {
+        "text": "\"Deal.\""
+      },
+      "fin-s5-15c": {
+        "text": "\"When I finish it.\""
+      },
+      "fin-s5-15d": {
+        "text": "\"I want to walk out of this.\""
+      },
       "fin-s5-16": {
         "text": "Then a burst of white light."
       },
@@ -4280,6 +4326,24 @@ export const EN_STORY_CHAPTERS: Record<string, StoryChapterEn> = {
       },
       "fin-s7-12": {
         "text": "The last stretch of light left in the sky before the sun goes down."
+      },
+      "fin-s7b-01": {
+        "text": "The drawing hung on the wall."
+      },
+      "fin-s7b-02": {
+        "text": "A window, and beyond it the evening sky."
+      },
+      "fin-s7b-03": {
+        "text": "The lower right corner was left empty."
+      },
+      "fin-s7b-04": {
+        "text": "Light came in through the window and reached the empty space."
+      },
+      "fin-s7b-05": {
+        "text": "It stopped there for a while."
+      },
+      "fin-s7b-06": {
+        "text": "Then it moved on."
       }
     }
   },

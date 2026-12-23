@@ -17,7 +17,7 @@ export interface DepartmentEn {
 export const EN_DEPARTMENTS: Record<string, DepartmentEn> = {
   editorial: {
     name: 'Editorial Group',
-    tagline: 'Turning spoken words into sentences that can be filed.',
+    tagline: 'Every edit leaves a record; no sentence is erased.',
     summary: 'The Wiki’s core department, holding the highest clearance on the site database. Style, edits, and versions all pass through it.',
     clearance: 'Site database · Highest clearance',
     status: 'Active · Standing',
@@ -46,7 +46,7 @@ export const EN_DEPARTMENTS: Record<string, DepartmentEn> = {
   },
   ethics: {
     name: 'Ethics Department',
-    tagline: 'First ask who this file will hurt.',
+    tagline: 'Any experiment or text that causes harm must first be reviewed.',
     summary: 'Set up after Goto’s Recovery Techniques was denounced. It reviews the humanity of experiments and articles, and steps in when someone goes too far.',
     clearance: 'Internal · Access to experiment records',
     status: 'Active · Standing after restructuring',
@@ -75,7 +75,7 @@ export const EN_DEPARTMENTS: Record<string, DepartmentEn> = {
   },
   memetics: {
     name: 'Memetics Department',
-    tagline: 'Watch the words that learn to run on their own.',
+    tagline: 'Words spread; their circulation is monitored, never left unobserved.',
     summary: 'Stops OD from spreading and stops it from turning into stigma. Most of the job is lowering its exposure to the public.',
     clearance: 'Internal · Sentiment and semantic monitoring',
     status: 'Active · Rotating',
@@ -105,7 +105,7 @@ export const EN_DEPARTMENTS: Record<string, DepartmentEn> = {
   },
   review: {
     name: 'Review Department',
-    tagline: 'Review first. Then we’ll talk about whether you can stay.',
+    tagline: 'Review determines whether the standard is met; it does not decide whether you stay.',
     summary: 'Reviews resident applications and checks whether applicants meet the Plateau’s standards.',
     clearance: 'Internal · Applications and roster',
     status: 'Active · Standing',
@@ -133,7 +133,7 @@ export const EN_DEPARTMENTS: Record<string, DepartmentEn> = {
   },
   tech: {
     name: 'Technical Department',
-    tagline: 'Keep the site up. Make videos and drawings when there’s time.',
+    tagline: 'Availability precedes appearance; operation precedes all else.',
     summary: 'Keeps the site secure. Also makes videos and drawings when they have a spare minute.',
     clearance: 'Internal · Systems and facilities',
     status: 'Active · On call',
@@ -161,7 +161,7 @@ export const EN_DEPARTMENTS: Record<string, DepartmentEn> = {
   },
   translation: {
     name: 'Translation Department',
-    tagline: 'Bring outside words in. Note where they came from.',
+    tagline: 'Every translation carries its source; attribution is never omitted.',
     summary: 'Translates English articles and reports from external sites. Standardizes terms and cites sources.',
     clearance: 'Public sources · Internal proofreading',
     status: 'Active · Part-time translators',
@@ -190,7 +190,7 @@ export const EN_DEPARTMENTS: Record<string, DepartmentEn> = {
   },
   emergency: {
     name: 'Emergency Committee',
-    tagline: 'Nobody’s here until something goes wrong.',
+    tagline: 'A non-standing body; it exists only when convened in an emergency.',
     summary: 'Only works during Plateau emergencies: the Plateau in chaos, or conflict inside the site that can’t be reconciled.',
     clearance: 'Temporary · Site-wide authority',
     status: 'Dormant / Last convened 2026.04',
@@ -199,7 +199,6 @@ export const EN_DEPARTMENTS: Record<string, DepartmentEn> = {
       'The Emergency Committee doesn’t operate day to day. They get called when the Plateau falls into chaos, when conflict inside the site becomes irreconcilable, when key files or people are under immediate threat, or when no other department can handle something through normal procedure.',
       'No fixed office. They don’t handle applications or submissions. Convening has to meet the conditions and leave a record. Once the matter is over, the people woken up go back to their own departments.',
       'What they can decide: close the site temporarily, freeze entries, suspend a department’s permissions, strike a member from the rolls and expel them from the Plateau, order several departments to act together, or seal a conflict that can’t be solved and wait. Few people speak first at those meetings. The record often ends up with a decision and no discussion.',
-      'The only recorded convening: April 2026. Sakura, a founding member of the Editorial Group, proposed abolishing the Overdose Non-proliferation pact so he could sell drugs; after Goto refused, he threatened to destroy the site and dox Goto. The Committee struck him from the rolls, expelled him from the Plateau, sealed his permissions and mirrors, and adjourned.',
     ],
     duties: [
       'Respond when the Plateau is in chaos or internal conflict can’t be reconciled.',
@@ -219,7 +218,7 @@ export const EN_DEPARTMENTS: Record<string, DepartmentEn> = {
   },
   research: {
     name: 'Research Department',
-    tagline: 'Drugs, experiments, and what people report.',
+    tagline: 'All claims must be verifiable; what cannot be checked is not accepted.',
     summary: 'Studies drugs and runs experiments. Anything involving people goes through Ethics first.',
     clearance: 'Internal · Experiments and materials',
     status: 'Active · Runs under Ethics review',
