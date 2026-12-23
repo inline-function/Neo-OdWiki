@@ -14,7 +14,7 @@ export function DepartmentsPage() {
     <>
       <PageHead kicker={t('部门')} title={t('站点部门')} />
 
-      <div className="dept-grid">
+      <div className="dept-grid" data-gated>
         {departments.map((d) => (
           <a key={d.id} className="dept-card" data-id={d.id} data-tone={d.tone} href={`#/department/${d.id}`}>
             <span className="dept-card-head">

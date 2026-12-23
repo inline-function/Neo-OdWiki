@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import './styles.css'
 import './site/scp.css'
-import { Footer, Sidebar, SiteHeader, TopStrip } from './site/chrome'
+import { DebugToast, Footer, Sidebar, SiteHeader, TopStrip } from './site/chrome'
+import { GATE_TOAST, isDebugMode, showToast } from './site/debug'
 import { getEntry, getFragment, getPerson, setContentLocale } from './site/content'
 import { setLocale, t, type Locale } from './site/i18n'
 import { ConsentModal, SearchOverlay } from './site/overlays'
@@ -21,7 +22,7 @@ import { DepartmentsPage } from './site/DepartmentsPage'
 import { DepartmentPage } from './site/DepartmentPage'
 import { IntroPage } from './site/IntroPage'
 import { NoticePage, noticeTitle } from './site/NoticePage'
-import { NewsPage } from './site/NewsPage'
+import { NewsPage, newsTitle } from './site/NewsPage'
 import { getDepartment } from './site/departments'
 import { localizeDepartment } from './site/departments.en'
 import { SceneRoute } from './site/SceneRoute'
@@ -63,7 +64,7 @@ function titleFor(route: Route, locale: Locale): string {
     case 'notice':
       return `${noticeTitle(route.id, locale)} · OverdoseWiki`
     case 'news':
-      return `${t('禁毒视频点名「境外 OD 教程网」')} · OverdoseWiki`
+      return `${newsTitle(route.id, locale)} · OverdoseWiki`
     case 'settings':
       return t('设置 · OverdoseWiki')
     case 'scene':
@@ -102,12 +103,19 @@ export default function App() {
       const target = e.target as HTMLElement | null
       const typing =
         !!target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable)
+      const openSearch = () => {
+        if (!isDebugMode()) {
+          showToast(GATE_TOAST)
+          return
+        }
+        setSearchOpen(true)
+      }
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault()
-        setSearchOpen(true)
+        openSearch()
       } else if (e.key === '/' && !typing && !searchOpen) {
         e.preventDefault()
-        setSearchOpen(true)
+        openSearch()
       }
     }
     window.addEventListener('keydown', onKey)
@@ -121,6 +129,21 @@ export default function App() {
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [route.path])
+
+  // 半成品区块：未开启调试模式时拦截点击并提示
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      if (isDebugMode()) return
+      const target = e.target as Element | null
+      const clickable = target?.closest('a, button')
+      if (!clickable || !clickable.closest('[data-gated]')) return
+      e.preventDefault()
+      e.stopPropagation()
+      showToast(GATE_TOAST)
+    }
+    document.addEventListener('click', onClick, true)
+    return () => document.removeEventListener('click', onClick, true)
+  }, [])
 
   if (route.name === 'play') {
     return <PlayRoute key={route.path} chapterId={route.id ?? 'prologue'} />
@@ -150,7 +173,7 @@ export default function App() {
           {route.name === 'person' && <PersonReader id={route.id} />}
           {route.name === 'intro' && <IntroPage />}
           {route.name === 'notice' && <NoticePage id={route.id} />}
-          {route.name === 'news' && <NewsPage />}
+          {route.name === 'news' && <NewsPage id={route.id} />}
           {route.name === 'settings' && <SettingsPage />}
           {route.name === 'notfound' && <NotFound />}
         </main>
@@ -158,6 +181,7 @@ export default function App() {
       <Footer />
       {!progress.consent && <ConsentModal />}
       {searchOpen && <SearchOverlay onClose={() => setSearchOpen(false)} />}
+      <DebugToast />
     </div>
   )
 }

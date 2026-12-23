@@ -1,4 +1,6 @@
+import { useRef } from 'react'
 import { getEntry } from './content'
+import { setDebugMode, showToast, useDebugMode, useToast } from './debug'
 import { t } from './i18n'
 import type { Route } from './router'
 import { patchProgress, useProgress } from './store'
@@ -56,7 +58,7 @@ export function SiteHeader({ onSearch }: { onSearch: () => void }) {
             <span className="brand-sub">{t('研究、减害、恢复')}</span>
           </span>
         </a>
-        <button type="button" className="wiki-search" onClick={onSearch} aria-label={t('搜索档案')}>
+        <button type="button" className="wiki-search" data-gated onClick={onSearch} aria-label={t('搜索档案')}>
           <span className="ws-placeholder">{t('搜索碎片、词条、人物…')}</span>
           <span className="ws-key">/</span>
           <span className="ws-btn">
@@ -137,7 +139,7 @@ export function Sidebar({ route }: { route: Route }) {
         </ul>
       </section>
 
-      <section className="side-box">
+      <section className="side-box" data-gated>
         <h2 className="side-title">{t('资料库')}</h2>
         <ul className="side-list">
           {REF_CATS.map((cat) => (
@@ -178,6 +180,27 @@ export function Sidebar({ route }: { route: Route }) {
 }
 
 export function Footer() {
+  const debugMode = useDebugMode()
+  const clicks = useRef({ count: 0, last: 0 })
+
+  const onBrandClick = () => {
+    if (debugMode) {
+      setDebugMode(false)
+      showToast('调试模式已关闭')
+      return
+    }
+    const now = Date.now()
+    const s = clicks.current
+    if (now - s.last > 1200) s.count = 0
+    s.last = now
+    s.count += 1
+    if (s.count >= 3) {
+      s.count = 0
+      setDebugMode(true)
+      showToast('调试模式已开启')
+    }
+  }
+
   return (
     <footer className="site-footer">
       <div className="footer-inner">
@@ -185,7 +208,10 @@ export function Footer() {
           <img className="footer-icon" src="/favicon-36.png" srcSet="/favicon-36.png 1x, /favicon-72.png 2x" width={36} height={36} alt="" />
           <div>
             <div className="footer-name">
-              OverdoseWiki <span>· {t('药物档案站')}</span>
+              <button type="button" className="footer-brand-btn" onClick={onBrandClick}>
+                OverdoseWiki
+              </button>{' '}
+              <span>· {t('药物档案站')}</span>
             </div>
           </div>
         </div>
@@ -202,5 +228,15 @@ export function Footer() {
         </div>
       </div>
     </footer>
+  )
+}
+
+export function DebugToast() {
+  const toast = useToast()
+  if (!toast.message) return null
+  return (
+    <div key={toast.key} className="odw-toast" role="status" aria-live="polite">
+      {toast.message}
+    </div>
   )
 }

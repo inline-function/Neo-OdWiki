@@ -61,9 +61,7 @@ export const EN_UI: Record<string, string> = {
   '搜索碎片、词条、人物…': 'Search shards, entries, people…',
   搜索: 'Search',
   走入高原: 'Enter the Plateau',
-  稍尽春风: 'A Brief Spring Breeze',
-  敬请期待: 'Coming Soon',
-  'DLC 筹备中': 'DLC in development',
+
   已读: 'Read',
   未读: 'Unread',
   首页: 'Home',
@@ -216,6 +214,9 @@ export const EN_UI: Record<string, string> = {
   已失效: 'Void',
   '词条 · od 不扩散 →': 'Entry · Overdose Non-proliferation →',
   高原新闻: 'Plateau News',
+  '高原投票：逐出': 'A Plateau Vote: Expelled',
+  '一名居民 OD 后开车上路，被拦下后自称遭警察殴打，又发争议内容；高原一致投票将其逐出。':
+    'A resident drove while OD’d, claimed the police beat him, and kept posting. A unanimous Plateau vote expelled him.',
   右美沙芬列管: 'Dextromethorphan Scheduled',
   '右美沙芬列入管制，墙内缺药，墙外转向更危险的东西。':
     'Dextromethorphan is scheduled. Inside the wall, medicine runs short; outside, some turn to something more dangerous.',
@@ -457,10 +458,8 @@ export const EN_UI: Record<string, string> = {
   打开选中的档案: 'Open the selected record',
   '关闭搜索 / 释放 3D 场景鼠标': 'Close search / release the mouse in the 3D scene',
   关于: 'About',
-  'OverdoseWiki · 千禧像素重构版 v0.3。': 'OverdoseWiki · Millennium pixel rebuild v0.3.',
-  档案规模: 'Archive size',
-  '{f} 片碎片 · {e} 个词条 · {p} 位人物': '{f} shards · {e} entries · {p} people',
-  字体: 'Fonts',
+  'OverdoseWiki · v0.3。': 'OverdoseWiki · v0.3.',
+  使用资源: 'Resources used',
   'GNU Unifont 16px 子集（正文/界面）· Fusion Pixel 12（小标签）':
     'GNU Unifont 16px subset (body / interface) · Fusion Pixel 12 (small labels)',
 
