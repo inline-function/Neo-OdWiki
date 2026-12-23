@@ -1,3 +1,4 @@
+import { asset } from '../asset'
 import type { StoryInsert } from './types'
 
 interface Props {
@@ -35,7 +36,7 @@ export function StoryInsertCard({ insert, beatIds, beatId }: Props) {
         <span className="si-tape si-tape-l" aria-hidden="true" />
         <span className="si-tape si-tape-r" aria-hidden="true" />
         <div className="si-art-frame">
-          {insert.art && <img className="si-art" src={insert.art} alt="" draggable={false} />}
+          {insert.art && <img className="si-art" src={asset(insert.art)} alt="" draggable={false} />}
         </div>
         {insert.kicker && <figcaption className="si-kicker">{insert.kicker}</figcaption>}
         {visibleLines.map((line) => {

@@ -1,4 +1,5 @@
 import { useRef } from 'react'
+import { asset } from './asset'
 import { getEntry } from './content'
 import { setDebugMode, showToast, useDebugMode, useToast } from './debug'
 import { t } from './i18n'
@@ -49,7 +50,13 @@ export function SiteHeader({ onSearch }: { onSearch: () => void }) {
       <div className="header-inner">
         <a className="brand" href="#/" aria-label={t('OverdoseWiki 首页')}>
           <span className="brand-icon">
-            <img src="/favicon-72.png" srcSet="/favicon-72.png 1x, /favicon-144.png 2x" width={72} height={72} alt="" />
+            <img
+              src={asset('/favicon-72.png')}
+              srcSet={`${asset('/favicon-72.png')} 1x, ${asset('/favicon-144.png')} 2x`}
+              width={72}
+              height={72}
+              alt=""
+            />
           </span>
           <span className="brand-text">
             <span className="brand-name" data-text="OverdoseWiki">
@@ -205,7 +212,14 @@ export function Footer() {
     <footer className="site-footer">
       <div className="footer-inner">
         <div className="footer-brand">
-          <img className="footer-icon" src="/favicon-36.png" srcSet="/favicon-36.png 1x, /favicon-72.png 2x" width={36} height={36} alt="" />
+          <img
+            className="footer-icon"
+            src={asset('/favicon-36.png')}
+            srcSet={`${asset('/favicon-36.png')} 1x, ${asset('/favicon-72.png')} 2x`}
+            width={36}
+            height={36}
+            alt=""
+          />
           <div>
             <div className="footer-name">
               <button type="button" className="footer-brand-btn" onClick={onBrandClick}>

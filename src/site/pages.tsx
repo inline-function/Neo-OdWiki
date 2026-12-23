@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState, type MouseEvent } from 'react'
 import { mulberry32 } from '../game/rng'
+import { asset } from './asset'
 import {
   AXIS_END,
   AXIS_START,
@@ -711,7 +712,7 @@ export function FragmentReader({ id }: { id?: string }) {
                 <Blocks blocks={fragment.body} />
                 {fragment.illustration && (
                   <figure className="paper-illustration">
-                    <img src={fragment.illustration.src} alt={fragment.illustration.alt} />
+                    <img src={asset(fragment.illustration.src)} alt={fragment.illustration.alt} />
                   </figure>
                 )}
               </div>
@@ -750,7 +751,7 @@ export function FragmentReader({ id }: { id?: string }) {
               )}
               {fragment.scene && (
                 <a className="scene-cta" id="sec-scene" href={`#${fragment.scene}`}>
-                  <img src="/media/willow-road.png" alt="" />
+                  <img src={asset('/media/willow-road.png')} alt="" />
                   <span className="scene-cta-body">
                     <span className="scene-cta-kicker">{t('3D · 公众线 · 场景 00')}</span>
                     <strong>{t('走进柳岸')}</strong>
@@ -936,7 +937,7 @@ export function EntryReader({ id }: { id?: string }) {
             <div className="drug-art-list">
               {entry.drugMeta.forms.map((form) => (
                 <figure className="drug-art" key={form.name}>
-                  <img src={form.image} alt={`${entry.title} ${form.name}`} width={192} height={192} />
+                  <img src={asset(form.image)} alt={`${entry.title} ${form.name}`} width={192} height={192} />
                   <figcaption>
                     {t(form.name)} · {entry.drugMeta?.code}
                   </figcaption>

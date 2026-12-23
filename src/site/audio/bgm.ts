@@ -1,3 +1,4 @@
+import { asset } from '../asset'
 import { TRACKS, type TrackId } from './tracks'
 
 const FADE_MS = 800
@@ -89,7 +90,7 @@ function startTrack(track: TrackId, owner: number) {
       live.delete(a)
     }
   }
-  const next = new Audio(def.src)
+  const next = new Audio(asset(def.src))
   next.loop = true
   next.preload = 'auto'
   next.volume = 0

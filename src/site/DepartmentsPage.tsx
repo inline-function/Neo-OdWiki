@@ -1,4 +1,5 @@
 import { useMemo } from 'react'
+import { asset } from './asset'
 import { DEPARTMENTS } from './departments'
 import { localizeDepartments } from './departments.en'
 import { t } from './i18n'
@@ -18,7 +19,7 @@ export function DepartmentsPage() {
         {departments.map((d) => (
           <a key={d.id} className="dept-card" data-id={d.id} data-tone={d.tone} href={`#/department/${d.id}`}>
             <span className="dept-card-head">
-              <img className="dept-icon" src={d.icon} alt="" width={72} height={72} />
+              <img className="dept-icon" src={asset(d.icon)} alt="" width={72} height={72} />
               <span className="dept-heading">
                 <span className="dept-code mono">{d.code}</span>
                 <span className="dept-name">{d.name}</span>

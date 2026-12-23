@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type MouseEvent } from 'react'
+import { asset } from '../asset'
 import { ConsentModal } from '../overlays'
 import { t } from '../i18n'
 import { patchProgress, resetStory, resetStoryChapter, saveStoryChapter, useProgress } from '../store'
@@ -46,14 +47,14 @@ const PAUSE_CLAUSE = 80
 const PAUSE_BREATH = 55
 
 const SPEAKER_AVATAR: Record<Exclude<StoryWho, 'narrator'>, string> = {
-  goto: '/media/story/av-goto.png',
-  higan: '/media/story/av-higan.png',
-  ayaka: '/media/story/av-ayaka.png',
-  ayakaSister: '/media/story/av-sister.png',
-  sister: '/media/story/av-sister.png',
-  police: '/media/story/av-police.png',
-  youzai: '/media/story/av-youzai.png',
-  xiaoyu: '/media/story/av-xiaoyu.png',
+  goto: asset('/media/story/av-goto.png'),
+  higan: asset('/media/story/av-higan.png'),
+  ayaka: asset('/media/story/av-ayaka.png'),
+  ayakaSister: asset('/media/story/av-sister.png'),
+  sister: asset('/media/story/av-sister.png'),
+  police: asset('/media/story/av-police.png'),
+  youzai: asset('/media/story/av-youzai.png'),
+  xiaoyu: asset('/media/story/av-xiaoyu.png'),
 }
 
 const EMOTE_GLYPH: Record<StoryEmote, string> = {
@@ -252,9 +253,9 @@ function StoryPlayer({ chapterId = 'higan' }: { chapterId?: string }) {
   useEffect(() => {
     if (!chapter) return
     const urls = new Set(
-      chapter.scenes.filter((s) => s.motif !== 'void').map((s) => `/media/story/bg-${s.motif}.png`),
+      chapter.scenes.filter((s) => s.motif !== 'void').map((s) => asset(`/media/story/bg-${s.motif}.png`)),
     )
-    urls.add('/media/story/bg-cover.png')
+    urls.add(asset('/media/story/bg-cover.png'))
     PORTRAIT_SPEAKERS.forEach((speaker) => {
       const p = getSpeakerPortrait(speaker)
       if (p) {
@@ -281,7 +282,7 @@ function StoryPlayer({ chapterId = 'higan' }: { chapterId?: string }) {
         }
       })
       s.inserts?.forEach((ins) => {
-        if (ins.art) urls.add(ins.art)
+        if (ins.art) urls.add(asset(ins.art))
       })
     })
     urls.forEach((url) => {
