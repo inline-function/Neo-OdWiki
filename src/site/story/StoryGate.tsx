@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { asset } from '../asset'
 import { ConsentModal } from '../overlays'
 import { t } from '../i18n'
 import { resetStory, useProgress } from '../store'
@@ -24,7 +25,7 @@ export function StoryGate() {
 
   useEffect(() => {
     const img = new Image()
-    img.src = '/media/story/bg-cover.png'
+    img.src = asset('/media/story/bg-cover.png')
   }, [])
 
   const startFresh = () => {

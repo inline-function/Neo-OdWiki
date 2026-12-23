@@ -1,4 +1,5 @@
 import { useMemo } from 'react'
+import { asset } from './asset'
 import { getDepartment } from './departments'
 import { localizeDepartment } from './departments.en'
 import { t } from './i18n'
@@ -26,7 +27,7 @@ export function DepartmentPage({ id }: { id?: string }) {
       </nav>
 
       <header className="dept-detail-head">
-        <img className="dept-detail-icon" src={dept.icon} alt="" width={96} height={96} />
+        <img className="dept-detail-icon" src={asset(dept.icon)} alt="" width={96} height={96} />
         <div className="dept-detail-title">
           <span className="dept-code mono">{dept.code}</span>
           <h1 className="dept-detail-name">{dept.name}</h1>

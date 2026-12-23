@@ -1,3 +1,4 @@
+import { asset } from '../asset'
 import type { StorySpeaker } from './types'
 
 export interface SpeakerPortrait {
@@ -7,7 +8,7 @@ export interface SpeakerPortrait {
   expressions?: Record<string, { sprite: string; face: string }>
 }
 
-const CHARS = '/media/story/chars'
+const CHARS = asset('/media/story/chars')
 
 export const SPEAKER_PORTRAIT: Partial<Record<StorySpeaker, SpeakerPortrait>> = {
   goto: {
