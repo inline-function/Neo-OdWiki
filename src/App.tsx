@@ -3,70 +3,57 @@ import './styles.css'
 import './site/scp.css'
 import { Footer, Sidebar, SiteHeader, Toast, TopStrip } from './site/chrome'
 import { showToast } from './site/toast'
-import { getEntry, getFragment, getPerson, setContentLocale } from './site/content'
 import { setLocale, t, type Locale } from './site/i18n'
 import { ConsentModal, SearchOverlay } from './site/overlays'
 import { LoginDialog, type LoginPrefill } from './site/LoginDialog'
 import { FriendMail } from './site/FriendMail'
 import { DeepMail } from './site/DeepMail'
-import {
-  EntriesPage,
-  EntryReader,
-  FragmentReader,
-  FragmentsPage,
-  HomePage,
-  NotFound,
-  PeoplePage,
-  PersonReader,
-  SettingsPage,
-} from './site/pages'
+import { EntriesPage, EntryReader, HomePage, NotFound, SettingsPage } from './site/pages'
+import { getEntry, setContentLocale } from './site/content'
 import { navigate, useRoute, type Route } from './site/router'
 import { DepartmentsPage } from './site/DepartmentsPage'
 import { DepartmentPage } from './site/DepartmentPage'
 import { IntroPage } from './site/IntroPage'
+import { RationalityTerminal } from './site/RationalityTerminal'
 import { NoticePage, noticeTitle } from './site/NoticePage'
 import { NewsPage, newsTitle } from './site/NewsPage'
+import { canAccess, departmentAccessLevel, type AccessLevel } from './site/access'
 import { getDepartment } from './site/departments'
 import { localizeDepartment } from './site/departments.en'
 import { SceneRoute } from './site/SceneRoute'
 import { PlayRoute } from './site/story/PlayRoute'
 import { OsRoute } from './site/os/OsRoute'
 import { clearOdwWindow, minimizeOdwWindow } from './site/os/odwWindow'
+import { useSpringWindWon } from './site/springWind'
+import { STORY_CHAPTERS } from './site/story/engine'
 import { useBgm } from './site/audio/useBgm'
 import { OS_TRACK, WIKI_TRACK } from './site/audio/tracks'
 import { useProgress } from './site/store'
 import { useOsState } from './site/os/osStore'
 
-function titleFor(route: Route, locale: Locale): string {
+function titleFor(route: Route, locale: Locale, accessLevel: AccessLevel): string {
   switch (route.name) {
     case 'home':
       return t('OverdoseWiki · 档案站')
-    case 'fragments':
-      return t('碎片 · OverdoseWiki')
-    case 'fragment': {
-      const f = getFragment(route.id)
-      return `${f ? f.title : t('碎片')} · OverdoseWiki`
-    }
     case 'entries':
       return t('词条 · OverdoseWiki')
     case 'entry': {
       const e = getEntry(route.id)
       return `${e ? e.title : t('词条')} · OverdoseWiki`
     }
-    case 'people':
-      return t('人物 · OverdoseWiki')
-    case 'person': {
-      const p = getPerson(route.id)
-      return `${p ? p.name : t('人物')} · OverdoseWiki`
-    }
     case 'departments':
       return t('部门 · OverdoseWiki')
     case 'department': {
       const d = getDepartment(route.id)
-      return `${d ? localizeDepartment(d, locale).name : t('部门')} · OverdoseWiki`
+      if (!d || (d.hidden && !canAccess(departmentAccessLevel(d.id), accessLevel))) {
+        return t('404 · OverdoseWiki')
+      }
+      return `${localizeDepartment(d, locale).name} · OverdoseWiki`
     }
     case 'intro':
       return t('简介 · OverdoseWiki')
+    case 'terminal':
+      return canAccess('Gamma', accessLevel) ? t('理性部终端 · OverdoseWiki') : t('404 · OverdoseWiki')
     case 'notice':
       return `${noticeTitle(route.id, locale)} · OverdoseWiki`
     case 'news':
@@ -91,8 +78,11 @@ export default function App() {
   const [loginRequest, setLoginRequest] = useState<LoginPrefill | null>(null)
   const [siteFullscreen, setSiteFullscreen] = useState(false)
   const osState = useOsState()
+  const springWindWon = useSpringWindWon()
   const osRoute = route.name === 'os'
   const siteRoute = route.name !== 'play' && route.name !== 'scene' && !osRoute
+  const mainStoryDone = STORY_CHAPTERS.every((chapter) => !!progress.story.chapters[chapter.id]?.done)
+  const showEndingNote = progress.accessLevel === 'Delta' && mainStoryDone && springWindWon
   const bgmTrack = siteRoute ? WIKI_TRACK : osRoute && osState.music ? OS_TRACK : null
   const bgmEnabled = osRoute ? osState.music : progress.storyMusic
   useBgm(bgmTrack, bgmEnabled)
@@ -109,7 +99,7 @@ export default function App() {
   }, [progress.fontSize, progress.reduceMotion])
 
   useEffect(() => {
-    if (route.name === 'play') {
+    if (route.name === 'play' || route.name === 'terminal') {
       setSearchOpen(false)
       return
     }
@@ -151,8 +141,8 @@ export default function App() {
   }, [])
 
   useEffect(() => {
-    document.title = titleFor(route, progress.locale)
-  }, [route, progress.locale])
+    document.title = titleFor(route, progress.locale, progress.accessLevel)
+  }, [route, progress.locale, progress.accessLevel])
 
   useEffect(() => {
     window.scrollTo(0, 0)
@@ -165,6 +155,10 @@ export default function App() {
   if (route.name === 'scene') return <SceneRoute />
 
   if (route.name === 'os') return <OsRoute />
+
+  if (route.name === 'terminal' && canAccess('Gamma', progress.accessLevel)) {
+    return <RationalityTerminal />
+  }
 
   const minimizeSite = () => {
     minimizeOdwWindow(window.location.hash.slice(1) || '/')
@@ -185,9 +179,6 @@ export default function App() {
     navigate('/os')
   }
 
-  const mq = route.query.medium
-  const initialMedium = mq === 'web' || mq === '2d' || mq === '3d' ? mq : undefined
-
   return (
     <div className="site">
       <div className="scanlines" aria-hidden="true" />
@@ -203,15 +194,12 @@ export default function App() {
         <Sidebar route={route} />
         <main className="wiki-main" key={route.path}>
           {route.name === 'home' && <HomePage />}
-          {route.name === 'fragments' && <FragmentsPage initialMedium={initialMedium} />}
-          {route.name === 'fragment' && <FragmentReader id={route.id} />}
           {route.name === 'entries' && <EntriesPage initialCat={route.query.cat} />}
           {route.name === 'entry' && <EntryReader id={route.id} />}
-          {route.name === 'people' && <PeoplePage />}
           {route.name === 'departments' && <DepartmentsPage />}
           {route.name === 'department' && <DepartmentPage id={route.id} />}
-          {route.name === 'person' && <PersonReader id={route.id} />}
           {route.name === 'intro' && <IntroPage />}
+          {route.name === 'terminal' && <NotFound title={t('没有这个部门')} />}
           {route.name === 'notice' && <NoticePage id={route.id} />}
           {route.name === 'news' && <NewsPage id={route.id} />}
           {route.name === 'settings' && <SettingsPage />}
@@ -227,6 +215,11 @@ export default function App() {
       )}
       {loginRequest && (
         <LoginDialog prefill={loginRequest} onClose={() => setLoginRequest(null)} />
+      )}
+      {showEndingNote && (
+        <div className="site-ending-note" role="status">
+          {t('药圈的故事已结束，感谢您游玩demo')}
+        </div>
       )}
       <Toast />
     </div>

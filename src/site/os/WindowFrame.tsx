@@ -12,6 +12,8 @@ export interface OsWindowState {
   z: number
   minimized: boolean
   maximized: boolean
+  path?: string
+  pathTick?: number
 }
 
 interface Props {

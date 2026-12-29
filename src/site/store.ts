@@ -14,12 +14,35 @@ export interface LoginSession {
 export type MailStatus = 'idle' | 'notified' | 'dismissed'
 export type DeepMailStatus = 'locked' | 'notified' | 'dismissed'
 
+export type D04Step = 'idle' | 'question1' | 'proof' | 'question2' | 'awaiting-read' | 'final' | 'stopped'
+export type D04Answer = 'yes' | 'no' | 'unsure'
+export type D04ProofAnswer = 'pain' | 'memory' | 'cannot'
+
+export interface D04State {
+  step: D04Step
+  firstAnswer?: D04Answer
+  proofAnswer?: D04ProofAnswer
+  secondAnswer?: D04Answer
+  deltaGranted: boolean
+}
+
+const DEFAULT_D04_STATE: D04State = { step: 'idle', deltaGranted: false }
+
+const D04_STEPS: D04Step[] = [
+  'idle',
+  'question1',
+  'proof',
+  'question2',
+  'awaiting-read',
+  'final',
+  'stopped',
+]
+const D04_ANSWERS: D04Answer[] = ['yes', 'no', 'unsure']
+const D04_PROOFS: D04ProofAnswer[] = ['pain', 'memory', 'cannot']
+
 export interface Progress {
   consent: boolean
-  read: string[]
   readEntries: string[]
-  archived: string[]
-  last?: string
   fontSize: FontSize
   reduceMotion: boolean
   locale: Locale
@@ -28,6 +51,7 @@ export interface Progress {
   mailStatus: MailStatus
   deepMailStatus: DeepMailStatus
   ideInstalled: boolean
+  d04: D04State
   story: StorySave
   storyMusic: boolean
   storyAuto: boolean
@@ -37,9 +61,7 @@ const KEY = 'odw.progress.v1'
 
 const DEFAULT_PROGRESS: Progress = {
   consent: false,
-  read: [],
   readEntries: [],
-  archived: [],
   fontSize: 'md',
   reduceMotion: false,
   locale: 'zh',
@@ -48,6 +70,7 @@ const DEFAULT_PROGRESS: Progress = {
   mailStatus: 'idle',
   deepMailStatus: 'locked',
   ideInstalled: false,
+  d04: DEFAULT_D04_STATE,
   story: { chapters: {} },
   storyMusic: false,
   storyAuto: false,
@@ -81,6 +104,29 @@ function normalizeDeepMailStatus(value: unknown): DeepMailStatus {
   return 'locked'
 }
 
+function normalizeD04(value: unknown): D04State {
+  if (!value || typeof value !== 'object') return { ...DEFAULT_D04_STATE }
+  const raw = value as Record<string, unknown>
+  const step = D04_STEPS.includes(raw.step as D04Step) ? (raw.step as D04Step) : 'idle'
+  return {
+    step,
+    firstAnswer: D04_ANSWERS.includes(raw.firstAnswer as D04Answer)
+      ? (raw.firstAnswer as D04Answer)
+      : undefined,
+    proofAnswer: D04_PROOFS.includes(raw.proofAnswer as D04ProofAnswer)
+      ? (raw.proofAnswer as D04ProofAnswer)
+      : undefined,
+    secondAnswer: D04_ANSWERS.includes(raw.secondAnswer as D04Answer)
+      ? (raw.secondAnswer as D04Answer)
+      : undefined,
+    deltaGranted:
+      raw.deltaGranted === true ||
+      step === 'awaiting-read' ||
+      step === 'final' ||
+      step === 'stopped',
+  }
+}
+
 function load(): Progress {
   try {
     const raw = localStorage.getItem(KEY)
@@ -90,11 +136,9 @@ function load(): Progress {
     return {
       ...DEFAULT_PROGRESS,
       ...parsed,
-      read: Array.isArray(parsed.read) ? parsed.read : [],
       readEntries: Array.isArray(parsed.readEntries)
         ? parsed.readEntries.filter((item): item is string => typeof item === 'string')
         : [],
-      archived: Array.isArray(parsed.archived) ? parsed.archived : [],
       fontSize: parsed.fontSize === 'sm' || parsed.fontSize === 'lg' ? parsed.fontSize : 'md',
       reduceMotion: !!parsed.reduceMotion,
       consent: !!parsed.consent,
@@ -104,6 +148,7 @@ function load(): Progress {
       mailStatus: normalizeMailStatus(parsed.mailStatus),
       deepMailStatus: normalizeDeepMailStatus(parsed.deepMailStatus),
       ideInstalled: !!parsed.ideInstalled,
+      d04: normalizeD04(parsed.d04),
       story: normalizeStorySave(parsed.story),
       storyMusic: !!parsed.storyMusic,
       storyAuto: !!parsed.storyAuto,
@@ -147,25 +192,10 @@ export function patchProgress(patch: Partial<Progress>) {
   emit()
 }
 
-export function markRead(id: string) {
-  if (!state.read.includes(id)) {
-    patchProgress({ read: [...state.read, id], last: id })
-  } else if (state.last !== id) {
-    patchProgress({ last: id })
-  }
-}
-
 export function markEntryRead(id: string) {
   if (!state.readEntries.includes(id)) {
     patchProgress({ readEntries: [...state.readEntries, id] })
   }
-}
-
-export function toggleArchive(id: string) {
-  const archived = state.archived.includes(id)
-    ? state.archived.filter((x) => x !== id)
-    : [...state.archived, id]
-  patchProgress({ archived })
 }
 
 export function saveStoryChapter(chapterId: string, save: StoryChapterSave) {

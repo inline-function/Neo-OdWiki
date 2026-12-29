@@ -22,7 +22,7 @@ export function SceneRoute() {
       </div>
       <div className="scene-hud">
         <div className="scene-top">
-          <a className="scene-back" href="#/fragment/f08">
+          <a className="scene-back" href="#/home">
             {t('← 返回档案')}
           </a>
           <div className="scene-chip">

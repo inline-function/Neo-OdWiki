@@ -1,7 +1,7 @@
-import { ACCESS_LABELS, nextAccessLevel } from './access'
+import { ACCESS_LABELS } from './access'
 import { asset } from './asset'
 import { getEntry } from './content'
-import { showToast, useToast } from './toast'
+import { useToast } from './toast'
 import { t } from './i18n'
 import type { Route } from './router'
 import { patchProgress, useProgress } from './store'
@@ -230,18 +230,12 @@ export function Sidebar({ route }: { route: Route }) {
           </li>
         </ul>
       </section>
-
     </aside>
   )
 }
 
 export function Footer() {
   const progress = useProgress()
-  const cycleAccessLevel = () => {
-    const next = nextAccessLevel(progress.accessLevel)
-    patchProgress({ accessLevel: next })
-    showToast(`${t('访问等级')} ${next} · ${t(ACCESS_LABELS[next])}`)
-  }
 
   return (
     <footer className="site-footer">
@@ -257,16 +251,7 @@ export function Footer() {
           />
           <div>
             <div className="footer-name">
-              <button
-                type="button"
-                className="footer-brand-btn"
-                onClick={cycleAccessLevel}
-                title={t('点击切换访问等级')}
-                aria-label={`${t('切换访问等级')}: ${t('访问等级')} ${progress.accessLevel} · ${t(ACCESS_LABELS[progress.accessLevel])}`}
-              >
-                OverdoseWiki
-              </button>{' '}
-              <span>· {t('药物档案站')}</span>
+              OverdoseWiki <span>· {t('药物档案站')}</span>
             </div>
             <div className="footer-access" aria-live="polite">
               {t('访问等级')} <strong>{progress.accessLevel}</strong> · {t(ACCESS_LABELS[progress.accessLevel])}

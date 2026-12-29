@@ -34,6 +34,7 @@ export function OsRoute() {
   const [startOpen, setStartOpen] = useState(false)
   const [toast, setToast] = useState<{ key: number; text: string } | null>(null)
   const zCounter = useRef(10)
+  const navCounter = useRef(0)
   const os = useOsState()
 
   const notify = useCallback((text: string) => {
@@ -54,13 +55,18 @@ export function OsRoute() {
     })
   }, [])
 
-  const openApp = useCallback((id: OsAppId) => {
+  const openApp = useCallback((id: OsAppId, path?: string[]) => {
     setStartOpen(false)
     setWindows((current) => {
       const existing = current.find((win) => win.id === id)
       const z = ++zCounter.current
+      const pathPatch = path
+        ? { path: path.join('/'), pathTick: ++navCounter.current }
+        : {}
       if (existing) {
-        return current.map((win) => (win.id === id ? { ...win, minimized: false, z } : win))
+        return current.map((win) =>
+          win.id === id ? { ...win, minimized: false, z, ...pathPatch } : win,
+        )
       }
       const def = WINDOW_DEFAULTS[id]
       const vw = typeof window !== 'undefined' ? window.innerWidth : 1280
@@ -72,7 +78,10 @@ export function OsRoute() {
       const maxY = Math.max(8, vh - 46 - h - 8)
       const x = Math.max(8, Math.min(Math.round((vw - w) / 2) + offset - 24, maxX))
       const y = Math.max(8, Math.min(Math.round((vh - 46 - h) / 2) + offset - 24, maxY))
-      return [...current, { id, x, y, w, h, z, minimized: false, maximized: false }]
+      return [
+        ...current,
+        { id, x, y, w, h, z, minimized: false, maximized: false, ...pathPatch },
+      ]
     })
   }, [])
 
@@ -172,10 +181,16 @@ export function OsRoute() {
     return () => window.removeEventListener('keydown', onKey)
   }, [startOpen, activeId, closeApp])
 
-  const renderApp = (id: OsAppId) => {
-    switch (id) {
+  const renderApp = (win: OsWindowState) => {
+    switch (win.id) {
       case 'thispc':
-        return <ThisPc />
+        return (
+          <ThisPc
+            initialPath={win.path}
+            pathTick={win.pathTick}
+            onOpenApp={(id) => openApp(id)}
+          />
+        )
       case 'recycle':
         return <RecycleBin />
       case 'browser':
@@ -217,7 +232,7 @@ export function OsRoute() {
               onToggleMaximize={toggleMaximize}
               onMove={moveApp}
             >
-              {renderApp(win.id)}
+              {renderApp(win)}
             </WindowFrame>
           ))}
         </div>

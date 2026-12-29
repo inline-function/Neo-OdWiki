@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import { AccessBadge, AccessBlocked } from './accessUi'
-import { canAccess, DEPARTMENT_ACCESS } from './access'
+import { canAccess, departmentAccessLevel } from './access'
 import { asset } from './asset'
 import { getDepartment } from './departments'
 import { localizeDepartment } from './departments.en'
@@ -17,7 +17,9 @@ export function DepartmentPage({ id }: { id?: string }) {
   }, [id, progress.locale])
 
   if (!dept) return <NotFound title={t('没有这个部门')} />
-  const allowed = canAccess(DEPARTMENT_ACCESS, progress.accessLevel)
+  const required = departmentAccessLevel(dept.id)
+  const allowed = canAccess(required, progress.accessLevel)
+  if (dept.hidden && !allowed) return <NotFound title={t('没有这个部门')} />
 
   return (
     <div className="dept-detail" data-id={dept.id} data-tone={dept.tone}>
@@ -34,7 +36,7 @@ export function DepartmentPage({ id }: { id?: string }) {
         <div className="dept-detail-title">
           <div className="dept-detail-meta">
             <span className="dept-code mono">{dept.code}</span>
-            <AccessBadge level={DEPARTMENT_ACCESS} />
+            <AccessBadge level={required} />
           </div>
           <h1 className="dept-detail-name">{dept.name}</h1>
           {allowed && <p className="dept-detail-tagline">{dept.tagline}</p>}
@@ -49,6 +51,16 @@ export function DepartmentPage({ id }: { id?: string }) {
             {dept.overview.map((p, i) => (
               <p key={i}>{p}</p>
             ))}
+            {dept.aiStatements && dept.aiStatements.length > 0 && (
+              <blockquote className="dept-ai-statement">
+                {dept.aiStatements.map((line, i) => (
+                  <p key={i}>
+                    <strong>{line}</strong>
+                  </p>
+                ))}
+                {dept.aiStatementCite && <cite>{dept.aiStatementCite}</cite>}
+              </blockquote>
+            )}
             {dept.duties.length > 0 && (
               <>
                 <h2 className="dept-sec">{t('职能')}</h2>
@@ -61,9 +73,18 @@ export function DepartmentPage({ id }: { id?: string }) {
             )}
           </>
         ) : (
-          <AccessBlocked required={DEPARTMENT_ACCESS} />
+          <AccessBlocked required={required} />
         )}
       </article>
+      {dept.id === 'rationality' && (
+        <div className="dept-ai-link">
+          <span className="dept-ai-link-label">{t('D-04 留下的链接')}</span>
+          <a href="#/terminal">d-04://terminal</a>
+          {progress.d04.step === 'stopped' && (
+            <span className="dept-ai-link-note">{t('D-04 已停止运行。停用事由：[已封存]。')}</span>
+          )}
+        </div>
+      )}
     </div>
   )
 }

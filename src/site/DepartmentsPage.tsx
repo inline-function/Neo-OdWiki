@@ -17,7 +17,7 @@ export function DepartmentsPage() {
 
       <div className="dept-grid">
         {departments.map((d) => (
-          <a key={d.id} className="dept-card" data-id={d.id} data-tone={d.tone} href={`#/department/${d.id}`}>
+          <a key={d.id} className="dept-card" data-id={d.id} data-tone={d.tone} href={`#/department/${d.code}`}>
             <span className="dept-card-head">
               <img className="dept-icon" src={asset(d.icon)} alt="" width={72} height={72} />
               <span className="dept-heading">

@@ -2964,6 +2964,33 @@ kbd {
   pointer-events: none;
 }
 
+.site-ending-note {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 940;
+  max-width: min(380px, calc(100vw - 28px));
+  padding: 8px 12px;
+  border: 2px solid var(--ink);
+  border-left: 7px solid var(--orange);
+  background: var(--paper3);
+  color: var(--ink);
+  box-shadow: 4px 4px 0 rgba(23, 21, 31, 0.32);
+  font-family: var(--p16);
+  font-size: 14px;
+  line-height: 22px;
+  pointer-events: none;
+}
+
+@media (max-width: 640px) {
+  .site-ending-note {
+    right: 10px;
+    bottom: 10px;
+    font-size: 12px;
+    line-height: 20px;
+  }
+}
+
 .footer-note {
   margin: 3px 0 0;
   max-width: 58em;

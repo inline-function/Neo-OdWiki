@@ -3,8 +3,10 @@ import {
   INTRO_ACCESS,
   NEWS_ACCESS,
   NOTICE_ACCESS,
+  entryAccessLevel,
   type AccessLevel,
 } from './access'
+import { ENTRIES, type Block } from './content'
 import { DEPARTMENTS } from './departments'
 import { localizeDepartments } from './departments.en'
 import { getIntroCopy } from './IntroPage'
@@ -23,14 +25,28 @@ export interface PageSearchHit {
   suggested: boolean
 }
 
-// 碎片 / 词条 / 人物已列为废弃项，不再进入搜索。
-// 搜索索引只收录其余非废弃页面：首页、简介、部门、公告、新闻与设置。
+function blockText(block: Block): string[] {
+  switch (block.type) {
+    case 'choice':
+      return block.options
+    case 'chat':
+      return [block.speaker, block.text]
+    case 'quote':
+      return [block.text, block.cite ?? '']
+    case 'field':
+      return [block.label, block.text]
+    default:
+      return [block.text]
+  }
+}
+
+// 搜索索引收录当前保留的页面：首页、简介、部门、词条、公告、新闻与设置。
 export function buildPageSearchIndex(): PageSearchHit[] {
   const locale = getLocale()
   const labels =
     locale === 'en'
-      ? { page: 'Page', intro: 'Intro', dept: 'Dept.', notice: 'Notice', news: 'News' }
-      : { page: '页面', intro: '简介', dept: '部门', notice: '公告', news: '新闻' }
+      ? { page: 'Page', intro: 'Intro', dept: 'Dept.', entry: 'Entry', notice: 'Notice', news: 'News' }
+      : { page: '页面', intro: '简介', dept: '部门', entry: '词条', notice: '公告', news: '新闻' }
 
   const make = (
     id: string,
@@ -114,7 +130,7 @@ export function buildPageSearchIndex(): PageSearchHit[] {
         labels.dept,
         dept.name,
         `${dept.code} · ${t('部门')}`,
-        `/department/${dept.id}`,
+        `/department/${dept.code}`,
         [
           dept.tagline,
           dept.summary,
@@ -129,6 +145,21 @@ export function buildPageSearchIndex(): PageSearchHit[] {
         DEPARTMENT_ACCESS,
       ),
     ),
+    ...ENTRIES.flatMap((entry) => {
+      const required = entryAccessLevel(entry)
+      if (!required) return []
+      return [
+        make(
+          `entry-${entry.id}`,
+          labels.entry,
+          entry.title,
+          `${entry.code} · ${t(entry.category)}`,
+          `/entry/${entry.id}`,
+          [entry.summary, ...entry.body.flatMap(blockText), ...(entry.drugTags?.subjective ?? []), ...(entry.drugTags?.effect ?? [])],
+          required,
+        ),
+      ]
+    }),
     ...noticeItems.map((item) =>
       make(
         `page-notice-${item.id}`,

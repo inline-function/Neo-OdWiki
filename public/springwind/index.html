@@ -178,5 +178,23 @@
       <label>渲染精度 <select id="quality"><option value="0.7">流畅 · 70%</option><option value="1" selected>标准 · 100%</option><option value="1.35">高清 · 135%</option></select></label>
     </div>
   </dialog>
+  <script>
+    (() => {
+      const KEY = 'odw.springwind.won'
+      const pause = document.getElementById('pause')
+      if (!pause) return
+      const check = () => {
+        if (pause.getAttribute('data-state') !== 'won') return
+        try {
+          localStorage.setItem(KEY, '1')
+        } catch (e) {}
+      }
+      new MutationObserver(check).observe(pause, {
+        attributes: true,
+        attributeFilter: ['data-state'],
+      })
+      check()
+    })()
+  </script>
 </body>
 </html>

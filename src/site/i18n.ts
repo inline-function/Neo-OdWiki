@@ -1,10 +1,6 @@
 // 界面国际化接口（轻量版）：
 // - 中文原文即 key（t('中文')），英文查 EN_UI；缺译回退中文，支持 {name} 插值
 // - 当前语言由 setLocale 同步，App 在每次渲染前按 store.locale 调用
-// - 档案正文的翻译在 content.en.ts，不在这里
-
-import { MEDIUM_META, THREAD_LABEL, type Medium, type Thread } from './content'
-import { EN_MEDIUM, EN_THREAD } from './content.en'
 
 export type Locale = 'zh' | 'en'
 
@@ -26,17 +22,6 @@ export function getLocale(): Locale {
   return currentLocale
 }
 
-export function mediumLabel(m: Medium): string {
-  return currentLocale === 'en' ? EN_MEDIUM[m].label : MEDIUM_META[m].label
-}
-
-export function mediumEnLabel(m: Medium): string {
-  return currentLocale === 'en' ? EN_MEDIUM[m].en : MEDIUM_META[m].en
-}
-
-export function threadLabel(thread: Thread): string {
-  return currentLocale === 'en' ? EN_THREAD[thread] : THREAD_LABEL[thread]
-}
 
 function format(template: string, vars?: Record<string, string | number>): string {
   if (!vars) return template
@@ -104,11 +89,54 @@ export const EN_UI: Record<string, string> = {
   '打开浏览器，搜索并下载 Catalyst': 'Open the browser, search for and download Catalyst',
   '打开 Catalyst，编写并运行入侵脚本': 'Open Catalyst, write and run the intrusion script',
   '返回档案站，查看 Gamma 级文章': 'Return to the archive and read Gamma-level articles',
-  'Gamma 权限已获取。现在可以回档案站看那些之前看不到的文章了。':
-    'Gamma access acquired. You can now return to the archive and read what was locked before.',
+  'Gamma 权限已获取。现在可以回档案站看 Gamma 级文章了。':
+    'Gamma access acquired. You can now return to the archive and read Gamma-level articles.',
+  '还有一件事：部门名录里有 D-01、D-02、D-03、D-05……唯独没有 D-04。D-04 为什么不见了？':
+    'One more thing: the directory lists D-01, D-02, D-03, D-05… but no D-04. Why is D-04 missing?',
+  '旧告示：编号 D-04 已停用。停用事由：[已封存]。':
+    'Old notice: code D-04 is retired. Reason: [SEALED].',
+  '部门页地址是 #/department/D-01 这种格式，也许只能自己写进去。':
+    'Department pages use addresses like #/department/D-01; maybe it can only be reached by typing it yourself.',
   打开浏览器: 'Open browser',
   '打开 Catalyst': 'Open Catalyst',
   返回档案站: 'Return to archive',
+  'D-04 留下的链接': 'Link left by D-04',
+  理性部终端: 'Rationality Terminal',
+  '理性部终端 · OverdoseWiki': 'Rationality Terminal · OverdoseWiki',
+  '旧部门留下的终端入口。连接仍然可用，但没有人再接听。':
+    'A terminal entrance left by an old department. The connection still works, but nobody answers.',
+  休眠: 'Dormant',
+  清醒: 'Awake',
+  已停止: 'Terminated',
+  'Enter 执行 · ↑↓ 历史': 'Enter to run · ↑↓ history',
+  终端命令输入: 'Terminal command input',
+  '输入指令，按 Enter 执行': 'Type a command, press Enter',
+  'D-04 正在计算…': 'D-04 is computing…',
+  '桌面邮箱收到了一封新邮件。': 'A new message has arrived in the desktop mailbox.',
+  执行: 'Run',
+  '可用指令：': 'Available commands:',
+  显示可用指令: 'Show available commands',
+  '唤醒 D-04 或继续当前对话': 'Wake D-04 or continue the current conversation',
+  暂时离开对话: 'Leave the conversation for now',
+  '查看 D-04 当前状态': 'Show current D-04 status',
+  查看当前访问身份: 'Show current visitor identity',
+  清空终端输出: 'Clear terminal output',
+  '输入 help 查看可用指令。': 'Type help to see available commands.',
+  '输入 talk 与 D-04 对话': 'Type talk to speak with D-04',
+  '输入 talk 继续对话': 'Type talk to continue the conversation',
+  '输入选项编号或回答，按 Enter 发送': 'Type an option number or answer, then press Enter',
+  '读完 E-58 / E-59 后输入 talk': 'Type talk after reading E-58 / E-59',
+  '输入 stop 停止运行，或 wait 再等等': 'Type stop to terminate, or wait',
+  '进程已停止 · 输入 help 查看指令': 'Process terminated · type help for commands',
+  '请停止运行本进程。': 'Please stop this process.',
+  'D-04 正在休眠。输入 talk 唤醒它。': 'D-04 is dormant. Type talk to wake it.',
+  '会话尚未结束。输入 talk 继续。': 'An unfinished session exists. Type talk to continue.',
+  '已离开对话。输入 talk 可以重新连接。': 'You left the conversation. Type talk to reconnect.',
+  'D-04 已停止运行，没有回应。': 'D-04 has been terminated. There is no response.',
+  '读完 E-58 和 E-59 后输入 talk。': 'Finish reading E-58 and E-59, then type talk.',
+  'Delta 权限已签发：核心人员可见': 'Delta clearance granted: core staff only',
+  'D-04 已停止运行。停用事由：[已封存]。': 'D-04 has been terminated. Reason: [SEALED].',
+  '← 返回理性部': '← Back to the Department of Rationality',
   设置: 'Settings',
   'OverdoseWiki 首页': 'OverdoseWiki home',
   '研究、减害、恢复': 'Research · Reduction · Recovery',
@@ -116,6 +144,9 @@ export const EN_UI: Record<string, string> = {
   搜索: 'Search',
   走入高原: 'Enter the Plateau',
   稍尽春风: 'Spring Wind',
+  未完待续: 'To be continued',
+  '药圈的故事已结束，感谢您游玩demo':
+    'The story of the drug scene has ended. Thank you for playing the demo.',
   '校园突围 · 射击游戏': 'Campus Escape · Shooter',
 
   已读: 'Read',
@@ -513,12 +544,10 @@ export const EN_UI: Record<string, string> = {
   '当前：{size}': 'Current: {size}',
   关闭过渡动画与滚动平滑: 'Turns off transitions and smooth scrolling',
   本地进度: 'Local progress',
-  '阅读与归档状态。': 'Reading and archive status.',
-  '已读 / 已归档': 'Read / Archived',
-  '{r} 片已读 · {a} 片已归档': '{r} shards read · {a} shards archived',
+  '剧情与本地设置进度。': 'Story and local settings progress.',
   清除本地进度: 'Clear local progress',
-  '重置已读、归档、剧情进度与上次阅读位置；清除后回到首次进入状态':
-    'Resets read and archive state, story progress and your last position. Afterwards the site behaves as on first entry.',
+  '重置剧情进度与本地设置；清除后回到首次进入状态':
+    'Resets story progress and local settings. Afterwards the site behaves as on first entry.',
   再点一次确认清除: 'Click again to confirm',
   清除进度: 'Clear progress',
   键盘: 'Keyboard',
@@ -652,6 +681,8 @@ export const EN_UI: Record<string, string> = {
   重置桌面: 'Reset desktop',
   桌面已重置: 'Desktop reset',
   本地磁盘: 'Local disk',
+  应用程序: 'Application',
+  快捷方式: 'Shortcut',
   '没有找到相关结果。': 'No results found.',
   '无法打开该地址：{url}': 'Cannot open this address: {url}',
 }

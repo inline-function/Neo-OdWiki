@@ -2,18 +2,15 @@ import { useMemo, useSyncExternalStore } from 'react'
 
 export type RouteName =
   | 'home'
-  | 'fragments'
-  | 'fragment'
   | 'entries'
   | 'entry'
-  | 'people'
-  | 'person'
   | 'departments'
   | 'department'
   | 'notice'
   | 'news'
   | 'settings'
   | 'intro'
+  | 'terminal'
   | 'scene'
   | 'play'
   | 'os'
@@ -54,24 +51,12 @@ export function parseRoute(hash: string): Route {
   switch (a) {
     case 'home':
       return { name: 'home', path: withQ('/home'), query }
-    case 'fragments':
-      return { name: 'fragments', path: withQ('/fragments'), query }
-    case 'fragment':
-      return b
-        ? { name: 'fragment', id: b, path: withQ(`/fragment/${b}`), query }
-        : { name: 'fragments', path: withQ('/fragments'), query }
     case 'entries':
       return { name: 'entries', path: withQ('/entries'), query }
     case 'entry':
       return b
         ? { name: 'entry', id: b, path: withQ(`/entry/${b}`), query }
         : { name: 'entries', path: withQ('/entries'), query }
-    case 'people':
-      return { name: 'people', path: withQ('/people'), query }
-    case 'person':
-      return b
-        ? { name: 'person', id: b, path: withQ(`/person/${b}`), query }
-        : { name: 'people', path: withQ('/people'), query }
     case 'departments':
       return b
         ? { name: 'department', id: b, path: withQ(`/departments/${b}`), query }
@@ -82,6 +67,8 @@ export function parseRoute(hash: string): Route {
         : { name: 'departments', path: withQ('/departments'), query }
     case 'intro':
       return { name: 'intro', path: withQ('/intro'), query }
+    case 'terminal':
+      return { name: 'terminal', path: withQ('/terminal'), query }
     case 'notice':
       return { name: 'notice', id: b, path: withQ(b ? `/notice/${b}` : '/notice'), query }
     case 'news':

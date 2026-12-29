@@ -613,3 +613,176 @@
     transition: none;
   }
 }
+
+
+/* ---- D-04 ?????????? ---- */
+.dept-detail[data-id='rationality'] {
+  --dept-tone: #3f8cff;
+  position: relative;
+  margin-top: 4px;
+  padding: 14px 14px 16px;
+  border: 2px solid #1e5aa8;
+  background:
+    linear-gradient(rgba(6, 20, 38, 0.94), rgba(4, 14, 28, 0.97)),
+    repeating-linear-gradient(0deg, rgba(63, 140, 255, 0.18) 0 1px, transparent 1px 24px),
+    repeating-linear-gradient(90deg, rgba(63, 140, 255, 0.18) 0 1px, transparent 1px 24px),
+    #071426;
+  color: #d8ecff;
+  box-shadow: 0 0 0 2px rgba(45, 226, 230, 0.12), 6px 7px 0 rgba(4, 14, 28, 0.45);
+  overflow: hidden;
+}
+
+.dept-detail[data-id='rationality']::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(95, 230, 255, 0.035) 0 1px, transparent 1px 4px);
+}
+
+.dept-detail[data-id='rationality'] > * {
+  position: relative;
+  z-index: 1;
+}
+
+.dept-detail[data-id='rationality'] .reader-crumb {
+  color: #8fb6dd;
+}
+
+.dept-detail[data-id='rationality'] .reader-crumb a {
+  color: #9fe7ff;
+}
+
+.dept-detail[data-id='rationality'] .dept-detail-head {
+  border: 2px solid #2e6fba;
+  border-top: 6px solid #5fe6ff;
+  background:
+    radial-gradient(120% 100% at 100% 0%, rgba(45, 226, 230, 0.16), transparent 55%),
+    repeating-linear-gradient(0deg, transparent 0 3px, rgba(95, 230, 255, 0.04) 3px 4px),
+    rgba(8, 27, 52, 0.92);
+  box-shadow: 0 0 0 1px rgba(95, 230, 255, 0.14), 5px 6px 0 rgba(3, 12, 24, 0.55);
+}
+
+.dept-detail[data-id='rationality'] .dept-code {
+  background: #0f3d73;
+  border-color: #5fe6ff;
+  color: #d8f6ff;
+}
+
+.dept-detail[data-id='rationality'] .access-chip {
+  background: rgba(5, 20, 40, 0.8);
+  border-color: #3f8cff;
+  color: #bfe4ff;
+}
+
+.dept-detail[data-id='rationality'] .access-chip strong {
+  color: #5fe6ff;
+}
+
+.dept-detail[data-id='rationality'] .dept-detail-name {
+  color: #e8f6ff;
+  letter-spacing: 3px;
+  text-shadow: 2px 0 rgba(45, 226, 230, 0.35), -2px 0 rgba(63, 140, 255, 0.35);
+}
+
+.dept-detail[data-id='rationality'] .dept-detail-tagline {
+  color: #9ec9ef;
+}
+
+.dept-detail[data-id='rationality'] .dept-paper {
+  border: 2px solid #245b9c;
+  background:
+    linear-gradient(180deg, rgba(16, 52, 96, 0.5), rgba(5, 16, 32, 0.4)),
+    repeating-linear-gradient(0deg, transparent 0 3px, rgba(95, 230, 255, 0.04) 3px 4px),
+    #081a33;
+  color: #cfe4fb;
+  box-shadow: 5px 6px 0 rgba(3, 12, 24, 0.55);
+}
+
+.dept-detail[data-id='rationality'] .dept-lead {
+  border-left-color: #5fe6ff;
+  background: rgba(63, 140, 255, 0.14);
+  color: #e1f4ff;
+}
+
+.dept-detail[data-id='rationality'] .dept-sec {
+  color: #7fe3ff;
+  border-bottom-color: rgba(95, 230, 255, 0.35);
+}
+
+.dept-detail[data-id='rationality'] .dept-paper p {
+  color: #cfe4fb;
+}
+
+.dept-ai-link {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 16px;
+  padding: 12px 14px;
+  border: 1px dashed rgba(95, 230, 255, 0.5);
+  background: rgba(4, 16, 32, 0.86);
+  font-family: var(--f12);
+  font-size: 12px;
+  color: #8fb6dd;
+}
+
+.dept-ai-link-label {
+  letter-spacing: 1px;
+  color: #6f9cc7;
+}
+
+.dept-ai-link a {
+  align-self: flex-start;
+  border-bottom: 1px dashed #5fe6ff;
+  color: #5fe6ff;
+  font-family: var(--p16);
+  font-size: 16px;
+  text-decoration: none;
+  text-shadow: 0 0 8px rgba(45, 226, 230, 0.35);
+}
+
+.dept-ai-link a:hover,
+.dept-ai-link a:focus-visible {
+  background: #5fe6ff;
+  color: #04101f;
+  text-shadow: none;
+  outline: none;
+}
+
+.dept-ai-link-note {
+  margin-top: 2px;
+  color: #8fb6dd;
+  letter-spacing: 1px;
+}
+
+.dept-ai-statement {
+  margin: 18px 0 4px;
+  padding: 14px 16px;
+  border-left: 4px solid #5fe6ff;
+  background: rgba(63, 140, 255, 0.14);
+  color: #e7f7ff;
+}
+
+.dept-ai-statement p {
+  margin: 0 0 10px;
+  font-family: var(--p16);
+  font-size: 16px;
+  line-height: 28px;
+  font-weight: 700;
+  font-style: italic;
+  color: #e7f7ff;
+  text-shadow: 0.4px 0 rgba(231, 247, 255, 0.5);
+}
+
+.dept-ai-statement p:last-of-type {
+  margin-bottom: 4px;
+}
+
+.dept-ai-statement cite {
+  display: block;
+  font-family: var(--f12);
+  font-size: 12px;
+  font-style: normal;
+  color: #8fb6dd;
+}

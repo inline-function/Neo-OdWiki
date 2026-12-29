@@ -8,7 +8,11 @@ export function Mail() {
   const os = useOsState()
   const progress = useProgress()
   const locale = progress.locale
-  const mails = getMails(progress.mailStatus !== 'idle', progress.deepMailStatus !== 'locked')
+  const mails = getMails(
+    progress.mailStatus !== 'idle',
+    progress.deepMailStatus !== 'locked',
+    progress.d04.step === 'stopped',
+  )
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const selected = mails.find((mail) => mail.id === selectedId) ?? null
   const unread = mails.filter((mail) => !os.readMail.includes(mail.id)).length

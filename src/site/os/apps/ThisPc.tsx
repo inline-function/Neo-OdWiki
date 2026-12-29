@@ -1,8 +1,16 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+import { asset } from '../../asset'
 import { t } from '../../i18n'
 import { useProgress } from '../../store'
 import { FsGlyph } from '../icons'
-import { findNodeTrail, getFsRoots, pick, type FsKind, type FsNode } from '../osData'
+import {
+  findNodeTrail,
+  getFsRoots,
+  pick,
+  type FsKind,
+  type FsNode,
+  type OsAppId,
+} from '../osData'
 
 function kindLabel(kind: FsKind): string {
   switch (kind) {
@@ -14,27 +22,72 @@ function kindLabel(kind: FsKind): string {
       return t('图片')
     case 'locked':
       return t('受保护')
+    case 'app':
+      return t('应用程序')
+    case 'shortcut':
+      return t('快捷方式')
     default:
       return t('文本')
   }
 }
 
-export function ThisPc() {
-  const locale = useProgress().locale
-  const [path, setPath] = useState<string[]>([])
-  const roots = useMemo(() => getFsRoots(), [])
+function parsePath(value?: string): string[] {
+  return value ? value.split('/').filter(Boolean) : []
+}
+
+export function ThisPc({
+  initialPath,
+  pathTick,
+  onOpenApp,
+}: {
+  initialPath?: string
+  pathTick?: number
+  onOpenApp?: (id: OsAppId) => void
+}) {
+  const progress = useProgress()
+  const locale = progress.locale
+  const [path, setPath] = useState<string[]>(() => parsePath(initialPath))
+  const [selectedId, setSelectedId] = useState<string | null>(null)
+  const roots = useMemo(
+    () => getFsRoots(progress.readEntries, progress.ideInstalled, progress.locale),
+    [progress.readEntries, progress.ideInstalled, progress.locale],
+  )
   const trail = useMemo(() => findNodeTrail(roots, path), [roots, path])
   const current = trail && trail.length > 0 ? trail[trail.length - 1] : null
   const items = current ? current.children ?? [] : roots
+  const selected = useMemo(
+    () => items.find((node) => node.id === selectedId) ?? null,
+    [items, selectedId],
+  )
+
+  useEffect(() => {
+    if (initialPath === undefined) return
+    setPath(parsePath(initialPath))
+    setSelectedId(null)
+  }, [initialPath, pathTick])
 
   const goTo = (nextPath: string[]) => {
     setPath(nextPath)
+    setSelectedId(null)
+  }
+
+  const openNode = (node: FsNode) => {
+    if (node.kind === 'shortcut' && node.target) {
+      if (node.target.type === 'app') onOpenApp?.(node.target.appId)
+      else goTo([...node.target.path])
+      return
+    }
+    if (node.kind === 'app' && node.appId) {
+      onOpenApp?.(node.appId)
+    }
   }
 
   const activate = (node: FsNode) => {
     if (node.kind === 'drive' || node.kind === 'folder') {
       goTo([...path, node.id])
+      return
     }
+    setSelectedId(node.id)
   }
 
   return (
@@ -102,8 +155,11 @@ export function ThisPc() {
                 <button
                   key={node.id}
                   type="button"
-                  className="os-fs-row"
+                  className={`os-fs-row${selectedId === node.id ? ' selected' : ''}`}
                   onClick={() => activate(node)}
+                  onDoubleClick={() => {
+                    if (node.kind !== 'drive' && node.kind !== 'folder') openNode(node)
+                  }}
                   title={pick(node.name, locale)}
                 >
                   <FsGlyph kind={node.kind} />
@@ -116,9 +172,43 @@ export function ThisPc() {
         </div>
 
         <aside className="os-fs-preview" aria-live="polite">
-          <div className="os-empty">
-            <p>{t('选择项目以预览')}</p>
-          </div>
+          {selected ? (
+            <>
+              <h3>
+                <FsGlyph kind={selected.kind} />
+                {pick(selected.name, locale)}
+              </h3>
+              {selected.meta && <div className="os-preview-meta">{pick(selected.meta, locale)}</div>}
+              {selected.kind === 'image' && selected.src && (
+                <img
+                  className="os-preview-img"
+                  src={asset(selected.src)}
+                  alt={selected.alt ? pick(selected.alt, locale) : ''}
+                />
+              )}
+              {selected.kind === 'text' && selected.content && (
+                <pre className="os-preview-text">{pick(selected.content, locale)}</pre>
+              )}
+              {(selected.kind === 'app' || selected.kind === 'shortcut') && (
+                <>
+                  {selected.content && (
+                    <p className="os-preview-text">{pick(selected.content, locale)}</p>
+                  )}
+                  <button
+                    type="button"
+                    className="os-btn os-btn-sm"
+                    onClick={() => openNode(selected)}
+                  >
+                    {t('打开')}
+                  </button>
+                </>
+              )}
+            </>
+          ) : (
+            <div className="os-empty">
+              <p>{t('选择项目以预览')}</p>
+            </div>
+          )}
         </aside>
       </div>
 

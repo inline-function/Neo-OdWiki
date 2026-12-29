@@ -19,7 +19,16 @@ export function InvestigationNote({ onOpenApp }: { onOpenApp: (id: OsAppId) => v
       </div>
       {gamma ? (
         <>
-          <p>{t('Gamma 权限已获取。现在可以回档案站看那些之前看不到的文章了。')}</p>
+          <p>{t('Gamma 权限已获取。现在可以回档案站看 Gamma 级文章了。')}</p>
+          <p>
+            {t('还有一件事：部门名录里有 D-01、D-02、D-03、D-05……唯独没有 D-04。D-04 为什么不见了？')}
+          </p>
+          <p className="investigation-clue">
+            {t('旧告示：编号 D-04 已停用。停用事由：[已封存]。')}
+          </p>
+          <p className="investigation-clue">
+            {t('部门页地址是 #/department/D-01 这种格式，也许只能自己写进去。')}
+          </p>
           <a className="btn btn-ink investigation-btn" href="#/home">
             {t('返回档案站')}
           </a>

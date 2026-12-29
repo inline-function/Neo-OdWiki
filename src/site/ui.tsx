@@ -1,6 +1,4 @@
 import type { ReactNode } from 'react'
-import type { Medium } from './content'
-import { mediumLabel } from './i18n'
 
 export function IconSearch({ size = 14 }: { size?: number }) {
   return (
@@ -44,15 +42,6 @@ export function IconRefresh({ size = 13 }: { size?: number }) {
       <path d="M13 8 a5 5 0 1 1 -1.6 -3.7" strokeLinecap="square" />
       <path d="M13 2.5 V5.2 H10.3" strokeLinecap="square" />
     </svg>
-  )
-}
-
-export function MediumBadge({ medium }: { medium: Medium }) {
-  return (
-    <span className="badge" data-medium={medium}>
-      <i aria-hidden="true" />
-      {mediumLabel(medium)}
-    </span>
   )
 }
 

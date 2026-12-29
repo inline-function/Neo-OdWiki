@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="260" viewBox="0 0 400 260" fill="none">
+  <g stroke="#1b4a7d" stroke-width="1.4" stroke-linecap="square">
+    <path d="M0 40 H400"/>
+    <path d="M0 220 H400"/>
+    <path d="M40 0 V260"/>
+    <path d="M340 0 V260"/>
+    <path d="M40 76 H72 V172 H94"/>
+    <path d="M40 188 H64 V104 H126 V140"/>
+    <path d="M126 206 V220"/>
+    <path d="M152 206 V220"/>
+    <path d="M40 112 H68 V68 H116 V40"/>
+    <path d="M220 40 V74 H246 V100 H248"/>
+    <path d="M306 100 H340"/>
+    <path d="M282 78 V40"/>
+    <path d="M268 132 V164 H234 V220"/>
+    <path d="M296 132 V152 H320 V176"/>
+    <path d="M306 112 H326 V150 H340"/>
+    <path d="M180 40 V64 H212 V96"/>
+    <path d="M340 64 H372 V96"/>
+    <path d="M340 176 H368 V196 H396"/>
+    <path d="M40 244 H84"/>
+    <path d="M58 0 V24 H84 V40"/>
+    <path d="M0 140 H24 V112 H40"/>
+  </g>
+
+  <g stroke="#296db5" stroke-width="1.4" stroke-linecap="square">
+    <path d="M164 172 H190 V144 H220 V112 H248"/>
+    <path d="M152 140 V116 H196 V84"/>
+    <path d="M104 160 H88"/>
+    <path d="M104 184 H90"/>
+    <path d="M164 160 H182"/>
+    <path d="M164 184 H180"/>
+    <path d="M296 132 V142 H310"/>
+  </g>
+
+  <!-- 芯片 A -->
+  <rect x="104" y="150" width="60" height="44" fill="#081b34" stroke="#2d6fb8" stroke-width="1.4"/>
+  <rect x="114" y="160" width="40" height="24" fill="#0b2648" stroke="#235a99" stroke-width="1"/>
+  <g stroke="#2d6fb8" stroke-width="1.2">
+    <path d="M114 150 V140 M126 150 V140 M138 150 V140 M152 150 V140"/>
+    <path d="M114 194 V206 M126 194 V206 M138 194 V206 M152 194 V206"/>
+    <path d="M104 160 H94 M104 172 H94 M104 184 H94"/>
+    <path d="M164 160 H174 M164 172 H174 M164 184 H174"/>
+  </g>
+
+  <!-- 芯片 B -->
+  <rect x="258" y="88" width="48" height="34" fill="#081b34" stroke="#2d6fb8" stroke-width="1.4"/>
+  <rect x="266" y="96" width="32" height="18" fill="#0b2648" stroke="#235a99" stroke-width="1"/>
+  <g stroke="#2d6fb8" stroke-width="1.2">
+    <path d="M268 88 V78 M282 88 V78 M296 88 V78"/>
+    <path d="M268 122 V132 M282 122 V132 M296 122 V132"/>
+    <path d="M258 100 H248 M258 112 H248"/>
+    <path d="M306 100 H316 M306 112 H316"/>
+  </g>
+
+  <!-- 焊盘 / 过孔 -->
+  <g stroke="#3f8cff" stroke-width="1.3" fill="#071426">
+    <circle cx="72" cy="172" r="4"/>
+    <circle cx="64" cy="188" r="4"/>
+    <circle cx="126" cy="140" r="4"/>
+    <circle cx="152" cy="140" r="4"/>
+    <circle cx="126" cy="220" r="4"/>
+    <circle cx="152" cy="220" r="4"/>
+    <circle cx="68" cy="68" r="4"/>
+    <circle cx="116" cy="40" r="4"/>
+    <circle cx="220" cy="40" r="4"/>
+    <circle cx="246" cy="100" r="4"/>
+    <circle cx="340" cy="100" r="4"/>
+    <circle cx="282" cy="40" r="4"/>
+    <circle cx="268" cy="132" r="4"/>
+    <circle cx="296" cy="132" r="4"/>
+    <circle cx="326" cy="150" r="4"/>
+    <circle cx="180" cy="40" r="4"/>
+    <circle cx="212" cy="96" r="4"/>
+    <circle cx="372" cy="96" r="4"/>
+    <circle cx="368" cy="196" r="4"/>
+    <circle cx="396" cy="196" r="4"/>
+    <circle cx="84" cy="244" r="4"/>
+    <circle cx="190" cy="220" r="4"/>
+    <circle cx="234" cy="220" r="4"/>
+    <circle cx="190" cy="144" r="4"/>
+    <circle cx="220" cy="112" r="4"/>
+    <circle cx="196" cy="84" r="4"/>
+    <circle cx="320" cy="176" r="4"/>
+    <circle cx="58" cy="24" r="4"/>
+    <circle cx="84" cy="40" r="4"/>
+    <circle cx="24" cy="112" r="4"/>
+    <circle cx="88" cy="160" r="3"/>
+    <circle cx="90" cy="184" r="3"/>
+    <circle cx="182" cy="160" r="3"/>
+    <circle cx="180" cy="184" r="3"/>
+    <circle cx="310" cy="142" r="3"/>
+  </g>
+  <g fill="#5fe6ff" opacity=".6">
+    <circle cx="220" cy="40" r="1.5"/>
+    <circle cx="340" cy="100" r="1.5"/>
+    <circle cx="190" cy="220" r="1.5"/>
+    <circle cx="212" cy="96" r="1.5"/>
+    <circle cx="372" cy="96" r="1.5"/>
+    <circle cx="58" cy="24" r="1.5"/>
+  </g>
+
+  <!-- 贴片元件 -->
+  <g fill="#1f5a9c" opacity=".85">
+    <rect x="128" y="84" width="8" height="4"/>
+    <rect x="140" y="84" width="8" height="4"/>
+    <rect x="128" y="92" width="8" height="4"/>
+    <rect x="140" y="92" width="8" height="4"/>
+    <rect x="352" y="124" width="4" height="8"/>
+    <rect x="360" y="124" width="4" height="8"/>
+    <rect x="352" y="136" width="4" height="8"/>
+    <rect x="360" y="136" width="4" height="8"/>
+    <rect x="208" y="168" width="8" height="4"/>
+    <rect x="220" y="168" width="8" height="4"/>
+    <rect x="208" y="176" width="8" height="4"/>
+    <rect x="220" y="176" width="8" height="4"/>
+    <rect x="8" y="82" width="8" height="4"/>
+    <rect x="20" y="82" width="8" height="4"/>
+    <rect x="8" y="90" width="8" height="4"/>
+    <rect x="20" y="90" width="8" height="4"/>
+  </g>
+
+  <g fill="#1b4a7d">
+    <circle cx="20" cy="20" r="1"/>
+    <circle cx="110" cy="20" r="1"/>
+    <circle cx="190" cy="20" r="1"/>
+    <circle cx="260" cy="20" r="1"/>
+    <circle cx="380" cy="20" r="1"/>
+    <circle cx="20" cy="120" r="1"/>
+    <circle cx="190" cy="120" r="1"/>
+    <circle cx="380" cy="124" r="1"/>
+    <circle cx="20" cy="238" r="1"/>
+    <circle cx="110" cy="244" r="1"/>
+    <circle cx="360" cy="244" r="1"/>
+    <circle cx="382" cy="244" r="1"/>
+  </g>
+</svg>

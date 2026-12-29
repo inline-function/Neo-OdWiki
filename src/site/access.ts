@@ -28,19 +28,19 @@ export function shouldHideFromListing(required: AccessLevel | undefined, current
   return ACCESS_LEVELS.indexOf(required) >= ACCESS_LEVELS.indexOf('Gamma') && !canAccess(required, current)
 }
 
-// 页面等级划定（2026-12-29）：
-// - 学科引论与 E-15 od / E-16 指路人：Alpha
-// - 文章、主观效应、药品：Beta
-// - 单条显式 access 优先于分类默认（如 Gamma 文章）
-// - 术语 E-01 / E-06 / E-07 / E-08、全部碎片与人物：废弃不划级
+// 词条等级：学科引论 Alpha；文章、主观效应、药品 Beta；单条显式 access 优先。
 export function entryAccessLevel(entry: { id: string; category: string; access?: AccessLevel }): AccessLevel | undefined {
   if (entry.access) return entry.access
-  if (entry.category === '学科引论' || entry.id === 'e-od' || entry.id === 'e-zhiluren') return 'Alpha'
+  if (entry.category === '学科引论') return 'Alpha'
   if (entry.category === '文章' || entry.category === '主观效应' || entry.category === '药品') return 'Beta'
   return undefined
 }
 
 export const DEPARTMENT_ACCESS: AccessLevel = 'Beta'
+
+export function departmentAccessLevel(id: string): AccessLevel {
+  return id === 'rationality' || id === 'd-04' ? 'Gamma' : DEPARTMENT_ACCESS
+}
 
 export const INTRO_ACCESS: AccessLevel = 'Alpha'
 

@@ -84,6 +84,7 @@ export function OsDesktop({
   const unreadMail = getMails(
     progress.mailStatus !== 'idle',
     progress.deepMailStatus !== 'locked',
+    progress.d04.step === 'stopped',
   ).filter((mail) => !os.readMail.includes(mail.id)).length
   const [fullscreen, setFullscreen] = useState(false)
   const now = useRealtimeClock()
