@@ -1,7 +1,6 @@
 import { asset } from '../asset'
 import { TRACKS, type TrackId } from './tracks'
 
-const FADE_MS = 800
 const STOP_FADE_MS = 300
 const TICK_MS = 40
 
@@ -28,6 +27,25 @@ function baseVolume(track: TrackId): number {
 
 function setVol(audio: HTMLAudioElement, v: number) {
   audio.volume = Math.max(0, Math.min(1, v))
+}
+
+let lifecycleBound = false
+function bindLifecycle() {
+  if (lifecycleBound || typeof window === 'undefined') return
+  lifecycleBound = true
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      for (const a of Array.from(live)) a.pause()
+    } else if (enabled && currentAudio && currentAudio.paused) {
+      attemptPlay(currentAudio)
+    }
+  })
+  window.addEventListener('pagehide', () => {
+    for (const a of Array.from(live)) a.pause()
+  })
+  window.addEventListener('pageshow', () => {
+    if (enabled && currentAudio && currentAudio.paused) attemptPlay(currentAudio)
+  })
 }
 
 function bindUnlock() {
@@ -81,44 +99,20 @@ function startTrack(track: TrackId, owner: number) {
 
   clearFade()
   gen += 1
-  const token = gen
-  const prev = currentAudio
-  const prevVol = prev ? prev.volume : 0
+  // 切歌直接停掉旧曲，不做交叉淡入淡出，避免两首音乐同时响
   for (const a of Array.from(live)) {
-    if (a !== prev) {
-      a.pause()
-      live.delete(a)
-    }
+    a.pause()
+    live.delete(a)
   }
   const next = new Audio(asset(def.src))
   next.loop = true
   next.preload = 'auto'
-  next.volume = 0
+  next.volume = baseVolume(track)
   live.add(next)
   currentAudio = next
   currentTrack = track
   activeOwner = owner
   attemptPlay(next)
-
-  const steps = Math.max(1, Math.round(FADE_MS / TICK_MS))
-  let step = 0
-  fadeTimer = window.setInterval(() => {
-    if (token !== gen) {
-      clearFade()
-      return
-    }
-    step += 1
-    const p = Math.min(1, step / steps)
-    if (prev) setVol(prev, prevVol * (1 - p))
-    setVol(next, baseVolume(track) * p)
-    if (p >= 1) {
-      clearFade()
-      if (prev) {
-        prev.pause()
-        live.delete(prev)
-      }
-    }
-  }, TICK_MS)
 }
 
 function fadeOutCurrent(ms = STOP_FADE_MS) {
@@ -180,3 +174,5 @@ export function stopBgm(owner: number) {
     fadeOutCurrent()
   }
 }
+
+bindLifecycle()

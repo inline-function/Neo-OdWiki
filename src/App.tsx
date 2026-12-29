@@ -94,7 +94,7 @@ export default function App() {
   const osRoute = route.name === 'os'
   const siteRoute = route.name !== 'play' && route.name !== 'scene' && !osRoute
   const bgmTrack = siteRoute ? WIKI_TRACK : osRoute && osState.music ? OS_TRACK : null
-  const bgmEnabled = siteRoute ? progress.storyMusic : osRoute ? osState.music : false
+  const bgmEnabled = osRoute ? osState.music : progress.storyMusic
   useBgm(bgmTrack, bgmEnabled)
 
   // 同步模块级语言状态，保证子组件渲染时 t() 与内容集合已是当前语言
