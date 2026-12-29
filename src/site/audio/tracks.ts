@@ -35,6 +35,7 @@ export const TRACKS: Record<TrackId, TrackDef> = {
   '0x16c': { src: '/media/audio/bgm/0x16c.mp3' },
   amantadine: { src: '/media/audio/bgm/amantadine.mp3' },
   aminophylline: { src: '/media/audio/bgm/aminophylline.mp3' },
+  // 当前伪桌面 BGM
   caffeine: { src: '/media/audio/bgm/caffeine.mp3' },
   codeine: { src: '/media/audio/bgm/codeine.mp3' },
   'dmh-emotion': { src: '/media/audio/bgm/dmh-emotion.mp3' },
@@ -47,6 +48,8 @@ export const TRACKS: Record<TrackId, TrackDef> = {
   eszolam: { src: '/media/audio/bgm/eszolam.mp3' },
   etizolam: { src: '/media/audio/bgm/etizolam.mp3' },
   'may-be-theanine': { src: '/media/audio/bgm/may-be-theanine.mp3' },
+  // 曾用作伪桌面 BGM，作者反馈后换曲
+  meimei: { src: '/media/audio/bgm/meimei.mp3' },
   pregabalin: { src: '/media/audio/bgm/pregabalin.mp3' },
   tears: { src: '/media/audio/bgm/tears.mp3' },
   'death-of-amantadine': { src: '/media/audio/bgm/death-of-amantadine.mp3' },
@@ -57,7 +60,6 @@ export const TRACKS: Record<TrackId, TrackDef> = {
   crucible: { src: '/media/audio/bgm/crucible.mp3' },
   insomnia: { src: '/media/audio/bgm/insomnia.mp3' },
   nervous: { src: '/media/audio/bgm/nervous.mp3' },
-  meimei: { src: '/media/audio/bgm/meimei.mp3' },
   shafen: { src: '/media/audio/bgm/shafen.mp3' },
 }
 
@@ -65,7 +67,7 @@ export const CORE_TRACKS: TrackId[] = ['dxm-rearr', '0x16c', 'may-be-theanine', 
 
 export const WIKI_TRACK: TrackId = 'dxm-rearr'
 
-export const OS_TRACK: TrackId = 'meimei'
+export const OS_TRACK: TrackId = 'caffeine'
 
 export const CHAPTER_TRACK: Record<string, TrackId> = {
   higan: '0x16c',
