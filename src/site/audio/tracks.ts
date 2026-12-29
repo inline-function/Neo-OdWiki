@@ -42,6 +42,7 @@ export const TRACKS: Record<TrackId, TrackDef> = {
   'dxm-hbr': { src: '/media/audio/bgm/dxm-hbr.mp3' },
   'dxm-rearr': { src: '/media/audio/bgm/dxm-rearr.mp3' },
   dxm: { src: '/media/audio/bgm/dxm.mp3' },
+  // 听感偏结束曲：标记为结束曲候选，不再用作伪桌面 BGM
   dimenhydrinate: { src: '/media/audio/bgm/dimenhydrinate.mp3' },
   eszolam: { src: '/media/audio/bgm/eszolam.mp3' },
   etizolam: { src: '/media/audio/bgm/etizolam.mp3' },
@@ -64,7 +65,7 @@ export const CORE_TRACKS: TrackId[] = ['dxm-rearr', '0x16c', 'may-be-theanine', 
 
 export const WIKI_TRACK: TrackId = 'dxm-rearr'
 
-export const OS_TRACK: TrackId = 'dimenhydrinate'
+export const OS_TRACK: TrackId = 'meimei'
 
 export const CHAPTER_TRACK: Record<string, TrackId> = {
   higan: '0x16c',
