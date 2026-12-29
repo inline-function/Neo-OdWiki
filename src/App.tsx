@@ -139,6 +139,13 @@ export default function App() {
   }, [siteRoute])
 
   useEffect(() => {
+    const hash = window.location.hash
+    if (!hash || hash === '#' || hash === '#/') {
+      window.history.replaceState(null, '', '#/os')
+    }
+  }, [])
+
+  useEffect(() => {
     document.title = titleFor(route, progress.locale)
   }, [route, progress.locale])
 

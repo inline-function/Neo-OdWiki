@@ -63,7 +63,7 @@ export function buildPageSearchIndex(): PageSearchHit[] {
       labels.page,
       t('主页'),
       `OverdoseWiki · ${t('档案站')}`,
-      '/',
+      '/home',
       [
         t('主页'),
         t('简介'),

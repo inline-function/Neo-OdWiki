@@ -61,7 +61,7 @@ export function CastPreview() {
       <div className="play-stage play-stage-cast">
         <header className="play-hud">
           <div className="play-hud-inner">
-            <a className="play-back" href="#/">
+            <a className="play-back" href="#/home">
               ← {t('返回档案')}
             </a>
             <div className="play-hud-center">
@@ -154,7 +154,7 @@ export function CastPreview() {
               {t('选择角色查看立绘')}
             </span>
             <div className="play-controls-btns">
-              <a className="play-btn play-btn-backlog" href="#/">
+              <a className="play-btn play-btn-backlog" href="#/home">
                 {t('返回档案')}
               </a>
             </div>

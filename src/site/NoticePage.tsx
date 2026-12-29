@@ -226,7 +226,7 @@ export function NoticePage({ id }: { id?: string }) {
   return (
     <div className="reader notice-reader" data-kind={key}>
       <nav className="reader-crumb" aria-label={t('面包屑')}>
-        <a href="#/">{t('主页')}</a>
+        <a href="#/home">{t('主页')}</a>
         <span>/</span>
         <span>{t('站点公告')}</span>
         <span>/</span>

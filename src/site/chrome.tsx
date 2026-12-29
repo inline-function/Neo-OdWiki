@@ -97,7 +97,7 @@ export function SiteHeader({ onSearch }: { onSearch: () => void }) {
   return (
     <header className="site-header">
       <div className="header-inner">
-        <a className="brand" href="#/" aria-label={t('OverdoseWiki 首页')}>
+        <a className="brand" href="#/home" aria-label={t('OverdoseWiki 首页')}>
           <span className="brand-icon">
             <img
               src={asset('/favicon-72.png')}
@@ -173,7 +173,7 @@ export function Sidebar({ route }: { route: Route }) {
         <h2 className="side-title">{t('站点导航')}</h2>
         <ul className="side-list">
           <li>
-            <a className={route.name === 'home' ? 'side-link active' : 'side-link'} href="#/">
+            <a className={route.name === 'home' ? 'side-link active' : 'side-link'} href="#/home">
               {t('主页')}
             </a>
           </li>

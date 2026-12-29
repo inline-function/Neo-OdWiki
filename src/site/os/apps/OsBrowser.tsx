@@ -66,7 +66,7 @@ export function OsBrowser() {
 
     // ODW 的网页链接是 neo-od.wiki；进入真正的档案站窗口
     if (url === ODW_URL || url === `www.${ODW_URL}` || url === 'odw.local') {
-      window.location.hash = '/'
+      window.location.hash = '/home'
       return
     }
     if (url.startsWith(`${ODW_URL}/`) || url.startsWith(`www.${ODW_URL}/`)) {

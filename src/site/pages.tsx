@@ -644,7 +644,7 @@ export function FragmentReader({ id }: { id?: string }) {
           </div>
         )}
         <nav className="reader-crumb" aria-label={t('面包屑')}>
-          <a href="#/">OverdoseWiki</a>
+          <a href="#/home">OverdoseWiki</a>
           <span>/</span>
           <a href="#/fragments">{t('碎片')}</a>
           <span>/</span>
@@ -1275,7 +1275,7 @@ export function NotFound({ title }: { title?: string }) {
       <span className="eyebrow">{t('404 · 空白页')}</span>
       <h1 className="page-title">{title ?? t('这页档案不存在')}</h1>
       <p className="page-desc">{t('也许它被撕掉了，或者本来就没在这条线上。')}</p>
-      <a className="btn btn-primary" href="#/">
+      <a className="btn btn-primary" href="#/home">
         {t('回到首页 →')}
       </a>
     </div>

@@ -48,9 +48,12 @@ export function parseRoute(hash: string): Route {
         return p
       }
     })
-  if (parts.length === 0) return { name: 'home', path: withQ('/'), query }
+  // 默认入口是伪桌面，档案站首页使用 /home
+  if (parts.length === 0) return { name: 'os', path: withQ('/os'), query }
   const [a, b] = parts
   switch (a) {
+    case 'home':
+      return { name: 'home', path: withQ('/home'), query }
     case 'fragments':
       return { name: 'fragments', path: withQ('/fragments'), query }
     case 'fragment':
@@ -107,7 +110,7 @@ export function useRoute(): Route {
   const hash = useSyncExternalStore(
     subscribe,
     () => window.location.hash,
-    () => '#/',
+    () => '#/os',
   )
   return useMemo(() => parseRoute(hash), [hash])
 }

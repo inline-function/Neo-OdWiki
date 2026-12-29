@@ -20,7 +20,7 @@ export function InvestigationNote({ onOpenApp }: { onOpenApp: (id: OsAppId) => v
       {gamma ? (
         <>
           <p>{t('Gamma 权限已获取。现在可以回档案站看那些之前看不到的文章了。')}</p>
-          <a className="btn btn-ink investigation-btn" href="#/">
+          <a className="btn btn-ink investigation-btn" href="#/home">
             {t('返回档案站')}
           </a>
         </>

@@ -496,7 +496,7 @@ function StoryPlayer({ chapterId = 'higan' }: { chapterId?: string }) {
         <div className="play-unavailable">
           <header className="play-hud">
             <div className="play-hud-inner">
-              <a className="play-back" href="#/">
+              <a className="play-back" href="#/home">
                 ← {t('返回档案')}
               </a>
               <div className="play-hud-center">
@@ -515,7 +515,7 @@ function StoryPlayer({ chapterId = 'higan' }: { chapterId?: string }) {
                 <a className="btn btn-enter" href="#/play">
                   {t('返回标题')}
                 </a>
-                <a className="btn btn-ghost" href="#/">
+                <a className="btn btn-ghost" href="#/home">
                   {t('返回档案')}
                 </a>
               </div>
@@ -651,7 +651,7 @@ function StoryPlayer({ chapterId = 'higan' }: { chapterId?: string }) {
   const renderHud = () => (
     <header className="play-hud">
       <div className="play-hud-inner">
-        <a className="play-back" href="#/">
+        <a className="play-back" href="#/home">
           ← {t('返回档案')}
         </a>
         <div className="play-hud-center">
@@ -836,7 +836,7 @@ function StoryPlayer({ chapterId = 'higan' }: { chapterId?: string }) {
                     ▶
                   </span>
                 </button>
-                <a className="play-cover-back" href="#/">
+                <a className="play-cover-back" href="#/home">
                   {t('返回档案')}
                 </a>
               </div>
@@ -880,7 +880,7 @@ function StoryPlayer({ chapterId = 'higan' }: { chapterId?: string }) {
                     {t('重看本章')}
                   </button>
                 )}
-                <a className="btn btn-ghost" href="#/">
+                <a className="btn btn-ghost" href="#/home">
                   {t('返回档案')}
                 </a>
               </div>
@@ -1075,7 +1075,7 @@ function StoryPlayer({ chapterId = 'higan' }: { chapterId?: string }) {
                 <a className="btn btn-ghost btn-block" href="#/settings">
                   {t('站点设置')}
                 </a>
-                <a className="btn btn-ghost btn-block" href="#/">
+                <a className="btn btn-ghost btn-block" href="#/home">
                   {t('返回档案')}
                 </a>
               </div>

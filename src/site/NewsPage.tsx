@@ -166,7 +166,7 @@ export function NewsPage({ id }: { id?: string }) {
     <div className="reader">
       <div className="reader-head">
         <nav className="reader-crumb" aria-label={t('面包屑')}>
-          <a href="#/">{t('主页')}</a>
+          <a href="#/home">{t('主页')}</a>
           <span>/</span>
           <span>{t('高原新闻')}</span>
           <span>/</span>

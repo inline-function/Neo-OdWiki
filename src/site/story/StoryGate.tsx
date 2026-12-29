@@ -46,7 +46,7 @@ export function StoryGate() {
       <div className="story-gate">
         <header className="play-hud">
           <div className="play-hud-inner">
-            <a className="play-back" href="#/">
+            <a className="play-back" href="#/home">
               ← {t('返回档案')}
             </a>
             <div className="play-hud-center">
@@ -111,7 +111,7 @@ export function StoryGate() {
                       ▶
                     </span>
                   </button>
-                  <a className="play-cover-back" href="#/">
+                  <a className="play-cover-back" href="#/home">
                     {t('返回档案')}
                   </a>
                 </div>

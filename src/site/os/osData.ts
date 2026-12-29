@@ -64,7 +64,7 @@ export const ACCOUNT_MAIL: MailMessage = {
     '我这边刚好有个闲置的居民账户，你拿去看看，应该能进高原的档案。\n\n账号：resident_0417\n通行码：0417\n\n别外传。',
     'I happen to have a spare resident account. Try it—it should get you into the Plateau archive.\n\nUsername: resident_0417\nPasscode: 0417\n\nKeep it to yourself.',
   ),
-  link: { label: 'neo-od.wiki', href: '#/' },
+  link: { label: 'neo-od.wiki', href: '#/home' },
 }
 
 export const DEEP_MAIL: MailMessage = {
@@ -90,7 +90,7 @@ export const MAILS: MailMessage[] = [
       '翻旧收藏找到一个旧站：\n\n看起来很久没更新了，不确定还能不能打开。\n你做资料用的话可以看看，别到处转。',
       "Found an old site while digging through my old bookmarks:\n\nLooks like it hasn't been updated in a long time. Not sure if it still opens.\nUseful for your research if you want to take a look — don't pass it around.",
     ),
-    link: { label: 'neo-od.wiki', href: '#/' },
+    link: { label: 'neo-od.wiki', href: '#/home' },
   },
 ]
 
