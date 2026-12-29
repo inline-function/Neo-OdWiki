@@ -33,7 +33,10 @@ for (const path of [
   'fonts/fusion-pixel-12px-proportional-sc-latin-400-normal.woff2',
   'fonts/Pixel-OFL.txt',
   'models/characters/spring-wind.glb',
-  'audio/bgm.mp3',
+  'audio/battle-1.mp3',
+  'audio/battle-2.mp3',
+  'audio/battle-3.mp3',
+  'audio/battle-4.mp3',
 ]) {
   await cp(join(root, 'public', path), join(outDir, path))
 }
