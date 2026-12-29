@@ -167,6 +167,21 @@ export function OsDesktop({
               ))}
               <button
                 type="button"
+                className={`os-start-app os-start-music${music ? ' playing' : ''}`}
+                role="menuitem"
+                aria-pressed={music}
+                onClick={() => {
+                  onToggleMusic()
+                  onCloseStart()
+                }}
+              >
+                <span className="os-music-note" aria-hidden="true">
+                  ♪
+                </span>
+                <span>{music ? t('关闭音乐') : t('播放音乐')}</span>
+              </button>
+              <button
+                type="button"
                 className="os-start-app"
                 role="menuitem"
                 onClick={() => void toggleFullscreen()}
@@ -203,20 +218,6 @@ export function OsDesktop({
             ▦
           </span>
           <span className="os-start-label">{t('开始')}</span>
-        </button>
-
-        <button
-          type="button"
-          className={`os-music-btn${music ? ' playing' : ''}`}
-          onClick={onToggleMusic}
-          aria-pressed={music}
-          aria-label={music ? t('关闭桌面音乐') : t('播放桌面音乐')}
-          title={music ? t('关闭桌面音乐') : t('播放桌面音乐')}
-        >
-          <span className="os-music-note" aria-hidden="true">
-            ♪
-          </span>
-          <span className="os-start-label">{t('音乐')}</span>
         </button>
 
         <div className="os-task-list">

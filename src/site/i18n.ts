@@ -374,6 +374,8 @@ export const EN_UI: Record<string, string> = {
   音乐: 'Music',
   播放桌面音乐: 'Play desktop music',
   关闭桌面音乐: 'Stop desktop music',
+  播放音乐: 'Play music',
+  关闭音乐: 'Stop music',
   自动: 'Auto',
   快进: 'Skip',
   下一章: 'Next chapter',

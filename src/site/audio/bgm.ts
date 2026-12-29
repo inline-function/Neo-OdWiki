@@ -1,6 +1,7 @@
 import { asset } from '../asset'
 import { TRACKS, type TrackId } from './tracks'
 
+const FADE_MS = 800
 const STOP_FADE_MS = 300
 const TICK_MS = 40
 
@@ -99,20 +100,44 @@ function startTrack(track: TrackId, owner: number) {
 
   clearFade()
   gen += 1
-  // 切歌直接停掉旧曲，不做交叉淡入淡出，避免两首音乐同时响
+  const token = gen
+  const prev = currentAudio
+  const prevVol = prev ? prev.volume : 0
   for (const a of Array.from(live)) {
-    a.pause()
-    live.delete(a)
+    if (a !== prev) {
+      a.pause()
+      live.delete(a)
+    }
   }
   const next = new Audio(asset(def.src))
   next.loop = true
   next.preload = 'auto'
-  next.volume = baseVolume(track)
+  next.volume = 0
   live.add(next)
   currentAudio = next
   currentTrack = track
   activeOwner = owner
   attemptPlay(next)
+
+  const steps = Math.max(1, Math.round(FADE_MS / TICK_MS))
+  let step = 0
+  fadeTimer = window.setInterval(() => {
+    if (token !== gen) {
+      clearFade()
+      return
+    }
+    step += 1
+    const p = Math.min(1, step / steps)
+    if (prev) setVol(prev, prevVol * (1 - p))
+    setVol(next, baseVolume(track) * p)
+    if (p >= 1) {
+      clearFade()
+      if (prev) {
+        prev.pause()
+        live.delete(prev)
+      }
+    }
+  }, TICK_MS)
 }
 
 function fadeOutCurrent(ms = STOP_FADE_MS) {
