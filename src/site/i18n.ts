@@ -372,6 +372,8 @@ export const EN_UI: Record<string, string> = {
     'Re-reading clears all current progress and starts again from the first line of the prologue.',
   '从序章开始，一句一句往下读。': 'Start from the prologue, one line at a time.',
   音乐: 'Music',
+  播放桌面音乐: 'Play desktop music',
+  关闭桌面音乐: 'Stop desktop music',
   自动: 'Auto',
   快进: 'Skip',
   下一章: 'Next chapter',

@@ -33,8 +33,9 @@ import { PlayRoute } from './site/story/PlayRoute'
 import { OsRoute } from './site/os/OsRoute'
 import { clearOdwWindow, minimizeOdwWindow } from './site/os/odwWindow'
 import { useBgm } from './site/audio/useBgm'
-import { WIKI_TRACK } from './site/audio/tracks'
+import { OS_TRACK, WIKI_TRACK } from './site/audio/tracks'
 import { useProgress } from './site/store'
+import { useOsState } from './site/os/osStore'
 
 function titleFor(route: Route, locale: Locale): string {
   switch (route.name) {
@@ -89,8 +90,12 @@ export default function App() {
   const [searchOpen, setSearchOpen] = useState(false)
   const [loginRequest, setLoginRequest] = useState<LoginPrefill | null>(null)
   const [siteFullscreen, setSiteFullscreen] = useState(false)
-  const siteRoute = route.name !== 'play' && route.name !== 'scene' && route.name !== 'os'
-  useBgm(siteRoute ? WIKI_TRACK : null, progress.storyMusic)
+  const osState = useOsState()
+  const osRoute = route.name === 'os'
+  const siteRoute = route.name !== 'play' && route.name !== 'scene' && !osRoute
+  const bgmTrack = siteRoute ? WIKI_TRACK : osRoute && osState.music ? OS_TRACK : null
+  const bgmEnabled = siteRoute ? progress.storyMusic : osRoute ? osState.music : false
+  useBgm(bgmTrack, bgmEnabled)
 
   // 同步模块级语言状态，保证子组件渲染时 t() 与内容集合已是当前语言
   setLocale(progress.locale)

@@ -2,12 +2,14 @@ import { useSyncExternalStore } from 'react'
 
 export interface OsState {
   readMail: string[]
+  music: boolean
 }
 
 const KEY = 'odw.os.v1'
 
 const DEFAULT_STATE: OsState = {
   readMail: [],
+  music: false,
 }
 
 function stringList(value: unknown): string[] {
@@ -20,6 +22,7 @@ function load(): OsState {
     const parsed = raw ? (JSON.parse(raw) as Partial<OsState>) : {}
     return {
       readMail: stringList(parsed.readMail),
+      music: parsed.music === true,
     }
   } catch {
     return { ...DEFAULT_STATE }
@@ -66,6 +69,10 @@ export function markMailRead(id: string) {
   if (!state.readMail.includes(id)) {
     patchOs({ readMail: [...state.readMail, id] })
   }
+}
+
+export function toggleOsMusic() {
+  patchOs({ music: !state.music })
 }
 
 export function resetOs() {

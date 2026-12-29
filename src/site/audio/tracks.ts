@@ -64,6 +64,8 @@ export const CORE_TRACKS: TrackId[] = ['dxm-rearr', '0x16c', 'may-be-theanine', 
 
 export const WIKI_TRACK: TrackId = 'dxm-rearr'
 
+export const OS_TRACK: TrackId = 'may-be-theanine'
+
 export const CHAPTER_TRACK: Record<string, TrackId> = {
   higan: '0x16c',
   ayaka: 'may-be-theanine',

@@ -11,7 +11,7 @@ import { Catalyst } from './apps/Catalyst'
 import { InvestigationNote } from './InvestigationNote'
 import { OS_APPS, type OsAppId } from './osData'
 import { clearOdwWindow, getOdwReturnPath, isOdwMinimized } from './odwWindow'
-import { resetOs } from './osStore'
+import { resetOs, toggleOsMusic, useOsState } from './osStore'
 import { WindowFrame, type OsWindowState } from './WindowFrame'
 import './os.css'
 
@@ -34,6 +34,7 @@ export function OsRoute() {
   const [startOpen, setStartOpen] = useState(false)
   const [toast, setToast] = useState<{ key: number; text: string } | null>(null)
   const zCounter = useRef(10)
+  const os = useOsState()
 
   const notify = useCallback((text: string) => {
     setToast((prev) => ({ key: (prev?.key ?? 0) + 1, text }))
@@ -197,6 +198,8 @@ export function OsRoute() {
           odwMinimized={isOdwMinimized()}
           onToggleStart={() => setStartOpen((open) => !open)}
           onCloseStart={() => setStartOpen(false)}
+          music={os.music}
+          onToggleMusic={toggleOsMusic}
           onOpenApp={openApp}
           onRestoreOdw={restoreOdw}
           onReset={handleReset}

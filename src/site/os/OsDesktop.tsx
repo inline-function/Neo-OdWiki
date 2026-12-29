@@ -14,6 +14,8 @@ interface Props {
   odwMinimized: boolean
   onToggleStart: () => void
   onCloseStart: () => void
+  music: boolean
+  onToggleMusic: () => void
   onOpenApp: (id: OsAppId) => void
   onRestoreOdw: () => void
   onReset: () => void
@@ -69,6 +71,8 @@ export function OsDesktop({
   odwMinimized,
   onToggleStart,
   onCloseStart,
+  music,
+  onToggleMusic,
   onOpenApp,
   onRestoreOdw,
   onReset,
@@ -199,6 +203,20 @@ export function OsDesktop({
             ▦
           </span>
           <span className="os-start-label">{t('开始')}</span>
+        </button>
+
+        <button
+          type="button"
+          className={`os-music-btn${music ? ' playing' : ''}`}
+          onClick={onToggleMusic}
+          aria-pressed={music}
+          aria-label={music ? t('关闭桌面音乐') : t('播放桌面音乐')}
+          title={music ? t('关闭桌面音乐') : t('播放桌面音乐')}
+        >
+          <span className="os-music-note" aria-hidden="true">
+            ♪
+          </span>
+          <span className="os-start-label">{t('音乐')}</span>
         </button>
 
         <div className="os-task-list">

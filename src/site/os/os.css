@@ -189,6 +189,56 @@
   line-height: 1;
 }
 
+.os-music-btn {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 3px 10px;
+  border: 2px solid var(--ink);
+  background: var(--ink2);
+  color: var(--paper);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: inset -2px -2px 0 rgba(0, 0, 0, 0.35);
+}
+
+.os-music-btn:hover {
+  border-color: var(--line);
+  color: var(--yellow2);
+}
+
+.os-music-btn.playing {
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: inset -2px -2px 0 var(--paper2), inset 2px 2px 0 var(--paper3);
+}
+
+.os-music-btn.playing:hover {
+  background: var(--yellow2);
+  color: var(--ink);
+}
+
+.os-music-note {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  background: var(--ink);
+  color: var(--yellow2);
+  font-family: var(--f12);
+  font-size: 12px;
+  line-height: 1;
+}
+
+.os-music-btn.playing .os-music-note {
+  background: var(--ink);
+  color: var(--yellow2);
+}
+
 .os-task-list {
   flex: 1;
   min-width: 0;
