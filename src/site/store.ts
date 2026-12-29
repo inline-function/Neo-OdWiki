@@ -215,7 +215,7 @@ export function resetStory() {
 }
 
 export function clearProgress() {
-  state = { ...DEFAULT_PROGRESS, consent: false, locale: state.locale, story: { chapters: {} } }
+  state = { ...DEFAULT_PROGRESS, consent: false, story: { chapters: {} } }
   persist()
   emit()
 }

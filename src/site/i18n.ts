@@ -550,6 +550,13 @@ export const EN_UI: Record<string, string> = {
     'Resets story progress and local settings. Afterwards the site behaves as on first entry.',
   再点一次确认清除: 'Click again to confirm',
   清除进度: 'Clear progress',
+  存档: 'Save data',
+  '删除本地存档会清除所有进度与设置。':
+    'Deleting local save data clears all progress and settings.',
+  删除存档: 'Delete save',
+  '清除所有本地存档与设置，还原到初始状态，并返回桌面':
+    'Clear all local save data and settings, restore the initial state, and return to the desktop.',
+  再点一次确认删除: 'Click again to confirm deletion',
   键盘: 'Keyboard',
   '界面快捷键。': 'Interface shortcuts.',
   打开搜索: 'Open search',

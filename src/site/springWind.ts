@@ -50,3 +50,16 @@ export function useSpringWindWon(): boolean {
     () => won,
   )
 }
+
+export function clearSpringWindWon() {
+  try {
+    if (typeof window !== 'undefined') window.localStorage.removeItem(KEY)
+  } catch {
+    // 存储不可用时只重置内存状态
+  }
+  refresh()
+  if (won) {
+    won = false
+    emit()
+  }
+}

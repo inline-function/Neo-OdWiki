@@ -4,6 +4,9 @@ import { canAccess, entryAccessLevel, shouldHideFromListing } from './access'
 import { asset } from './asset'
 import { ENTRIES, getEntry, type Block, type Entry } from './content'
 import { t } from './i18n'
+import { resetOs } from './os/osStore'
+import { clearOdwWindow } from './os/odwWindow'
+import { clearSpringWindWon } from './springWind'
 import {
   clearProgress,
   markEntryRead,
@@ -466,12 +469,12 @@ export function SettingsPage() {
         </section>
 
         <section className="panel">
-          <h3>{t('本地进度')}</h3>
-          <p className="panel-desc">{t('剧情与本地设置进度。')}</p>
+          <h3>{t('存档')}</h3>
+          <p className="panel-desc">{t('删除本地存档会清除所有进度与设置。')}</p>
           <div className="row">
             <div className="row-label">
-              <b>{t('清除本地进度')}</b>
-              <span>{t('重置剧情进度与本地设置；清除后回到首次进入状态')}</span>
+              <b>{t('删除存档')}</b>
+              <span>{t('清除所有本地存档与设置，还原到初始状态，并返回桌面')}</span>
             </div>
             <button
               type="button"
@@ -479,13 +482,18 @@ export function SettingsPage() {
               onClick={() => {
                 if (confirmClear) {
                   clearProgress()
+                  resetOs()
+                  clearSpringWindWon()
+                  clearOdwWindow()
                   setConfirmClear(false)
+                  window.location.hash = '#/os'
+                  window.location.reload()
                 } else {
                   setConfirmClear(true)
                 }
               }}
             >
-              {confirmClear ? t('再点一次确认清除') : t('清除进度')}
+              {confirmClear ? t('再点一次确认删除') : t('删除存档')}
             </button>
           </div>
         </section>
