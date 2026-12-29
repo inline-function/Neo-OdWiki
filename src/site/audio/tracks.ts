@@ -33,9 +33,10 @@ export interface TrackDef {
 
 export const TRACKS: Record<TrackId, TrackDef> = {
   '0x16c': { src: '/media/audio/bgm/0x16c.mp3' },
-  amantadine: { src: '/media/audio/bgm/amantadine.mp3' },
   aminophylline: { src: '/media/audio/bgm/aminophylline.mp3' },
   // 当前伪桌面 BGM
+  amantadine: { src: '/media/audio/bgm/amantadine.mp3' },
+  // 曾用作伪桌面 BGM，作者反馈后换曲
   caffeine: { src: '/media/audio/bgm/caffeine.mp3' },
   codeine: { src: '/media/audio/bgm/codeine.mp3' },
   'dmh-emotion': { src: '/media/audio/bgm/dmh-emotion.mp3' },
@@ -67,7 +68,7 @@ export const CORE_TRACKS: TrackId[] = ['dxm-rearr', '0x16c', 'may-be-theanine', 
 
 export const WIKI_TRACK: TrackId = 'dxm-rearr'
 
-export const OS_TRACK: TrackId = 'caffeine'
+export const OS_TRACK: TrackId = 'amantadine'
 
 export const CHAPTER_TRACK: Record<string, TrackId> = {
   higan: '0x16c',
