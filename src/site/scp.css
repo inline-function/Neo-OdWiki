@@ -2252,3 +2252,404 @@ html[lang='en'] .wp-title span {
     grid-template-columns: 1fr;
   }
 }
+
+/* 简介页 */
+.intro-paper .intro-sec {
+  margin: 28px 0 10px;
+  padding-bottom: 4px;
+  border-bottom: 2px dotted rgba(23, 21, 31, 0.35);
+  font-family: var(--p16);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 28px;
+  letter-spacing: 2px;
+  color: var(--red-deep);
+}
+
+.intro-paper .intro-credo {
+  margin: 22px 0;
+  padding: 12px 16px;
+  border-left: 4px solid var(--red);
+  border-right: 4px solid var(--red);
+  background: rgba(240, 200, 102, 0.16);
+  font-family: var(--p16);
+  font-size: 18px;
+  line-height: 30px;
+  color: var(--ink);
+}
+
+.intro-paper .intro-credo cite {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--p16);
+  font-style: normal;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--muted);
+  text-align: right;
+}
+
+@media (max-width: 760px) {
+  .intro-paper .intro-sec {
+    margin-top: 22px;
+  }
+
+  .intro-paper .intro-credo {
+    font-size: 16px;
+    line-height: 27px;
+  }
+}
+
+
+/* 站点公告：OD 不扩散条约（浅色正式文本） */
+.notice-reader[data-kind='treaty'] .notice-paper {
+  border-color: var(--ink);
+  background:
+    repeating-linear-gradient(0deg, transparent 0 3px, rgba(23, 21, 31, 0.03) 3px 4px),
+    var(--paper3);
+  color: var(--ink);
+  box-shadow: 6px 7px 0 rgba(23, 21, 31, 0.28);
+}
+
+.notice-reader[data-kind='treaty'] .notice-paper::before {
+  height: 8px;
+  background: var(--ink);
+  border-bottom-color: var(--ink);
+}
+
+.notice-reader[data-kind='treaty'] .notice-head {
+  border-bottom-color: var(--ink);
+}
+
+.notice-reader[data-kind='treaty'] .notice-kicker {
+  color: var(--red-deep);
+}
+
+.notice-reader[data-kind='treaty'] .notice-title {
+  color: var(--ink);
+  text-shadow:
+    2px 0 rgba(255, 59, 107, 0.28),
+    -2px 0 rgba(45, 226, 230, 0.28);
+}
+
+.notice-reader[data-kind='treaty'] .notice-subtitle {
+  color: var(--muted) !important;
+}
+
+.notice-reader[data-kind='treaty'] .notice-stamp {
+  background: rgba(243, 234, 216, 0.8);
+}
+
+.notice-reader[data-kind='treaty'] .notice-meta {
+  border-color: var(--line);
+  background: rgba(240, 200, 102, 0.12);
+}
+
+.notice-reader[data-kind='treaty'] .notice-meta dt {
+  color: var(--muted);
+}
+
+.notice-reader[data-kind='treaty'] .notice-meta dd {
+  color: var(--ink);
+}
+
+.notice-reader[data-kind='treaty'] .notice-paper p {
+  color: var(--ink);
+}
+
+.notice-reader[data-kind='treaty'] .notice-decisions li {
+  background: rgba(240, 200, 102, 0.16);
+  color: var(--ink);
+}
+
+.notice-reader[data-kind='treaty'] .notice-decisions li::before {
+  color: var(--red-deep);
+}
+
+.notice-reader[data-kind='treaty'] .notice-sign {
+  border-top-color: var(--line);
+  color: var(--ink);
+}
+
+/* 访问等级：页面徽章与拦截占位 */
+.access-chip {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 7px;
+  border: 1px solid var(--line);
+  background: var(--paper3);
+  color: var(--ink2);
+  font-family: var(--f12);
+  font-size: 12px;
+  line-height: 1.7;
+  letter-spacing: 0.3px;
+}
+
+.access-chip strong {
+  font-family: var(--p16);
+  font-weight: 400;
+  letter-spacing: 1px;
+  color: var(--red-deep);
+}
+
+.access-chip.access-alpha strong {
+  color: var(--green);
+}
+
+.access-chip.access-beta strong {
+  color: var(--blue);
+}
+
+.access-chip.access-gamma strong {
+  color: #8a6418;
+}
+
+.access-chip.access-delta strong {
+  color: var(--red);
+}
+
+.access-chip.access-epsilon strong {
+  color: var(--red-deep);
+}
+
+.notice-access {
+  margin-top: 8px;
+}
+
+.access-blocked {
+  color: inherit;
+}
+
+.access-blocked h2 {
+  color: inherit;
+}
+
+.access-blocked p {
+  color: inherit;
+  opacity: 0.86;
+}
+
+.access-blocked .locked-glyph {
+  color: inherit;
+  border-color: currentColor;
+  background: transparent;
+}
+
+/* 伪登录对话框 */
+.overlay-login {
+  align-items: flex-start;
+}
+
+.login-win {
+  width: min(440px, 100%);
+  margin: 9vh auto auto;
+  animation: modalIn 0.2s steps(3) both;
+}
+
+.login-panel {
+  position: relative;
+  padding: 24px 22px 18px;
+}
+
+.login-kicker {
+  display: block;
+  margin-bottom: 4px;
+  font-family: var(--f12);
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: var(--muted);
+}
+
+.login-title {
+  margin: 0 0 6px;
+  padding-right: 84px;
+  font-family: var(--p16);
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.login-lead {
+  margin: 0 0 14px;
+  font-family: var(--p16);
+  font-size: 16px;
+  line-height: 28px;
+  color: var(--ink2);
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.login-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-family: var(--f12);
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  color: var(--ink2);
+}
+
+.login-field input {
+  width: 100%;
+  padding: 6px 8px;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--p16);
+  font-size: 16px;
+  outline: none;
+}
+
+.login-field input:focus {
+  border-color: var(--red);
+  box-shadow: 2px 2px 0 rgba(166, 43, 32, 0.25);
+}
+
+.login-field input::placeholder {
+  color: var(--muted);
+}
+
+.login-error {
+  margin: 0;
+  font-family: var(--f12);
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--red-deep);
+}
+
+.login-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.login-hint {
+  margin: 12px 0 0;
+  padding-top: 8px;
+  border-top: 1px dashed var(--line);
+  font-family: var(--f12);
+  font-size: 12px;
+  line-height: 1.8;
+  color: var(--muted);
+}
+
+.login-hint code,
+.login-session code {
+  padding: 0 4px;
+  background: rgba(23, 21, 31, 0.08);
+  color: var(--ink);
+  font-family: var(--p16);
+}
+
+.login-session {
+  margin: 0 0 14px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  background: rgba(23, 21, 31, 0.035);
+}
+
+.login-session-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 4px 0;
+  font-family: var(--f12);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.login-session-row + .login-session-row {
+  border-top: 1px dashed rgba(140, 130, 112, 0.55);
+}
+
+/* ?????? */
+.mail-notify {
+  position: fixed;
+  right: 18px;
+  bottom: 88px;
+  z-index: 950;
+  width: min(320px, calc(100vw - 28px));
+  padding: 10px 12px 12px;
+  border: 2px solid var(--ink);
+  background: var(--paper3);
+  color: var(--ink);
+  box-shadow: 4px 4px 0 rgba(23, 21, 31, 0.3);
+  font-family: var(--p16);
+  animation: modalIn 0.2s steps(3) both;
+}
+
+.mail-notify-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--f12);
+  font-size: 12px;
+}
+
+.mail-notify-tag {
+  padding: 1px 5px;
+  border: 1px solid var(--red);
+  color: var(--red);
+  letter-spacing: 1px;
+}
+
+.mail-notify-from {
+  flex: 1;
+  color: var(--muted);
+}
+
+.mail-notify-close {
+  padding: 0 2px;
+  border: 0;
+  background: none;
+  color: var(--ink2);
+  font-family: var(--p16);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.mail-notify-close:hover {
+  color: var(--red);
+}
+
+.mail-notify-subject {
+  margin-bottom: 4px;
+  font-family: var(--p16);
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--ink);
+}
+
+.mail-notify p {
+  margin: 0 0 10px;
+  font-family: var(--p16);
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--ink2);
+}
+
+.mail-notify-btn {
+  width: 100%;
+  font-family: var(--f12);
+  font-size: 12px;
+}
+
+@media (max-width: 640px) {
+  .mail-notify {
+    right: 10px;
+    bottom: 78px;
+  }
+}

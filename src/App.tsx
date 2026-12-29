@@ -1,11 +1,14 @@
 import { useEffect, useState } from 'react'
 import './styles.css'
 import './site/scp.css'
-import { DebugToast, Footer, Sidebar, SiteHeader, TopStrip } from './site/chrome'
-import { GATE_TOAST, isDebugMode, showToast } from './site/debug'
+import { Footer, Sidebar, SiteHeader, Toast, TopStrip } from './site/chrome'
+import { showToast } from './site/toast'
 import { getEntry, getFragment, getPerson, setContentLocale } from './site/content'
 import { setLocale, t, type Locale } from './site/i18n'
 import { ConsentModal, SearchOverlay } from './site/overlays'
+import { LoginDialog, type LoginPrefill } from './site/LoginDialog'
+import { FriendMail } from './site/FriendMail'
+import { DeepMail } from './site/DeepMail'
 import {
   EntriesPage,
   EntryReader,
@@ -17,7 +20,7 @@ import {
   PersonReader,
   SettingsPage,
 } from './site/pages'
-import { useRoute, type Route } from './site/router'
+import { navigate, useRoute, type Route } from './site/router'
 import { DepartmentsPage } from './site/DepartmentsPage'
 import { DepartmentPage } from './site/DepartmentPage'
 import { IntroPage } from './site/IntroPage'
@@ -27,6 +30,8 @@ import { getDepartment } from './site/departments'
 import { localizeDepartment } from './site/departments.en'
 import { SceneRoute } from './site/SceneRoute'
 import { PlayRoute } from './site/story/PlayRoute'
+import { OsRoute } from './site/os/OsRoute'
+import { clearOdwWindow, minimizeOdwWindow } from './site/os/odwWindow'
 import { useBgm } from './site/audio/useBgm'
 import { WIKI_TRACK } from './site/audio/tracks'
 import { useProgress } from './site/store'
@@ -71,6 +76,8 @@ function titleFor(route: Route, locale: Locale): string {
       return t('柳岸 · 3D 场景 · OverdoseWiki')
     case 'play':
       return t('剧情 · OverdoseWiki')
+    case 'os':
+      return t('桌面')
     default:
       return t('404 · OverdoseWiki')
   }
@@ -80,7 +87,9 @@ export default function App() {
   const route = useRoute()
   const progress = useProgress()
   const [searchOpen, setSearchOpen] = useState(false)
-  const siteRoute = route.name !== 'play' && route.name !== 'scene'
+  const [loginRequest, setLoginRequest] = useState<LoginPrefill | null>(null)
+  const [siteFullscreen, setSiteFullscreen] = useState(false)
+  const siteRoute = route.name !== 'play' && route.name !== 'scene' && route.name !== 'os'
   useBgm(siteRoute ? WIKI_TRACK : null, progress.storyMusic)
 
   // 同步模块级语言状态，保证子组件渲染时 t() 与内容集合已是当前语言
@@ -104,10 +113,6 @@ export default function App() {
       const typing =
         !!target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable)
       const openSearch = () => {
-        if (!isDebugMode()) {
-          showToast(GATE_TOAST)
-          return
-        }
         setSearchOpen(true)
       }
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
@@ -123,6 +128,17 @@ export default function App() {
   }, [searchOpen, route.name])
 
   useEffect(() => {
+    const onFullscreenChange = () => setSiteFullscreen(!!document.fullscreenElement)
+    document.addEventListener('fullscreenchange', onFullscreenChange)
+    return () => document.removeEventListener('fullscreenchange', onFullscreenChange)
+  }, [])
+
+  useEffect(() => {
+    // 主站重新显示时，任务栏上的最小化项自然消失
+    if (siteRoute) clearOdwWindow()
+  }, [siteRoute])
+
+  useEffect(() => {
     document.title = titleFor(route, progress.locale)
   }, [route, progress.locale])
 
@@ -130,26 +146,32 @@ export default function App() {
     window.scrollTo(0, 0)
   }, [route.path])
 
-  // 半成品区块：未开启调试模式时拦截点击并提示
-  useEffect(() => {
-    const onClick = (e: MouseEvent) => {
-      if (isDebugMode()) return
-      const target = e.target as Element | null
-      const clickable = target?.closest('a, button')
-      if (!clickable || !clickable.closest('[data-gated]')) return
-      e.preventDefault()
-      e.stopPropagation()
-      showToast(GATE_TOAST)
-    }
-    document.addEventListener('click', onClick, true)
-    return () => document.removeEventListener('click', onClick, true)
-  }, [])
-
   if (route.name === 'play') {
     return <PlayRoute key={route.path} chapterId={route.id ?? 'prologue'} />
   }
 
   if (route.name === 'scene') return <SceneRoute />
+
+  if (route.name === 'os') return <OsRoute />
+
+  const minimizeSite = () => {
+    minimizeOdwWindow(window.location.hash.slice(1) || '/')
+    navigate('/os')
+  }
+
+  const toggleSiteMaximize = async () => {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen()
+      else await document.documentElement.requestFullscreen()
+    } catch {
+      showToast(t('当前环境无法进入全屏'))
+    }
+  }
+
+  const closeSiteToDesktop = () => {
+    clearOdwWindow()
+    navigate('/os')
+  }
 
   const mq = route.query.medium
   const initialMedium = mq === 'web' || mq === '2d' || mq === '3d' ? mq : undefined
@@ -157,7 +179,13 @@ export default function App() {
   return (
     <div className="site">
       <div className="scanlines" aria-hidden="true" />
-      <TopStrip />
+      <TopStrip
+        fullscreen={siteFullscreen}
+        onMinimize={minimizeSite}
+        onToggleMaximize={toggleSiteMaximize}
+        onClose={closeSiteToDesktop}
+        onLogin={() => setLoginRequest({})}
+      />
       <SiteHeader onSearch={() => setSearchOpen(true)} />
       <div className="wiki-body">
         <Sidebar route={route} />
@@ -179,9 +207,16 @@ export default function App() {
         </main>
       </div>
       <Footer />
+      <FriendMail onCloseSite={closeSiteToDesktop} />
+      <DeepMail onCloseSite={closeSiteToDesktop} />
       {!progress.consent && <ConsentModal />}
-      {searchOpen && <SearchOverlay onClose={() => setSearchOpen(false)} />}
-      <DebugToast />
+      {searchOpen && (
+        <SearchOverlay onClose={() => setSearchOpen(false)} accessLevel={progress.accessLevel} />
+      )}
+      {loginRequest && (
+        <LoginDialog prefill={loginRequest} onClose={() => setLoginRequest(null)} />
+      )}
+      <Toast />
     </div>
   )
 }

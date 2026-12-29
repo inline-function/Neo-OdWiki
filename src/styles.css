@@ -2781,7 +2781,7 @@ kbd {
 
 .sr-kind {
   flex: none;
-  width: 44px;
+  width: 52px;
   padding: 1px 0;
   border: 1px solid currentColor;
   text-align: center;
@@ -2925,6 +2925,25 @@ kbd {
 
 .footer-brand-btn:hover {
   text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer-brand-btn:focus-visible {
+  outline: 2px solid var(--yellow2);
+  outline-offset: 3px;
+}
+
+.footer-access {
+  margin-top: 2px;
+  font-family: var(--f12);
+  font-size: 12px;
+  line-height: 1.8;
+  color: #b8ae98;
+}
+
+.footer-access strong {
+  color: var(--yellow2);
+  font-weight: normal;
 }
 
 .odw-toast {
@@ -3350,4 +3369,54 @@ html[data-reduce-motion='true'] *::after {
 
 .ts-link-music[aria-pressed='true'] {
   color: var(--yellow2);
+}
+
+/* ---------- ODW 顶栏窗口控制（与访客桌面同一套像素按钮） ---------- */
+
+.ts-window-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: 8px;
+}
+
+.ts-win-btn {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 20px;
+  padding: 0;
+  border: 2px solid var(--ink2);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--f12);
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: inset -1px -1px 0 var(--paper2);
+}
+
+.ts-win-btn:hover {
+  background: var(--yellow2);
+}
+
+.ts-win-btn.ts-win-close:hover {
+  background: var(--red);
+  color: var(--paper);
+}
+
+@media (max-width: 620px) {
+  .top-strip-inner {
+    flex-wrap: wrap;
+    row-gap: 2px;
+  }
+
+  .ts-window-btns {
+    margin-left: 4px;
+  }
+
+  .ts-win-btn {
+    width: 20px;
+    height: 19px;
+  }
 }

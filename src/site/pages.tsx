@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useState, type MouseEvent } from 'react'
 import { mulberry32 } from '../game/rng'
+import { AccessBadge, AccessBlocked } from './accessUi'
+import { canAccess, entryAccessLevel, shouldHideFromListing } from './access'
 import { asset } from './asset'
 import {
   AXIS_END,
@@ -20,6 +22,7 @@ import { navigate } from './router'
 import { mediumEnLabel, mediumLabel, t, threadLabel } from './i18n'
 import {
   clearProgress,
+  markEntryRead,
   markRead,
   patchProgress,
   toggleArchive,
@@ -327,13 +330,16 @@ const SITE_NEWS = [
   {
     date: '2024.05.07',
     title: '右美沙芬列管',
-    text: '右美沙芬列入管制，墙内缺药，墙外转向更危险的东西。',
-    href: '#/fragment/f06',
+    text: '右美沙芬被列入第二类精神药品目录；囤药、替代与迁移，从那天开始。',
+    href: '#/news/2024-05-07',
   },
 ]
 
 export function HomePage() {
-  const articles = ['e-yinlun', 'e-fenlun', 'e-huifushu'].map((id) => getEntry(id)).filter(Boolean) as Entry[]
+  const progress = useProgress()
+  const articles = ['e-yinlun', 'e-fenlun', 'e-huifushu', 'e-valproate-detox', 'e-pujin-coma', 'e-pregabalin-gabapentin', 'e-pregnenolone-antidissociation', 'e-afterglow-project', 'e-methadone-operation']
+    .map((id) => getEntry(id))
+    .filter((e): e is Entry => !!e && !shouldHideFromListing(entryAccessLevel(e), progress.accessLevel))
   return (
     <>
       <section className="wiki-preface">
@@ -353,11 +359,13 @@ export function HomePage() {
           <a className="btn btn-enter btn-enter-lg" href="#/play">
             <span aria-hidden="true">▶</span> {t('走入高原')}
           </a>
-          <button
-            type="button"
-            className="btn btn-enter btn-enter-lg preface-cta-dlc"
-            disabled
-          />
+          <a
+            className="btn btn-enter btn-enter-lg"
+            href={asset('/springwind/index.html')}
+            title={t('校园突围 · 射击游戏')}
+          >
+            <span aria-hidden="true">▶</span> {t('稍尽春风')}
+          </a>
           <button
             type="button"
             className="btn btn-enter btn-enter-lg preface-cta-dlc"
@@ -366,10 +374,10 @@ export function HomePage() {
         </div>
       </section>
 
-      <div className="wiki-front-cards" data-gated>
+      <div className="wiki-front-cards">
         <section className="wiki-panel wf-notices">
           <h3 className="wp-title">{t('站点公告')}</h3>
-          <a className="wf-treaty-strip" href="#/entry/e-bukuosan">
+          <a className="wf-treaty-strip" href="#/notice/treaty">
             <span className="treaty-title">{t('OD 不扩散条约')}</span>
             <span className="treaty-desc">
               {t('2024 年 1 月立下，现行有效。它被架空过，却始终没有失效；2026 年 4 月，紧急委员会裁定它继续有效。')}
@@ -612,7 +620,9 @@ export function FragmentReader({ id }: { id?: string }) {
     navigate(`/fragment/${pool[Math.floor(Math.random() * pool.length)].id}`)
   }
   const relatedPeople = fragment.people.map(getPerson).filter(Boolean) as Person[]
-  const relatedEntries = fragment.entries.map(getEntry).filter(Boolean) as Entry[]
+  const relatedEntries = fragment.entries
+    .map(getEntry)
+    .filter((e): e is Entry => !!e && !shouldHideFromListing(entryAccessLevel(e), progress.accessLevel))
   const related = relatedFragments(fragment)
   const activeVoice = voice === 'a' ? fragment.dual?.a : fragment.dual?.b
 
@@ -861,13 +871,16 @@ export function FragmentReader({ id }: { id?: string }) {
 }
 
 export function EntriesPage({ initialCat }: { initialCat?: string } = {}) {
-  const categories: Entry['category'][] = ['药品', '主观效应', '术语', '文章', '学科引论']
+  const progress = useProgress()
+  const categories: Entry['category'][] = ['药品', '主观效应', '文章', '学科引论']
   const active = categories.find((c) => c === initialCat) ?? null
   const shown = active ? [active] : categories
   return (
     <>
       {shown.map((cat) => {
-        const items = ENTRIES.filter((e) => e.category === cat)
+        const items = ENTRIES.filter(
+          (e) => e.category === cat && !shouldHideFromListing(entryAccessLevel(e), progress.accessLevel),
+        )
         if (items.length === 0) return null
         return (
           <section className="section" key={cat}>
@@ -876,7 +889,7 @@ export function EntriesPage({ initialCat }: { initialCat?: string } = {}) {
               <span className="group-line" />
               <span className="group-count">{String(items.length).padStart(2, '0')}</span>
             </div>
-            <div className={cat === '药品' ? 'card-grid card-grid-drugs' : 'card-grid'}>
+            <div className="card-grid">
               {items.map((e) => (
                 <EntryCard key={e.id} entry={e} />
               ))}
@@ -889,7 +902,15 @@ export function EntriesPage({ initialCat }: { initialCat?: string } = {}) {
 }
 
 export function EntryReader({ id }: { id?: string }) {
+  const progress = useProgress()
   const entry = getEntry(id)
+  const required = entry ? entryAccessLevel(entry) : undefined
+  const allowed = entry ? canAccess(required, progress.accessLevel) : false
+
+  useEffect(() => {
+    if (entry && allowed) markEntryRead(entry.id)
+  }, [entry, allowed])
+
   if (!entry) return <NotFound title={t('没有这个词条')} />
   return (
     <div className="reader">
@@ -904,59 +925,67 @@ export function EntryReader({ id }: { id?: string }) {
         <div className="reader-tags">
           <span className="chip">{t(entry.category)}</span>
           <span className="chip mono">{entry.code}</span>
+          {required && <AccessBadge level={required} />}
         </div>
         <h1 className="reader-title">{entry.title}</h1>
-        {entry.drugTags && entry.drugMeta ? (
-          <div className="drug-head-row">
-            <div className="drug-dossier">
-            <div className="dd-row">
-              <span className="dd-key">{t('药品名称')}</span>
-              <span className="dd-val">{entry.title}</span>
-            </div>
-            <div className="dd-row">
-              <span className="dd-key">{t('编号')}</span>
-              <span className="dd-val dd-mono">{entry.drugMeta.code}</span>
-            </div>
-            <div className="dd-row">
-              <span className="dd-key">{t('管理等级')}</span>
-              <span className="dd-val">{t(entry.drugMeta.schedule)}</span>
-            </div>
-            {DRUG_TAG_KINDS.map(({ key, label }) => (
-              <div className="dd-row" key={key}>
-                <span className="dd-key">{t(label)}</span>
-                <span className="dd-val">
-                  {(entry.drugTags?.[key] ?? []).map((tag) => (
-                    <span key={tag} className="dd-tag" data-kind={key}>
-                      {t(tag)}
+        {allowed &&
+          (entry.drugTags && entry.drugMeta ? (
+            <div className="drug-head-row">
+              <div className="drug-dossier">
+                <div className="dd-row">
+                  <span className="dd-key">{t('药品名称')}</span>
+                  <span className="dd-val">{entry.title}</span>
+                </div>
+                <div className="dd-row">
+                  <span className="dd-key">{t('编号')}</span>
+                  <span className="dd-val dd-mono">{entry.drugMeta.code}</span>
+                </div>
+                <div className="dd-row">
+                  <span className="dd-key">{t('管理等级')}</span>
+                  <span className="dd-val">{t(entry.drugMeta.schedule)}</span>
+                </div>
+                {DRUG_TAG_KINDS.map(({ key, label }) => (
+                  <div className="dd-row" key={key}>
+                    <span className="dd-key">{t(label)}</span>
+                    <span className="dd-val">
+                      {(entry.drugTags?.[key] ?? []).map((tag) => (
+                        <span key={tag} className="dd-tag" data-kind={key}>
+                          {t(tag)}
+                        </span>
+                      ))}
                     </span>
-                  ))}
-                </span>
+                  </div>
+                ))}
               </div>
-            ))}
+              <div className="drug-art-list">
+                {entry.drugMeta.forms.map((form) => (
+                  <figure className="drug-art" key={form.name}>
+                    <img src={asset(form.image)} alt={`${entry.title} ${form.name}`} width={192} height={192} />
+                    <figcaption>
+                      {t(form.name)} · {entry.drugMeta?.code}
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
             </div>
-            <div className="drug-art-list">
-              {entry.drugMeta.forms.map((form) => (
-                <figure className="drug-art" key={form.name}>
-                  <img src={asset(form.image)} alt={`${entry.title} ${form.name}`} width={192} height={192} />
-                  <figcaption>
-                    {t(form.name)} · {entry.drugMeta?.code}
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
-          </div>
-        ) : (
-          <>
-            <p className="reader-lead">{entry.summary}</p>
-            <DrugTags entry={entry} variant="full" />
-          </>
-        )}
+          ) : (
+            <>
+              <p className="reader-lead">{entry.summary}</p>
+              <DrugTags entry={entry} variant="full" />
+            </>
+          ))}
       </div>
       <div className="reader-layout entry-reader-layout">
         <article className="paper">
           <span className="paper-stamp">{t('词条')} · {entry.code}</span>
-          {entry.drugTags && entry.drugMeta && <h2 className="drug-desc-title">{t('药品描述')}</h2>}
-          <Blocks blocks={entry.body} />
+          {!allowed && required ? (
+            <AccessBlocked required={required} />
+          ) : (
+            <>
+              {entry.drugTags && entry.drugMeta && <h2 className="drug-desc-title">{t('药品描述')}</h2>}
+              <Blocks blocks={entry.body} />
+            </>
+          )}
         </article>
       </div>
     </div>
@@ -981,10 +1010,13 @@ export function PeoplePage() {
 }
 
 export function PersonReader({ id }: { id?: string }) {
+  const progress = useProgress()
   const person = getPerson(id)
   if (!person) return <NotFound title={t('没有这个人')} />
   const related = person.related.map(getFragment).filter(Boolean) as Fragment[]
-  const entries = person.entries.map(getEntry).filter(Boolean) as Entry[]
+  const entries = person.entries
+    .map(getEntry)
+    .filter((e): e is Entry => !!e && !shouldHideFromListing(entryAccessLevel(e), progress.accessLevel))
   return (
     <div className="reader">
       <div className="reader-head">

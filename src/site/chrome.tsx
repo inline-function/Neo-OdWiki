@@ -1,20 +1,40 @@
-import { useRef } from 'react'
+import { ACCESS_LABELS, nextAccessLevel } from './access'
 import { asset } from './asset'
 import { getEntry } from './content'
-import { setDebugMode, showToast, useDebugMode, useToast } from './debug'
+import { showToast, useToast } from './toast'
 import { t } from './i18n'
 import type { Route } from './router'
 import { patchProgress, useProgress } from './store'
 import { IconSearch } from './ui'
 
-export function TopStrip() {
+export function TopStrip({
+  fullscreen,
+  onMinimize,
+  onToggleMaximize,
+  onClose,
+  onLogin,
+}: {
+  fullscreen: boolean
+  onMinimize: () => void
+  onToggleMaximize: () => void
+  onClose: () => void
+  onLogin: () => void
+}) {
   const progress = useProgress()
   return (
     <div className="top-strip">
       <div className="top-strip-inner">
         <span className="ts-left">
           odw.local <span className="ts-dim">//</span> {t('档案站')} <span className="ts-dim">·</span>{' '}
-          {t('访客模式')}
+          {progress.login
+            ? progress.login.level === 'Gamma'
+              ? t('站务模式')
+              : t('居民模式')
+            : t('访客模式')}
+          <span className="ts-dim">/</span>
+          <button type="button" className="ts-link" onClick={onLogin}>
+            {progress.login ? t('账户') : t('登录')}
+          </button>
         </span>
         <span className="ts-right">
           <button
@@ -38,6 +58,35 @@ export function TopStrip() {
           <a className="ts-link" href="#/settings">
             {t('设置')}
           </a>
+          <span className="ts-window-btns" role="group" aria-label={t('窗口控制')}>
+            <button
+              type="button"
+              className="ts-win-btn"
+              onClick={onMinimize}
+              aria-label={t('最小化窗口')}
+              title={t('最小化窗口')}
+            >
+              _
+            </button>
+            <button
+              type="button"
+              className="ts-win-btn"
+              onClick={onToggleMaximize}
+              aria-label={fullscreen ? t('还原窗口') : t('最大化窗口')}
+              title={fullscreen ? t('还原窗口') : t('最大化窗口')}
+            >
+              {fullscreen ? '❐' : '□'}
+            </button>
+            <button
+              type="button"
+              className="ts-win-btn ts-win-close"
+              onClick={onClose}
+              aria-label={t('关闭窗口')}
+              title={t('关闭窗口')}
+            >
+              ×
+            </button>
+          </span>
         </span>
       </div>
     </div>
@@ -65,8 +114,8 @@ export function SiteHeader({ onSearch }: { onSearch: () => void }) {
             <span className="brand-sub">{t('研究、减害、恢复')}</span>
           </span>
         </a>
-        <button type="button" className="wiki-search" data-gated onClick={onSearch} aria-label={t('搜索档案')}>
-          <span className="ws-placeholder">{t('搜索碎片、词条、人物…')}</span>
+        <button type="button" className="wiki-search" onClick={onSearch} aria-label={t('搜索档案')}>
+          <span className="ws-placeholder">{t('搜索公告、新闻、部门…')}</span>
           <span className="ws-key">/</span>
           <span className="ws-btn">
             <IconSearch size={13} /> {t('搜索')}
@@ -77,7 +126,7 @@ export function SiteHeader({ onSearch }: { onSearch: () => void }) {
   )
 }
 
-const REF_CATS = ['药品', '主观效应', '术语', '文章'] as const
+const REF_CATS = ['药品', '主观效应', '文章'] as const
 
 const PRIMERS: { id: string; label: string }[] = [
   { id: 'e-psychopathology', label: '精神病理学' },
@@ -146,7 +195,7 @@ export function Sidebar({ route }: { route: Route }) {
         </ul>
       </section>
 
-      <section className="side-box" data-gated>
+      <section className="side-box">
         <h2 className="side-title">{t('资料库')}</h2>
         <ul className="side-list">
           {REF_CATS.map((cat) => (
@@ -187,25 +236,11 @@ export function Sidebar({ route }: { route: Route }) {
 }
 
 export function Footer() {
-  const debugMode = useDebugMode()
-  const clicks = useRef({ count: 0, last: 0 })
-
-  const onBrandClick = () => {
-    if (debugMode) {
-      setDebugMode(false)
-      showToast('调试模式已关闭')
-      return
-    }
-    const now = Date.now()
-    const s = clicks.current
-    if (now - s.last > 1200) s.count = 0
-    s.last = now
-    s.count += 1
-    if (s.count >= 3) {
-      s.count = 0
-      setDebugMode(true)
-      showToast('调试模式已开启')
-    }
+  const progress = useProgress()
+  const cycleAccessLevel = () => {
+    const next = nextAccessLevel(progress.accessLevel)
+    patchProgress({ accessLevel: next })
+    showToast(`${t('访问等级')} ${next} · ${t(ACCESS_LABELS[next])}`)
   }
 
   return (
@@ -222,15 +257,27 @@ export function Footer() {
           />
           <div>
             <div className="footer-name">
-              <button type="button" className="footer-brand-btn" onClick={onBrandClick}>
+              <button
+                type="button"
+                className="footer-brand-btn"
+                onClick={cycleAccessLevel}
+                title={t('点击切换访问等级')}
+                aria-label={`${t('切换访问等级')}: ${t('访问等级')} ${progress.accessLevel} · ${t(ACCESS_LABELS[progress.accessLevel])}`}
+              >
                 OverdoseWiki
               </button>{' '}
               <span>· {t('药物档案站')}</span>
+            </div>
+            <div className="footer-access" aria-live="polite">
+              {t('访问等级')} <strong>{progress.accessLevel}</strong> · {t(ACCESS_LABELS[progress.accessLevel])}
             </div>
           </div>
         </div>
         <div className="footer-right">
           <div className="footer-links">
+            <a className="footer-link" href="#/os">
+              {t('桌面')}
+            </a>
             <a className="footer-link" href="#/settings">
               {t('设置')}
             </a>
@@ -245,7 +292,7 @@ export function Footer() {
   )
 }
 
-export function DebugToast() {
+export function Toast() {
   const toast = useToast()
   if (!toast.message) return null
   return (

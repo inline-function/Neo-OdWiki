@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
-import { ENTRIES, FRAGMENTS, PEOPLE, type Medium } from './content'
-import { getLocale, mediumLabel, t } from './i18n'
+import { canAccess, type AccessLevel } from './access'
+import { t } from './i18n'
 import { navigate } from './router'
+import { buildPageSearchIndex } from './searchIndex'
 import { patchProgress } from './store'
 import { IconSearch } from './ui'
 
@@ -73,66 +74,22 @@ export function ConsentModal() {
   )
 }
 
-interface Hit {
-  kind: 'fragment' | 'entry' | 'person'
-  id: string
-  title: string
-  meta: string
-  haystack: string
-  to: string
-  medium?: Medium
-  locked?: boolean
-}
-
-function buildHits(): Hit[] {
-  return [
-    ...FRAGMENTS.map((f) => ({
-      kind: 'fragment' as const,
-      id: f.id,
-      title: f.title,
-      meta: `${f.code} · ${f.date} · ${mediumLabel(f.medium)}`,
-      haystack: `${f.code} ${f.title} ${f.summary} ${f.date} ${f.tags.join(' ')} ${mediumLabel(f.medium)}`.toLowerCase(),
-      to: `/fragment/${f.id}`,
-      medium: f.medium,
-      locked: f.locked,
-    })),
-    ...ENTRIES.map((e) => ({
-      kind: 'entry' as const,
-      id: e.id,
-      title: e.title,
-      meta: `${e.code} · ${t(e.category)}`,
-      haystack: `${e.code} ${e.title} ${e.summary} ${e.category} ${e.drugMeta ? `${e.drugMeta.code} ${e.drugMeta.schedule}` : ''} ${e.drugTags ? Object.values(e.drugTags).flat().join(' ') : ''}`.toLowerCase(),
-      to: `/entry/${e.id}`,
-    })),
-    ...PEOPLE.map((p) => ({
-      kind: 'person' as const,
-      id: p.id,
-      title: p.name,
-      meta: `${p.code} · ${p.role}`,
-      haystack: `${p.code} ${p.name} ${p.role} ${p.alias ?? ''}`.toLowerCase(),
-      to: `/person/${p.id}`,
-      locked: p.locked,
-    })),
-  ]
-}
-
-function hitKindLabel(kind: Hit['kind']): string {
-  if (getLocale() === 'en') {
-    return kind === 'fragment' ? 'Shard' : kind === 'entry' ? 'Entry' : 'People'
-  }
-  return kind === 'fragment' ? '碎片' : kind === 'entry' ? '词条' : '人物'
-}
-
-export function SearchOverlay({ onClose }: { onClose: () => void }) {
+export function SearchOverlay({
+  onClose,
+  accessLevel,
+}: {
+  onClose: () => void
+  accessLevel: AccessLevel
+}) {
   const [q, setQ] = useState('')
   const [active, setActive] = useState(0)
   const inputRef = useRef<HTMLInputElement>(null)
 
-  const allHits = buildHits()
+  const allHits = buildPageSearchIndex().filter((hit) => canAccess(hit.requiredLevel, accessLevel))
   const query = q.trim().toLowerCase()
   const results = query
     ? allHits.filter((h) => h.haystack.includes(query)).slice(0, 14)
-    : allHits.filter((h) => h.kind === 'fragment' && !h.locked).slice(0, 5)
+    : allHits.filter((h) => h.suggested).slice(0, 5)
 
   useEffect(() => {
     inputRef.current?.focus()
@@ -189,7 +146,7 @@ export function SearchOverlay({ onClose }: { onClose: () => void }) {
               className="search-input"
               value={q}
               onChange={(e) => setQ(e.target.value)}
-              placeholder={t('搜索碎片、词条、人物……')}
+              placeholder={t('搜索公告、新闻、部门…')}
               aria-label={t('搜索档案')}
               spellCheck={false}
             />
@@ -198,17 +155,17 @@ export function SearchOverlay({ onClose }: { onClose: () => void }) {
             </button>
           </div>
           <div className="search-results" role="listbox">
-            {!q.trim() && <div className="search-group-label">{t('从这些碎片开始')}</div>}
+            {!q.trim() && <div className="search-group-label">{t('从这些页面开始')}</div>}
             {results.length === 0 && (
               <div className="search-empty">
-                {t('没找到和「{q}」有关的档案。', { q: q.trim() })}
+                {t('没找到和「{q}」有关的页面。', { q: q.trim() })}
                 <br />
-                {t('试试：余晖 / 不扩散 / 后藤 / 柳岸')}
+                {t('试试：简介 / 部门 / 公告 / 新闻')}
               </div>
             )}
             {results.map((hit, i) => (
               <button
-                key={hit.kind + hit.id}
+                key={hit.id}
                 type="button"
                 role="option"
                 aria-selected={i === active}
@@ -218,14 +175,10 @@ export function SearchOverlay({ onClose }: { onClose: () => void }) {
                   navigate(hit.to)
                   onClose()
                 }}
-                data-medium={hit.medium}
               >
-                <span className="sr-kind">{hitKindLabel(hit.kind)}</span>
+                <span className="sr-kind">{hit.kindLabel}</span>
                 <span className="sr-main">
-                  <span className="sr-title">
-                    {hit.title}
-                    {hit.locked && <span className="sr-lock">{t('未解封')}</span>}
-                  </span>
+                  <span className="sr-title">{hit.title}</span>
                   <span className="sr-meta">{hit.meta}</span>
                 </span>
                 <span className="sr-arrow">→</span>

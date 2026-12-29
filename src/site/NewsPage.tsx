@@ -1,14 +1,22 @@
+import { AccessBadge, AccessBlocked } from './accessUi'
+import { canAccess, NEWS_ACCESS } from './access'
 import { t } from './i18n'
 import { useProgress } from './store'
 
-interface NewsCopy {
+export interface NewsCopy {
   date: string
   title: string
   lead: string
   body: string[]
 }
 
-type NewsKey = 'video' | 'vote'
+export type NewsKey = 'video' | 'vote' | 'scheduling'
+
+const NEWS_PATHS: Record<NewsKey, string> = {
+  video: '2026-04-10',
+  vote: '2026-12-20',
+  scheduling: '2024-05-07',
+}
 
 const NEWS: Record<NewsKey, Record<'zh' | 'en', NewsCopy>> = {
   video: {
@@ -91,19 +99,68 @@ const NEWS: Record<NewsKey, Record<'zh' | 'en', NewsCopy>> = {
       ],
     },
   },
+  scheduling: {
+    zh: {
+      date: '2024.05.07',
+      title: '右美沙芬列管',
+      lead: '一纸公告把右美沙芬列入了第二类精神药品目录。货架空了，群里的问句从“真的假的”变成了“接下来用什么”。',
+      body: [
+        '2024 年 5 月 7 日，一纸公告落地：右美沙芬被列入第二类精神药品目录，自 2024 年 7 月 1 日起施行。单方右美沙芬——药店里最常见的止咳成分之一——从那天起，不再是想买就能买到的非处方药。',
+        '消息在圈里传开的速度，比公告本身快得多。五月七日下午，很多群还在问“真的假的”；到了晚上，问句已经变成了“之后怎么办”。有人连夜清点药箱，有人开始四处打听，有人把已经很久没联系的人重新翻了出来。',
+        '最先动起来的是囤。有人跑了不止一家药店，货架上剩多少就拿多少；有人托外地的朋友帮忙留意；原本安静的群里，一夜之间多出一堆转让和求购的消息，价格一天一个说法。',
+        '第二波是找替代。复方愈美片成了离得最近的那个——它除了右美沙芬，还带着愈创木酚甘油醚，对胃肠道刺激更大，体验更差，风险也更高。再往后，普瑞巴林、金刚烷胺、苯海拉明，以及一些名字越来越长的策划药，都被重新拿出来讨论。',
+        '也有人不以为意：公告归公告，想用的人总会想办法。可更多人的第一反应不是“换什么”，而是“怎么这么快”。从 2022 年开始，右美沙芬在短视频平台上被一遍遍拍进镜头，越来越多的人知道了它；现在，这扇门被从外面合上了。',
+        '5 月 9 日，后藤在自己的账号上说，他在弄一个“右美沙芬不成瘾版”，还晒出了几包中药粉和瓶瓶罐罐。底下有人叫好，有人骂他不要命，也有人只是默默把截图存了下来——那一年，他是高原上最响的那个声音。',
+        '再往后看，变化才慢慢显出来。列管之前，右美沙芬是许多人最先碰到的药：便宜、常见、使用记录多，连减害资料都比别的药齐全。列管之后，货架空了，词条下了，可需求没有消失，它只是往更贵、更杂、更难控制的方向流过去。',
+        '有减害者后来复盘：禁止一样东西很容易，难的是接住那些已经在用的人。靠它撑过一段时间的人，忽然买不到了，戒断和原来的痛苦一起回来；没有人递给他们别的出口。',
+        '右美沙芬不会从记录里消失。它被收进解离剂，也被写进抗抑郁剂；它出现在很多人的病史里，也出现在两年后那份列管名单的注脚里。公告的落款停在 2024 年 5 月 7 日，它带来的连锁反应，却一直拖到了今天。',
+        '高原上没有人为这纸公告举行什么仪式。大家只是把消息转进群里，问一句“真的假的”，然后接着过夜。',
+      ],
+    },
+    en: {
+      date: '2024.05.07',
+      title: 'Dextromethorphan Scheduled',
+      lead: 'One notice put dextromethorphan into the Category II psychotropic list. The shelves emptied, and the question in the group chats changed from “is it true” to “what now.”',
+      body: [
+        'On May 7, 2024, a notice landed: dextromethorphan was placed on the Category II psychotropic list, effective July 1, 2024. Single-ingredient dextromethorphan—one of the most common cough ingredients on pharmacy shelves—would no longer be an over-the-counter medicine anyone could just walk in and buy.',
+        'Word got around the scene far faster than the notice did. On the afternoon of May 7, many groups were still asking “is it true”; by evening the question had turned into “what do we do now.” People took stock of their medicine cabinets, started asking around, and dug up contacts they had not spoken to in a long time.',
+        'The first move was stockpiling. Some went from pharmacy to pharmacy, taking whatever was left; some asked friends in other cities to keep an eye out; quiet groups filled overnight with offers to sell and requests to buy, prices changing by the day.',
+        'The second wave was substitution. Compound guaifenesin tablets were the nearest thing—besides dextromethorphan they carry guaifenesin, harsher on the gut, worse to take, harder to control. Further on, pregabalin, amantadine, diphenhydramine, and a line of research chemicals with longer and longer names all came back into discussion.',
+        'Some shrugged: a notice is a notice; people who want to use will find a way. But the first reaction of more people was not “what do we switch to” but “why so fast.” Since 2022, dextromethorphan had been filmed over and over on short-video apps, and more and more people knew it; now the door was shut from the outside.',
+        'On May 9, Goto said on his account that he was working on a “non-addictive version of dextromethorphan” and posted a photo of packets of Chinese herbs and bottles. Some cheered; some told him he had a death wish; some quietly saved the screenshot. That year, he was the loudest voice on the Plateau.',
+        'Look further out and the change only slowly shows. Before scheduling, dextromethorphan was the first drug many people tried: cheap, common, plenty of use records, even the harm-reduction material more complete than for anything else. After scheduling, the shelves were empty and entries went down, but demand did not vanish; it flowed somewhere more expensive, messier, harder to control.',
+        'Harm-reduction people later looked back and said: banning a thing is easy; catching the people already using it is hard. People who had leaned on it to get through a stretch suddenly could not buy it; withdrawal and the old pain came back together, and nobody handed them another exit.',
+        'Dextromethorphan will not vanish from the record. It is filed under dissociatives and also written into antidepressants; it appears in many people’s histories, and in the footnotes of the scheduling list two years later. The notice is dated May 7, 2024; the chain it set off is still running today.',
+        'Nobody on the Plateau held a ceremony for that notice. They just forwarded it into a group chat, asked “is it true,” and went on with the night.',
+      ],
+    },
+  },
 }
 
 function newsKey(id: string | undefined): NewsKey {
-  return id === '2026-12-20' || id === '2026-12-23' ? 'vote' : 'video'
+  if (id === '2026-12-20' || id === '2026-12-23') return 'vote'
+  if (id === '2024-05-07') return 'scheduling'
+  return 'video'
 }
 
 export function newsTitle(id: string | undefined, locale: 'zh' | 'en'): string {
   return NEWS[newsKey(id)][locale === 'en' ? 'en' : 'zh'].title
 }
 
+export function getNewsItems(locale: 'zh' | 'en') {
+  return (['video', 'vote', 'scheduling'] as NewsKey[]).map((id) => ({
+    id,
+    to: `/news/${NEWS_PATHS[id]}`,
+    copy: NEWS[id][locale === 'en' ? 'en' : 'zh'],
+  }))
+}
+
 export function NewsPage({ id }: { id?: string }) {
   const progress = useProgress()
-  const c = NEWS[newsKey(id)][progress.locale === 'en' ? 'en' : 'zh']
+  const key = newsKey(id)
+  const c = NEWS[key][progress.locale === 'en' ? 'en' : 'zh']
+  const required = NEWS_ACCESS[key]
+  const allowed = canAccess(required, progress.accessLevel)
 
   return (
     <div className="reader">
@@ -118,16 +175,19 @@ export function NewsPage({ id }: { id?: string }) {
         <div className="reader-tags">
           <span className="chip">{t('高原新闻')}</span>
           <span className="chip mono">{c.date}</span>
+          <AccessBadge level={required} />
         </div>
         <h1 className="reader-title">{c.title}</h1>
-        <p className="reader-lead">{c.lead}</p>
+        {allowed && <p className="reader-lead">{c.lead}</p>}
       </div>
       <div className="reader-layout entry-reader-layout">
         <article className="paper">
           <span className="paper-stamp">{t('高原新闻')}</span>
-          {c.body.map((p, i) => (
-            <p key={i}>{p}</p>
-          ))}
+          {allowed ? (
+            c.body.map((p, i) => <p key={i}>{p}</p>)
+          ) : (
+            <AccessBlocked required={required} />
+          )}
         </article>
       </div>
     </div>

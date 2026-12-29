@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "sync:springwind": "node scripts/sync-springwind.mjs",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview"
   },

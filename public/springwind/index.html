@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no" />
+  <meta name="theme-color" content="#17151f" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>稍尽春风 · SPRING WIND</title>
+  <script type="module" crossorigin src="./assets/index-BHj5_WH_.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Dfl7YtQs.css">
+</head>
+<body>
+  <canvas id="world" aria-label="校园场景"></canvas>
+  <div id="vignette"></div>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs><path id="speaker" d="M0 6h3V4h2V2h3v12H5v-2H3v-2H0z"/></defs>
+    <symbol id="volume" viewBox="0 0 16 16"><use href="#speaker"/><path d="M10 5h2v6h-2zM12 2h2v2h-2zM14 4h2v8h-2zM12 12h2v2h-2z"/></symbol>
+    <symbol id="mute" viewBox="0 0 16 16"><use href="#speaker"/><path d="M10 5h2v2h-2zM14 5h2v2h-2zM12 7h2v2h-2zM10 9h2v2h-2zM14 9h2v2h-2z"/></symbol>
+    <symbol id="full" viewBox="0 0 16 16"><path d="M1 1h5v2H3v3H1zM10 1h5v5h-2V3h-3zM1 10h2v3h3v2H1zM13 10h2v5h-5v-2h3z"/></symbol>
+    <symbol id="keyboard" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M0 2h16v12H0zM1 4h14v8H1zM2 5h2v2H2zM5 5h2v2H5zM8 5h2v2H8zM11 5h3v2h-3zM2 9h2v2H2zM5 9h6v2H5zM12 9h2v2h-2z"/></symbol>
+    <symbol id="gear" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M6 0h4v2h2V1h2v1h1v2h-1v2h2v4h-2v2h1v2h-1v1h-2v-1h-2v2H6v-2H4v1H2v-1H1v-2h1v-2H0V6h2V4H1V2h1V1h2v1h2zM6 5h4v1h1v4h-1v1H6v-1H5V6h1z"/></symbol>
+    <symbol id="play" viewBox="0 0 16 16"><path d="M2 1h2v1h2v1h2v2h2v1h2v1h2v2h-2v1h-2v1H8v2H6v1H4v1H2z"/></symbol>
+    <symbol id="cross" viewBox="0 0 16 16"><path d="M2 2h3v2h2v2h2V4h2V2h3v3h-2v2h-2v2h2v2h2v3h-3v-2H9v-2H7v2H5v2H2v-3h2V9h2V7H4V5H2z"/></symbol>
+    <symbol id="pulse" viewBox="0 0 16 16"><path d="M6 1h4v5h5v4h-5v5H6v-5H1V6h5z"/></symbol>
+    <symbol id="boost" viewBox="0 0 16 16"><path d="M8 0h5v2h-2v2H9v2h5v2h-2v2h-2v2H8v2H6v2H4v-4h2V9H2V7h2V5h2V3h2z"/></symbol>
+    <symbol id="grenade-icon" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M2 1h4v1h6v1h1v2h1v2h-2V5h-1V4H9v1h1v1h1v1h1v6h-1v1h-1v1H5v-1H4v-1H3V7h1V6h1V5h1V4H2zM3 2v1h2V2zM5 8v1h2v2H5v1h2v1h1v-1h2v-1H8V9h2V8H8V7H7v1z"/></symbol>
+    <symbol id="book" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M0 2h6v1h4V2h6v11h-6v1H6v-1H0zM1 4h5v1h1v7H6v-1H1zM15 4h-5v1H9v7h1v-1h5zM2 6h4v1H2zM2 8h4v1H2zM10 6h4v1h-4zM10 8h4v1h-4z"/></symbol>
+    <symbol id="house" viewBox="0 0 16 16"><path d="M7 1h2v2h2v2h2v2h2v2h-2v6H9v-5H7v5H3V9H1V7h2V5h2V3h2z"/></symbol>
+    <symbol id="retry" viewBox="0 0 16 16"><path d="M1 1h2v2h2V2h2V1h4v1h2v2h2v2h1v5h-1v2h-2v2H6v-1H4v-2H3v-2h3v2h6v-2h1V6h-1V5h-2V4H7v1H5v1h2v2H1z"/></symbol>
+    <symbol id="pause-icon" viewBox="0 0 16 16"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></symbol>
+    <symbol id="key" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M5 1h4v1h2v2h1v3h-1v2H9v2h2v2H9v2H7v2H5v-2H3v-2h2v-2H3V9H2V7H1V4h1V3h1V2h2zM5 4h4v1h1v2H9v1H5V7H4V5h1z"/></symbol>
+    <symbol id="deform-icon" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8 0h3v2h2v2h2v3h-2v2h-1v2h-2v2h-2v-2H6v-1H4v-1H2V6h2V4h2V2h2zM7 4v2H5v3h2v2h2V9h2V6H9V4z"/><path d="M0 0h2v2H0zm14 0h2v2h-2zM0 14h2v2H0zm14 0h2v2h-2z"/></symbol>
+    <symbol id="camera" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M5 2h6v2h5v10H0V4h5zM6 5h4v1h1v1h1v3h-1v1h-1v1H6v-1H5v-1H4V7h1V6h1zM7 7h2v1h1v1H9v1H7V9H6V8h1zM13 5h2v2h-2z"/></symbol>
+    <symbol id="heart" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M2 2h4v1h1v1h2V3h1V2h4v2h2v4h-2v2h-2v2h-2v2H9v1H7v-1H6v-2H4v-2H2V8H0V4h2zM2 4h3v1H3v2H2z"/></symbol>
+    <symbol id="magnify" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M3 1h6v1h2v2h1v5h-1v1h2v2h2v2h-1v1h-2v-2h-2v-2H9v1H3v-1H1V9H0V4h1V2h2zM4 3h4v1h1v1h1v3H9v1H8v1H4V9H3V8H2V5h1V4h1z"/></symbol>
+    <symbol id="swap" viewBox="0 0 16 16"><path d="M10 0h2v2h2v1h2v2h-2v1h-2v2h-2V6H2V3h8zM6 16H4v-2H2v-1H0v-2h2v-1h2V8h2v2h8v3H6z"/></symbol>
+    <symbol id="magazine" viewBox="0 0 16 16"><path d="M2 6V4h1V2h1V1h1v1h1v2h1v2zM2 7h5v5H2zM2 13h5v2H2zM9 6V4h1V2h1V1h1v1h1v2h1v2zM9 7h5v5H9zM9 13h5v2H9z"/></symbol>
+    <symbol id="jump" viewBox="0 0 16 16"><path d="M7 0h2v2h2v2h2v2h2v2h-4V7h-1v5H6V7H5v1H1V6h2V4h2V2h2zM2 14h12v2H2z"/></symbol>
+    <symbol id="scope" viewBox="0 0 16 16"><path d="M7 0h2v5H7zM7 11h2v5H7zM0 7h5v2H0zM11 7h5v2h-5zM7 7h2v2H7zM4 1h3v2H4v1H3v3H1V4h1V2h2zM9 1h3v1h2v2h1v3h-2V4h-1V3H9zM1 9h2v3h1v1h3v2H4v-1H2v-2H1zM13 9h2v3h-1v2h-2v1H9v-2h3v-1h1z"/></symbol>
+    <symbol id="fire" viewBox="0 0 16 16">
+      <path fill-rule="evenodd" d="M11 1h4v4h-1v2h-1v1h-1v1h-1v1h-1v1H9v-1H8V9H7V8H6V7H5V6h1V5h1V4h1V3h1V2h2zM10 3h3v1h-2v1h-1v1H9V4h1z"/>
+      <path d="M3 7h1v1h1v1h1v1h1v1h1v1h1v1H8v1H7v-1H6v-1H5v-1H4v-1H3V9H2V8h1zM0 12h1v-1h1v1H1v1H0zM3 15v-1h1v-1h1v1H4v1zM1 5h2v1H1zM10 13h1v2h-1z"/>
+    </symbol>
+    <symbol id="rifle" viewBox="0 0 32 12"><path d="M0 3h5v1h3V3h4V2h-1V1h8v1h-1v1h6v1h5V3h2v3h-7v1h-7v2h1v2h-3V9h-1V7h-3v2h-1v2H7V9h1V6H5v1H3v1H0z"/></symbol>
+    <symbol id="shotgun" viewBox="0 0 32 12"><path d="M0 6h3V5h3V4h2V3h20V2h2v1h2v2h-9v1h4v1h-9v1h-3V6h-2v2h-3V7H7v1H5v1H3v1H0z"/></symbol>
+    <symbol id="lmg" viewBox="0 0 32 12"><path fill-rule="evenodd" d="M0 3h5v1h3V2h2V0h8v2h3v1h4V2h2v2h5v2h-6v2h1v2h1v1h-3V9h-1V6h-4v5h-8V7h-2v2H9v2H6V9h1V6H5v1H3v1H0zM12 1h4v2h-4zM14 7h4v1h-4z"/></symbol>
+    <symbol id="blade" viewBox="0 0 32 12"><path fill-rule="evenodd" d="M1 10h4V8h5V6h5V4h7V2h5V1h4v3h-2v2h-5v2h-5v2h-5v1H5v1H1zM2 9h2v1H2zm6-2h2v1H8zm5-2h2v1h-2zm6-2h2v1h-2z"/></symbol>
+  </svg>
+  <main id="menu">
+    <section class="launcher panel" aria-labelledby="logo">
+      <header class="bar">
+        <svg viewBox="0 0 16 16" class="crest" aria-hidden="true">
+          <path d="M1 6h4V4h1V3h1V1h1v2h2v1h1v2h4v8h1v1H0v-1h1z"/>
+          <path fill="var(--paper)" d="M7 5h2v2H7zM7 10h2v4H7zM2 8h2v2H2zM2 11h2v2H2zM12 8h2v2h-2zM12 11h2v2h-2z"/>
+          <path fill="var(--red)" d="M8 1h4v2H8z"/>
+        </svg>
+        <div class="brand">白云山中学<small>BAIYUNSHAN HIGH SCHOOL</small></div>
+        <button id="sound" aria-label="切换声音" title="切换声音"><svg><use href="#volume"/></svg></button>
+        <button id="fullscreenMenu" title="全屏" aria-label="进入全屏" aria-pressed="false"><svg><use href="#full"/></svg><span>全屏</span></button>
+      </header>
+      <div class="hero">
+        <h1 id="logo">稍尽春风</h1>
+        <div class="eng">SPRING WIND</div>
+      </div>
+      <div class="menu-body">
+        <p>放学铃已响，穿过影群，冲出校门。</p>
+        <button class="primary" id="start"><svg><use href="#play"/></svg><span class="icon-label">开始突围</span></button>
+        <div class="actions">
+          <button data-panel="guide"><svg class="desktop-only"><use href="#keyboard"/></svg><svg class="touch-only"><use href="#book"/></svg><span class="icon-label">操作指南</span></button>
+          <button data-panel="options"><svg><use href="#gear"/></svg><span class="icon-label">游戏设置</span></button>
+        </div>
+      </div>
+      <footer>
+        <a href="../#/"><span aria-hidden="true">←</span>返回 ODW</a>
+        <small>VER. 0.1.0</small>
+      </footer>
+    </section>
+  </main>
+  <section id="hud" hidden>
+    <div id="wound"></div><div id="blackout"></div>
+    <div id="boss" hidden>
+      <div class="boss-meta"><span id="boss-name">万花筒 · 谵妄母体</span></div>
+      <div class="boss-bar" id="boss-bar-0"><i id="boss-fill-0"></i></div>
+      <div class="boss-bar" id="boss-bar-1"><i id="boss-fill-1"></i></div>
+    </div>
+    <div class="mission">
+      <div id="stage"><span id="location"></span><small id="goal"></small></div>
+      <div id="objective"></div>
+      <div class="health"><div><svg class="desktop-only"><use href="#pulse"/></svg><svg class="touch-only"><use href="#heart"/></svg><span class="icon-label">理智</span><strong id="sanity">100</strong></div><div class="meter"><i id="healthbar"></i></div></div>
+    </div>
+    <div id="compass"><svg viewBox="0 0 16 16"><path d="M7 0h2v3h1v2h1v2h1v2h1v2h1v3h-2v-1h-2v-1H6v1H4v1H2v-3h1V9h1V7h1V5h1V3h1z"/></svg><span id="distance"></span></div>
+    <div id="toast"></div>
+    <button id="search" hidden><kbd class="desktop-only">F</kbd><svg class="touch-only"><use href="#magnify"/></svg><span class="icon-label">搜查垃圾桶</span></button>
+    <button id="pickup" hidden aria-label="拾取钥匙"><svg><use href="#key"/></svg><span>拾取钥匙</span></button>
+    <div id="reticle"><i></i><b></b></div><div id="marker">╳</div>
+    <aside class="desktop-only">
+      <div><kbd>Q</kbd><svg><use href="#pulse"/></svg><span id="heal"></span><span id="recovery"></span></div>
+      <div><kbd>E</kbd><svg><use href="#boost"/></svg><span id="boosts"></span><span id="timer"></span></div>
+      <div class="grenade-slot" aria-label="毒扁豆碱手榴弹"><kbd>G</kbd><svg><use href="#grenade-icon"/></svg><span id="grenades"></span></div>
+      <div id="deform-slot" class="deform-slot" hidden aria-label="剧烈变形"><kbd>X</kbd><svg><use href="#deform-icon"/></svg><span id="deform-state">变形</span></div>
+    </aside>
+    <div class="weapon"><svg class="touch-only"><use id="weapon-icon" href="#rifle"/></svg><div id="ammo"></div><div class="icon-label" id="gun"></div></div>
+    <div id="reload"></div>
+    <div id="mobile-controls">
+      <div id="mobile-look"></div>
+      <div id="mobile-move"><div id="mobile-stick"><i></i></div></div>
+      <div id="mobile-actions">
+        <button id="m-view" aria-label="切换视角"><svg><use href="#camera"/></svg></button>
+        <button id="m-shift" hidden aria-label="剧烈变形" aria-pressed="false"><svg><use href="#deform-icon"/></svg></button>
+        <button id="m-pause" aria-label="暂停"><svg><use href="#pause-icon"/></svg></button>
+        <button id="m-nasal" aria-label="鼻喷恢复理智" aria-describedby="heal recovery"><svg><use href="#pulse"/></svg></button>
+        <button id="m-oral" aria-label="口服强化" aria-describedby="boosts timer"><svg><use href="#boost"/></svg></button>
+        <button id="m-grenade" aria-label="投掷毒扁豆碱手榴弹" aria-describedby="grenades"><svg><use href="#grenade-icon"/></svg></button>
+        <button id="m-switch" aria-label="换枪"><svg><use href="#swap"/></svg></button>
+        <button id="m-reload" aria-label="换弹"><svg><use href="#magazine"/></svg></button>
+        <button id="m-jump" aria-label="跳跃"><svg><use href="#jump"/></svg></button>
+        <button id="m-aim" aria-label="开镜" aria-pressed="false"><svg><use href="#scope"/></svg></button>
+        <button id="m-fire" aria-label="开火"><svg><use href="#fire"/></svg></button>
+      </div>
+    </div>
+  </section>
+  <section id="pause" class="backdrop" hidden>
+    <div class="panel result" role="dialog" aria-labelledby="heading">
+      <div class="bar">稍尽春风 <span id="status"></span></div>
+      <div class="panel-body">
+        <h2 id="heading"></h2><div id="stats"></div>
+        <button class="primary" id="resume"><svg class="touch-only"><use id="resume-icon" href="#play"/></svg><span class="icon-label" id="resume-label"></span></button>
+        <div class="actions">
+          <button id="restart"><svg class="touch-only"><use href="#retry"/></svg><span class="icon-label">重新开始</span></button>
+          <button data-panel="options"><svg class="touch-only"><use href="#gear"/></svg><span class="icon-label">游戏设置</span></button>
+          <button id="fullscreenPause" title="全屏" aria-label="进入全屏" aria-pressed="false"><svg class="touch-only"><use href="#full"/></svg><span class="icon-label">全屏</span></button>
+          <button id="home"><svg class="touch-only"><use href="#house"/></svg><span class="icon-label">返回标题</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <dialog id="guide" class="panel" aria-labelledby="guide-title">
+    <header class="bar"><h2 id="guide-title">操作指南</h2><span>CONTROLS</span><button class="close" aria-label="关闭"><svg><use href="#cross"/></svg></button></header>
+    <div class="panel-body">
+      <p>先抵达校门，确认门锁后折返三楼男厕。搜查洗手台旁的垃圾桶，带钥匙回到校门。理智归零则突围失败。</p>
+      <div class="touch-only touch-guide">
+        左手拖动摇杆移动，推到底奔跑。右手滑动转向，按住开火键也能拖动瞄准。
+        <ul>
+          <li><svg><use href="#fire"/></svg>按住开火</li>
+          <li><svg><use href="#scope"/></svg>开镜 / 关镜</li>
+          <li><svg><use href="#magazine"/></svg>换弹</li>
+          <li><svg><use href="#swap"/></svg>切换武器</li>
+          <li><svg><use href="#jump"/></svg>跳跃</li>
+          <li><svg><use href="#magnify"/></svg>搜查垃圾桶 / 拾取钥匙</li>
+          <li><svg><use href="#pulse"/></svg>鼻喷恢复</li>
+          <li><svg><use href="#boost"/></svg>口服强化</li>
+          <li><svg><use href="#grenade-icon"/></svg>按住预览 / 松开投掷</li>
+          <li><svg><use href="#camera"/></svg>切换视角</li>
+          <li><svg><use href="#deform-icon"/></svg>剧烈变形</li>
+          <li><svg><use href="#pause-icon"/></svg>暂停</li>
+        </ul>
+      </div>
+      <dl class="desktop-only">
+        <dt>移动 / 奔跑 / 跳跃</dt><dd>W A S D / Shift / 空格</dd>
+        <dt>第一 / 第三人称切换</dt><dd>V</dd><dt>搜查垃圾桶</dt><dd>F</dd>
+        <dt>瞄准 / 射击 / 冰刃连段</dt><dd>鼠标移动 · 右键开/关镜 / 左键</dd><dt>切换武器 / 换弹</dt><dd>1 2 3 4 或滚轮 / R</dd>
+        <dt>艾司氯胺酮 · 鼻喷 2 秒</dt><dd>Q</dd><dt>苯基呲拉西坦 · 口服 1 秒</dt><dd>E</dd>
+        <dt>毒扁豆碱手榴弹 · 按住预览 / 松开投掷</dt><dd>G</dd><dt>剧烈变形</dt><dd>X</dd><dt>暂停</dt><dd>Esc</dd>
+      </dl>
+      <small>毒扁豆碱手榴弹：开局携带 2 枚，沿途可捡取绿色补给。按准星方向抛出，碰撞即爆，击散附近的影子。离爆心越近，伤害越高。</small>
+      <small>低语者会在返程与再突围阶段出现：站定蓄力后释放低语，持续消耗理智。射击或手榴弹可打断蓄力，低语期间使用鼻喷可免疫侵蚀；击散低语者会回复少量理智。</small>
+      <small>第三波进入操场后，万花筒会封锁校门：它有两条血条，第一次击破后重组进入第二阶段。操场周围会持续刷出影子人、低语者和随机补给，第二阶段还会额外刷出妄芽。</small>
+      <small>拾取校门钥匙后解锁「剧烈变形」：每秒消耗 5 点理智，理智降到 20 点自动解除。期间移动速度翻倍、跳跃高度提升 3 倍，怪物和 Boss 弹道大幅减速，视野饱和度与锐度提升并出现彩色幻觉；鼻喷与口服的效果持续时间减半流逝。可在理智高于 20 时再次按下开关。</small>
+      <small>结晶冰刃：按 4 切换。点击依次施展半圆横扫、向前冲刺和跳跃下劈，三段均为纯伤害；没有弹药，也不会触发枪械后坐力。跳跃途中点击会直接触发第三段下劈。口服强化时连段更快、范围更大；按住攻击键会横扫与冲刺交替连击，松开后自动衔接下劈。</small>
+      <small>鼻喷后解离 5 秒，每秒恢复 20 点理智。口服后锐化视野 10 秒：移速提升，步枪射速翻倍，霰弹枪穿透更强且枪声、晃动、枪口焰、火花与黑烟更猛，轻机枪不消耗弹药。霰弹可穿透 1 个影子人，强化时穿透 3 个。备用弹药无限。</small>
+    </div>
+  </dialog>
+  <dialog id="options" class="panel" aria-labelledby="options-title">
+    <header class="bar"><h2 id="options-title">游戏设置</h2><span>SETTINGS</span><button class="close" aria-label="关闭"><svg><use href="#cross"/></svg></button></header>
+    <div class="panel-body">
+      <label for="vol"><span id="volume-label">音效音量</span><output id="volValue" for="vol"></output><input aria-labelledby="volume-label" type="range" min="0" max="100" id="vol" value="65"></label>
+      <label for="sens"><span id="sensitivity-label"><span class="desktop-only">鼠标</span><span class="touch-only">滑动</span>灵敏度</span><output id="sensValue" for="sens"></output><input aria-labelledby="sensitivity-label" type="range" min="10" max="200" id="sens" value="85"></label>
+      <label>渲染精度 <select id="quality"><option value="0.7">流畅 · 70%</option><option value="1" selected>标准 · 100%</option><option value="1.35">高清 · 135%</option></select></label>
+    </div>
+  </dialog>
+</body>
+</html>

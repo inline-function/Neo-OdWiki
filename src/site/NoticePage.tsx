@@ -1,7 +1,9 @@
+import { AccessBadge, AccessBlocked } from './accessUi'
+import { canAccess, NOTICE_ACCESS } from './access'
 import { t } from './i18n'
 import { useProgress } from './store'
 
-interface NoticeCopy {
+export interface NoticeCopy {
   crumb: string
   kicker: string
   title: string
@@ -19,7 +21,13 @@ interface NoticeCopy {
   sign: [string, string]
 }
 
-type NoticeKey = 'emergency' | 'statement'
+export type NoticeKey = 'emergency' | 'statement' | 'treaty'
+
+const NOTICE_PATHS: Record<NoticeKey, string> = {
+  emergency: '2026-04',
+  treaty: 'treaty',
+  statement: 'statement',
+}
 
 const NOTICES: Record<NoticeKey, Record<'zh' | 'en', NoticeCopy>> = {
   emergency: {
@@ -75,6 +83,61 @@ const NOTICES: Record<NoticeKey, Record<'zh' | 'en', NoticeCopy>> = {
       closing:
         'This notice is relayed by the Editorial Group. The Committee adjourned after the ruling; members returned their temporary permissions and the Committee returned to dormancy.',
       sign: ['Editorial Group · Relaying the Emergency Committee’s ruling', '2026.04.12'],
+    },
+  },
+  treaty: {
+    zh: {
+      crumb: '2024-01',
+      kicker: '站点公告 · OD 不扩散条约',
+      title: 'OD 不扩散条约',
+      subtitle: '2024 年 1 月订立；2026 年 4 月 12 日经紧急委员会裁定继续有效',
+      stamp: '现行有效',
+      dateLabel: '订立',
+      dateValue: '2024.01',
+      issuerLabel: '发起',
+      issuerValue: '后藤',
+      relayLabel: '裁定',
+      relayValue: '紧急委员会 · 2026.04.12',
+      body: [
+        '2024 年 1 月，为了不让 od 的信息继续外传、伤及普通路人，高原立下本条约。缔约各方约定如下：',
+      ],
+      decisions: [
+        '各方绝不会对任何其他自然人使用过量药物，包括劝导使用和强制使用。',
+        '各方绝不会对普通民众及非原始 OD 受众传递 OD 思想和 OD 信息，坚决维持 OD 信息内向不扩散。',
+        '各方绝不会向公众平台发布新药尝试说明，不会试图扩散新的药物，以致于伤害更多普通网友。',
+        '各方根据自己的选择，可以选择理解不支持，不理解不支持的两种态度，不能公开明确表示支持 OD 扩散化。',
+        '与所有 OD 扩散组织划清界限。保证 OD 不向普通民众扩散。',
+        '自杀干预和心理援助的同僚，谨慎对待 OD 史病人，温柔劝导，不可强制威胁其人身自由和安全。',
+      ],
+      closing: '本条约未设废止条款。2026 年 4 月 12 日，紧急委员会裁定：《OD 不扩散条约》继续有效，本项裁定不设复核期限。',
+      sign: ['OD 不扩散条约 · 现行有效', '2024.01 订立 · 2026.04.12 确认'],
+    },
+    en: {
+      crumb: '2024-01',
+      kicker: 'Site Notice · Overdose Non-proliferation Pact',
+      title: 'Overdose Non-proliferation Pact',
+      subtitle: 'Made January 2024; confirmed in force by the Emergency Committee on April 12, 2026',
+      stamp: 'IN FORCE',
+      dateLabel: 'Made',
+      dateValue: '2024.01',
+      issuerLabel: 'Proposed by',
+      issuerValue: 'Goto',
+      relayLabel: 'Ruling',
+      relayValue: 'Emergency Committee · 2026.04.12',
+      body: [
+        'In January 2024, to keep od information from spreading further and reaching ordinary passers-by, the Plateau made this pact. The parties agreed as follows:',
+      ],
+      decisions: [
+        'No party shall ever give an overdose drug to any other natural person, including by urging or forcing them to take it.',
+        'No party shall ever pass OD ideas or OD information to the general public or to audiences outside the original OD circle; OD information shall stay inward and not spread.',
+        'No party shall ever post notes on trying new drugs on public platforms, nor try to spread new drugs so as to harm more ordinary netizens.',
+        'Each party may choose either of two attitudes—understanding and not supporting, or not understanding and not supporting—but may not publicly and explicitly express support for expanding OD.',
+        'Draw a clear line against all organizations that spread OD. Ensure OD does not spread to the general public.',
+        'Colleagues in suicide intervention and psychological aid shall treat patients with an OD history with care, persuade them gently, and never force or threaten their personal freedom and safety.',
+      ],
+      closing:
+        'This pact has no repeal clause. On April 12, 2026, the Emergency Committee ruled that the Overdose Non-proliferation Pact remains in force, a ruling not subject to review.',
+      sign: ['Overdose Non-proliferation Pact · In force', 'Made 2024.01 · Confirmed 2026.04.12'],
     },
   },
   statement: {
@@ -136,17 +199,29 @@ const NOTICES: Record<NoticeKey, Record<'zh' | 'en', NoticeCopy>> = {
 }
 
 function noticeKey(id: string | undefined): NoticeKey {
-  return id === 'statement' ? 'statement' : 'emergency'
+  if (id === 'statement') return 'statement'
+  if (id === 'treaty') return 'treaty'
+  return 'emergency'
 }
 
 export function noticeTitle(id: string | undefined, locale: 'zh' | 'en'): string {
   return NOTICES[noticeKey(id)][locale === 'en' ? 'en' : 'zh'].title
 }
 
+export function getNoticeItems(locale: 'zh' | 'en') {
+  return (['emergency', 'treaty', 'statement'] as NoticeKey[]).map((id) => ({
+    id,
+    to: `/notice/${NOTICE_PATHS[id]}`,
+    copy: NOTICES[id][locale === 'en' ? 'en' : 'zh'],
+  }))
+}
+
 export function NoticePage({ id }: { id?: string }) {
   const progress = useProgress()
   const key = noticeKey(id)
   const c = NOTICES[key][progress.locale === 'en' ? 'en' : 'zh']
+  const required = NOTICE_ACCESS[key]
+  const allowed = canAccess(required, progress.accessLevel)
 
   return (
     <div className="reader notice-reader" data-kind={key}>
@@ -164,41 +239,50 @@ export function NoticePage({ id }: { id?: string }) {
             <span className="notice-kicker">{c.kicker}</span>
             <h1 className="notice-title">{c.title}</h1>
             <p className="notice-subtitle">{c.subtitle}</p>
+            <div className="notice-access">
+              <AccessBadge level={required} />
+            </div>
           </header>
-          <span className="notice-stamp">{c.stamp}</span>
+          {allowed && <span className="notice-stamp">{c.stamp}</span>}
 
-          <dl className="notice-meta">
-            <div>
-              <dt>{c.dateLabel}</dt>
-              <dd>{c.dateValue}</dd>
-            </div>
-            <div>
-              <dt>{c.issuerLabel}</dt>
-              <dd>{c.issuerValue}</dd>
-            </div>
-            <div>
-              <dt>{c.relayLabel}</dt>
-              <dd>{c.relayValue}</dd>
-            </div>
-          </dl>
+          {allowed ? (
+            <>
+              <dl className="notice-meta">
+                <div>
+                  <dt>{c.dateLabel}</dt>
+                  <dd>{c.dateValue}</dd>
+                </div>
+                <div>
+                  <dt>{c.issuerLabel}</dt>
+                  <dd>{c.issuerValue}</dd>
+                </div>
+                <div>
+                  <dt>{c.relayLabel}</dt>
+                  <dd>{c.relayValue}</dd>
+                </div>
+              </dl>
 
-          {c.body.map((p, i) => (
-            <p key={i}>{p}</p>
-          ))}
+              {c.body.map((p, i) => (
+                <p key={i}>{p}</p>
+              ))}
 
-          <ul className="notice-decisions">
-            {c.decisions.map((item, i) => (
-              <li key={i}>{item}</li>
-            ))}
-          </ul>
+              <ul className="notice-decisions">
+                {c.decisions.map((item, i) => (
+                  <li key={i}>{item}</li>
+                ))}
+              </ul>
 
-          <p>{c.closing}</p>
+              <p>{c.closing}</p>
 
-          <footer className="notice-sign">
-            {c.sign[0]}
-            <br />
-            {c.sign[1]}
-          </footer>
+              <footer className="notice-sign">
+                {c.sign[0]}
+                <br />
+                {c.sign[1]}
+              </footer>
+            </>
+          ) : (
+            <AccessBlocked required={required} />
+          )}
         </article>
       </div>
     </div>
