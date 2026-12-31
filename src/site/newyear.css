@@ -1,0 +1,533 @@
+/* ==========================================================================
+   OverdoseWiki · 2027 新年主题（像素红金 + 飘雪 + 烟花）
+   仅作用于 .site 档案站外框；由 src/site/newYear.ts 的时间窗口控制。
+   ========================================================================== */
+
+.site[data-newyear='true'] {
+  --ny-red: #b3261e;
+  --ny-red-bright: #d4372b;
+  --ny-red-deep: #6f120f;
+  --ny-red-dark: #3a0c0b;
+  --ny-gold: #e0a92e;
+  --ny-gold-hi: #f6d06a;
+  --ny-gold-soft: #fbe7b5;
+  --ny-gold-deep: #8a5a0a;
+
+  --red: #b3261e;
+  --red-deep: #6f120f;
+  --red-wash: #f7dfc2;
+  --yellow: #d4a017;
+  --yellow2: #f3c95c;
+  --orange: #d99a26;
+  --orange-hi: #f2c552;
+  --orange-deep: #7a4a08;
+  --paper: #f0e4cf;
+  --paper2: #decfb5;
+  --paper3: #fbf2e1;
+
+  background:
+    radial-gradient(rgba(179, 38, 30, 0.06) 1px, transparent 1px) 0 0 / 16px 16px,
+    radial-gradient(ellipse 60% 42% at 10% 0%, rgba(224, 169, 46, 0.2), transparent 70%),
+    radial-gradient(ellipse 55% 40% at 92% 2%, rgba(179, 38, 30, 0.1), transparent 70%),
+    var(--paper);
+}
+
+/* ---- 顶栏 ---- */
+
+.site[data-newyear='true'] .top-strip {
+  background:
+    repeating-linear-gradient(90deg, rgba(246, 208, 106, 0.08) 0 1px, transparent 1px 4px),
+    linear-gradient(90deg, #3a0c0b, #1c0808 50%, #3a0c0b);
+  color: var(--ny-gold-soft);
+  border-bottom: 1px solid var(--ny-gold);
+}
+
+.site[data-newyear='true'] .ts-dim {
+  color: #a8733c;
+}
+
+.site[data-newyear='true'] .ts-link {
+  color: var(--ny-gold-soft);
+}
+
+.site[data-newyear='true'] .ts-link:hover {
+  color: #fff3c4;
+}
+
+/* ---- 页头 ---- */
+
+.site[data-newyear='true'] .site-header {
+  background:
+    repeating-linear-gradient(0deg, rgba(251, 231, 181, 0.045) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse 55% 130% at 82% -30%, rgba(224, 169, 46, 0.32), transparent 70%),
+    radial-gradient(ellipse 45% 110% at 12% 120%, rgba(212, 55, 43, 0.35), transparent 72%),
+    linear-gradient(180deg, #3f0e0c, #1e0909 74%);
+  border-bottom: 3px solid var(--ny-gold);
+}
+
+.site[data-newyear='true'] .brand-icon {
+  border-color: var(--ny-gold-soft);
+  box-shadow: 3px 3px 0 var(--ny-gold);
+}
+
+.site[data-newyear='true'] .brand-name {
+  color: #fff3d0;
+  animation: ny-glitch-flicker 7s steps(1) infinite;
+}
+
+.site[data-newyear='true'] .brand-sub {
+  color: var(--ny-gold-hi);
+}
+
+.site[data-newyear='true'] .wiki-search {
+  background: #1b0908;
+  border-color: #b8893a;
+  box-shadow:
+    2px 2px 0 #000,
+    0 0 0 2px rgba(224, 169, 46, 0.14);
+}
+
+.site[data-newyear='true'] .wiki-search:hover {
+  border-color: var(--ny-gold-hi);
+}
+
+.site[data-newyear='true'] .ws-placeholder {
+  color: #c9a56a;
+}
+
+.site[data-newyear='true'] .ws-key {
+  border-color: var(--ny-gold-deep);
+  color: var(--ny-gold-soft);
+}
+
+.site[data-newyear='true'] .ws-btn {
+  background: var(--ny-gold-hi);
+  border-color: var(--ny-gold-hi);
+  color: #3a1505;
+}
+
+/* ---- 侧栏与面板 ---- */
+
+.site[data-newyear='true'] .side-box {
+  border-color: var(--ny-red-deep);
+  background: linear-gradient(180deg, #fff8ea, var(--paper3) 42%);
+  box-shadow: 3px 3px 0 rgba(111, 18, 15, 0.28);
+}
+
+.site[data-newyear='true'] .side-title {
+  background: linear-gradient(90deg, #f8df9c, #efc45c);
+  border-bottom-color: var(--ny-red-deep);
+  color: #6f120f;
+}
+
+.site[data-newyear='true'] .side-title::before {
+  color: var(--ny-red);
+}
+
+/* ---- 页脚 ---- */
+
+.site[data-newyear='true'] .site-footer {
+  background: linear-gradient(180deg, #2a0b0a, #160707);
+  border-top: 4px solid var(--ny-gold);
+}
+
+.site[data-newyear='true'] .footer-icon {
+  border-color: var(--ny-gold-hi);
+}
+
+.site[data-newyear='true'] .footer-name {
+  color: var(--ny-gold-hi);
+}
+
+.site[data-newyear='true'] .footer-access {
+  color: #d9bc8c;
+}
+
+.site[data-newyear='true'] .footer-link {
+  color: #fbe7b5;
+}
+
+.site[data-newyear='true'] .footer-meta {
+  color: #b99a6e;
+}
+
+/* ---- 主页前言与卡片 ---- */
+
+.site[data-newyear='true'] .wiki-preface {
+  overflow: hidden;
+  border-color: var(--ny-red-deep);
+  background:
+    radial-gradient(circle at 84% 22%, rgba(224, 169, 46, 0.22), transparent 34%),
+    linear-gradient(135deg, rgba(255, 248, 232, 0.96) 0%, rgba(250, 232, 196, 0.94) 58%, rgba(246, 213, 150, 0.92) 100%);
+  box-shadow:
+    4px 4px 0 rgba(111, 18, 15, 0.32),
+    inset 0 0 0 2px rgba(224, 169, 46, 0.5);
+}
+
+.site[data-newyear='true'] .wiki-preface::before {
+  content: 'HAPPY NEW YEAR 2027';
+  color: var(--ny-red);
+}
+
+.site[data-newyear='true'] .wiki-preface .preface-text,
+.site[data-newyear='true'] .wiki-preface .preface-cta {
+  position: relative;
+  z-index: 1;
+}
+
+.site[data-newyear='true'] .preface-text h1.preface-lead {
+  color: #3f0c0a;
+  text-shadow:
+    3px 0 0 rgba(224, 169, 46, 0.55),
+    -3px 0 0 rgba(179, 38, 30, 0.22);
+}
+
+.site[data-newyear='true'] .preface-text p.preface-mirage {
+  color: #4a2a20;
+}
+
+.site[data-newyear='true'] .preface-text p.preface-mirage em {
+  background: linear-gradient(180deg, #f8d572, #e8b33a);
+  border-color: var(--ny-red-deep);
+  color: #3f0c0a;
+}
+
+.site[data-newyear='true'] .preface-cta {
+  border-left-color: var(--ny-red-deep);
+}
+
+.site[data-newyear='true'] .preface-cta .btn.btn-enter {
+  background: linear-gradient(180deg, #f6d06a, #e0a92e);
+  color: #3a1505;
+}
+
+.site[data-newyear='true'] .preface-cta .btn.btn-enter:hover {
+  background: linear-gradient(180deg, #ffe28a, #f0bd45);
+}
+
+.site[data-newyear='true'] .preface-cta .preface-cta-dlc:disabled,
+.site[data-newyear='true'] .preface-cta .preface-cta-dlc:disabled:hover,
+.site[data-newyear='true'] .preface-cta .preface-cta-dlc:disabled:active {
+  background: linear-gradient(180deg, #ecd59a, #d9bd7a);
+  color: #5b4a2c;
+}
+
+.site[data-newyear='true'] .wiki-front-cards .wiki-panel {
+  border-color: var(--ny-red-deep);
+  background: linear-gradient(180deg, #fff9ee, var(--paper3) 55%);
+  box-shadow: 4px 4px 0 rgba(111, 18, 15, 0.24);
+}
+
+.site[data-newyear='true'] .wiki-front-cards .wp-title {
+  background: linear-gradient(90deg, #f8df9c, #efc45c);
+  border-bottom-color: var(--ny-red-deep);
+  color: #6f120f;
+}
+
+.site[data-newyear='true'] .wiki-front-cards .wp-title span {
+  color: #8a1c15;
+}
+
+.site[data-newyear='true'] .wf-notices .wf-treaty-strip {
+  border-left-color: var(--ny-red);
+  background: linear-gradient(90deg, rgba(247, 223, 194, 0.62), rgba(251, 231, 181, 0.32));
+}
+
+.site[data-newyear='true'] .wf-notices .wf-treaty-strip:hover {
+  background: #fff6e0;
+}
+
+.site[data-newyear='true'] .wf-treaty-strip .treaty-title {
+  color: #3f0c0a;
+}
+
+.site[data-newyear='true'] .home-quote {
+  border-top-color: var(--ny-gold);
+}
+
+.site[data-newyear='true'] .home-quote blockquote {
+  color: #4a1f18;
+}
+
+/* ---- 新年横幅与倒计时 ---- */
+
+.ny-bar {
+  position: relative;
+  z-index: 9;
+  overflow: hidden;
+  color: #fbe7b5;
+  background:
+    repeating-linear-gradient(90deg, rgba(251, 231, 181, 0.05) 0 1px, transparent 1px 4px),
+    linear-gradient(90deg, #5c0e0c 0%, #a8241c 28%, #7a1410 55%, #a8241c 78%, #5c0e0c 100%);
+  border-bottom: 2px solid var(--ny-gold, #e0a92e);
+  box-shadow: 0 1px 0 #3a0c0b;
+}
+
+.ny-bar-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 4px 24px 5px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 16px;
+  flex-wrap: wrap;
+  font-family: var(--p16);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.ny-bar-left {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+
+.ny-bar-spark {
+  color: var(--ny-gold-hi, #f6d06a);
+  font-size: 12px;
+  line-height: 1;
+  animation: blink 1.15s steps(1) infinite;
+}
+
+.ny-bar-title {
+  color: #fff3cf;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.ny-bar-digits {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.ny-num {
+  display: inline-block;
+  min-width: 2ch;
+  margin: 0 1px;
+  padding: 0 4px;
+  background: #1c0808;
+  border: 1px solid var(--ny-gold, #e0a92e);
+  color: #ffe28a;
+  font-family: var(--p16);
+  font-size: 16px;
+  line-height: 22px;
+  text-align: center;
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.38);
+  font-variant-numeric: tabular-nums;
+}
+
+.ny-sep {
+  color: var(--ny-gold-hi, #f6d06a);
+}
+
+.ny-unit {
+  margin: 0 2px 0 4px;
+  color: #f6d98f;
+  font-size: 16px;
+}
+
+.ny-bar-greet {
+  color: var(--ny-gold-soft, #fbe7b5);
+  font-family: var(--f12);
+  font-size: 12px;
+  line-height: 24px;
+  letter-spacing: 1px;
+}
+
+.ny-bar-greet::before {
+  content: '·';
+  margin-right: 4px;
+  color: var(--ny-gold-hi, #f6d06a);
+}
+
+.ny-bar-right {
+  font-family: var(--f12);
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 3px;
+  color: var(--ny-gold-hi, #f6d06a);
+  white-space: nowrap;
+}
+
+.ny-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---- 像素飘雪 ---- */
+
+.ny-snow {
+  position: fixed;
+  inset: 0;
+  z-index: 8;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ny-flake {
+  position: absolute;
+  top: 0;
+  left: var(--x);
+  width: var(--size);
+  height: var(--size);
+  background: var(--color);
+  opacity: var(--opacity);
+  animation: ny-snow-fall var(--dur) linear var(--delay) infinite;
+  will-change: transform;
+}
+
+@keyframes ny-snow-fall {
+  0% {
+    transform: translate3d(0, -10vh, 0);
+  }
+  100% {
+    transform: translate3d(var(--drift), 110vh, 0);
+  }
+}
+
+/* ---- 像素烟花 ---- */
+
+.ny-fireworks {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ny-fireworks-hero {
+  z-index: 0;
+  opacity: 0.6;
+}
+
+.ny-fireworks-bar {
+  opacity: 0.8;
+}
+
+.ny-burst {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 0;
+  height: 0;
+  color: #f6d06a;
+}
+
+.ny-particle {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  width: var(--size);
+  height: var(--size);
+  background: currentColor;
+  opacity: 0;
+  animation: ny-particle var(--dur) steps(14, end) var(--delay) infinite both;
+}
+
+@keyframes ny-particle {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+  55% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--dx), var(--dy)) scale(0.35);
+    opacity: 0;
+  }
+}
+
+@keyframes ny-glitch-flicker {
+  0%,
+  91%,
+  96%,
+  100% {
+    transform: none;
+    text-shadow:
+      2px 0 0 rgba(246, 208, 106, 0.85),
+      -2px 0 0 rgba(212, 55, 43, 0.8);
+  }
+  92% {
+    transform: translate(1px, 0);
+    text-shadow:
+      -4px 0 0 rgba(246, 208, 106, 0.95),
+      4px 0 0 rgba(212, 55, 43, 0.9);
+  }
+  93% {
+    transform: translate(-1px, 0);
+    text-shadow:
+      3px 0 0 rgba(246, 208, 106, 0.95),
+      -3px 0 0 rgba(212, 55, 43, 0.9);
+  }
+  94% {
+    transform: translate(0, 1px);
+    text-shadow:
+      2px 0 0 rgba(246, 208, 106, 0.85),
+      -2px 0 0 rgba(212, 55, 43, 0.8);
+  }
+  95% {
+    transform: none;
+  }
+}
+
+/* ---- 响应式 ---- */
+
+@media (max-width: 760px) {
+  .ny-bar-inner {
+    padding: 4px 16px 5px;
+  }
+
+  .ny-fireworks-hero {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .ny-bar-inner {
+    justify-content: center;
+  }
+
+  .ny-bar-right,
+  .ny-bar-fx {
+    display: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .ny-num {
+    padding: 0 3px;
+  }
+
+  .ny-bar-greet::before {
+    display: none;
+  }
+}
+
+/* ---- 减少动态效果 ---- */
+
+html[data-reduce-motion='true'] .ny-snow,
+html[data-reduce-motion='true'] .ny-fireworks,
+html[data-reduce-motion='true'] .ny-bar-spark {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ny-snow,
+  .ny-fireworks,
+  .ny-bar-spark {
+    display: none;
+  }
+}

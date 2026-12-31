@@ -15,6 +15,7 @@ import {
   type FontSize,
 } from './store'
 import { PageHead } from './ui'
+import { NewYearHeroFireworks } from './NewYearTheme'
 
 function Blocks({ blocks }: { blocks: Block[] }) {
   return (
@@ -151,6 +152,7 @@ export function HomePage() {
   return (
     <>
       <section className="wiki-preface">
+        <NewYearHeroFireworks />
         <div className="preface-text">
           <h1 className="preface-lead">
             {t('你推开了一扇虚掩着的门，')}
@@ -530,6 +532,22 @@ export function SettingsPage() {
             <div className="row-label">
               <b>{t('使用资源')}</b>
               <span>{t('GNU Unifont 16px 子集（正文/界面）· Fusion Pixel 12（小标签）')}</span>
+            </div>
+          </div>
+          <div className="row">
+            <div className="row-label">
+              <b>{t('音乐')}</b>
+              <span>
+                {t('音乐由 Mettbowle 提供')} ·{' '}
+                <a
+                  className="settings-credit-link"
+                  href="https://b23.tv/9DB1rtH"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  https://b23.tv/9DB1rtH
+                </a>
+              </span>
             </div>
           </div>
         </section>

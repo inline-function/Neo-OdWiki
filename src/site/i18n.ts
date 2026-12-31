@@ -566,6 +566,7 @@ export const EN_UI: Record<string, string> = {
   关于: 'About',
   'OverdoseWiki · v0.3。': 'OverdoseWiki · v0.3.',
   使用资源: 'Resources used',
+  '音乐由 Mettbowle 提供': 'Music provided by Mettbowle',
   'GNU Unifont 16px 子集（正文/界面）· Fusion Pixel 12（小标签）':
     'GNU Unifont 16px subset (body / interface) · Fusion Pixel 12 (small labels)',
 
@@ -692,4 +693,10 @@ export const EN_UI: Record<string, string> = {
   快捷方式: 'Shortcut',
   '没有找到相关结果。': 'No results found.',
   '无法打开该地址：{url}': 'Cannot open this address: {url}',
+  // ---- 2027 新年主题 ----
+  '2027 新年倒计时': '2027 New Year Countdown',
+  '距离 2027 年还有 {time}': '{time} until 2027',
+  '2027 新年快乐': 'Happy New Year 2027',
+  '愿新的一年平安顺遂': 'Wishing you a peaceful year ahead',
+  天: 'd',
 }

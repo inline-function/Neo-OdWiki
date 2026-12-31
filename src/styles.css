@@ -2510,6 +2510,19 @@ kbd {
   color: var(--muted);
 }
 
+.settings-credit-link {
+  color: var(--blue);
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.settings-credit-link:hover,
+.settings-credit-link:focus-visible {
+  color: var(--red);
+  outline: none;
+}
+
 .toggle {
   position: relative;
   width: 56px;

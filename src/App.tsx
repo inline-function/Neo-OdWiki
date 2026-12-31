@@ -1,7 +1,10 @@
 import { useEffect, useState } from 'react'
 import './styles.css'
 import './site/scp.css'
+import './site/newyear.css'
 import { Footer, Sidebar, SiteHeader, Toast, TopStrip } from './site/chrome'
+import { NewYearBar, NewYearSnow } from './site/NewYearTheme'
+import { useNewYearTheme } from './site/newYear'
 import { showToast } from './site/toast'
 import { setLocale, t, type Locale } from './site/i18n'
 import { ConsentModal, SearchOverlay } from './site/overlays'
@@ -81,6 +84,7 @@ export default function App() {
   const springWindWon = useSpringWindWon()
   const osRoute = route.name === 'os'
   const siteRoute = route.name !== 'play' && route.name !== 'scene' && !osRoute
+  const newYearTheme = useNewYearTheme()
   const mainStoryDone = STORY_CHAPTERS.every((chapter) => !!progress.story.chapters[chapter.id]?.done)
   const showEndingNote = progress.accessLevel === 'Delta' && mainStoryDone && springWindWon
   const bgmTrack = siteRoute ? WIKI_TRACK : osRoute && osState.music ? OS_TRACK : null
@@ -180,8 +184,9 @@ export default function App() {
   }
 
   return (
-    <div className="site">
+    <div className="site" data-newyear={newYearTheme ? 'true' : undefined}>
       <div className="scanlines" aria-hidden="true" />
+      {newYearTheme && <NewYearSnow />}
       <TopStrip
         fullscreen={siteFullscreen}
         onMinimize={minimizeSite}
@@ -189,6 +194,7 @@ export default function App() {
         onClose={closeSiteToDesktop}
         onLogin={() => setLoginRequest({})}
       />
+      {newYearTheme && <NewYearBar />}
       <SiteHeader onSearch={() => setSearchOpen(true)} />
       <div className="wiki-body">
         <Sidebar route={route} />
