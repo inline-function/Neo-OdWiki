@@ -1,3 +1,4 @@
+import { TEXT } from '../../texts/text'
 import { t } from '../i18n'
 import { useProgress } from '../store'
 import type { OsAppId } from './osData'
@@ -15,7 +16,7 @@ export function InvestigationNote({ onOpenApp }: { onOpenApp: (id: OsAppId) => v
     <aside className="investigation-note" aria-live="polite">
       <div className="investigation-head">
         <span>{t('调查笔记')}</span>
-        {gamma && <span className="investigation-tag">Gamma</span>}
+        {gamma && <span className="investigation-tag">{TEXT.os_InvestigationNote.InvestigationNote}</span>}
       </div>
       {gamma ? (
         <>
@@ -38,7 +39,7 @@ export function InvestigationNote({ onOpenApp }: { onOpenApp: (id: OsAppId) => v
           <p>{t('居民账户只到 Beta。要拿 Gamma，得从站点后台走。')}</p>
           <ol className="investigation-steps">
             <li className={installed ? 'done' : 'active'}>
-              <span className="investigation-step-no">{installed ? '✓' : '1'}</span>
+              <span className="investigation-step-no">{installed ? TEXT.os_InvestigationNote.InvestigationNote_2 : TEXT.os_InvestigationNote.InvestigationNote_3}</span>
               <div>
                 <strong>{t('打开浏览器，搜索并下载 Catalyst')}</strong>
                 {!installed && (
@@ -53,7 +54,7 @@ export function InvestigationNote({ onOpenApp }: { onOpenApp: (id: OsAppId) => v
               </div>
             </li>
             <li className={!installed ? 'pending' : 'active'}>
-              <span className="investigation-step-no">2</span>
+              <span className="investigation-step-no">{TEXT.os_InvestigationNote.InvestigationNote_4}</span>
               <div>
                 <strong>{t('打开 Catalyst，编写并运行入侵脚本')}</strong>
                 {installed && (
@@ -68,7 +69,7 @@ export function InvestigationNote({ onOpenApp }: { onOpenApp: (id: OsAppId) => v
               </div>
             </li>
             <li className="pending">
-              <span className="investigation-step-no">3</span>
+              <span className="investigation-step-no">{TEXT.os_InvestigationNote.InvestigationNote_5}</span>
               <div>
                 <strong>{t('返回档案站，查看 Gamma 级文章')}</strong>
               </div>

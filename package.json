@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "vite",
     "sync:springwind": "node scripts/sync-springwind.mjs",
-    "build": "tsc --noEmit && vite build",
+    "texts:sync": "node scripts/sync-texts.mjs",
+    "texts:check": "node scripts/check-texts.mjs && node --test scripts/texts.test.mjs",
+    "build": "node scripts/check-texts.mjs && tsc --noEmit && vite build",
     "preview": "vite preview"
   },
   "dependencies": {

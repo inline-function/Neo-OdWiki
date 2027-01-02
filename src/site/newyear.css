@@ -165,7 +165,7 @@
 }
 
 .site[data-newyear='true'] .wiki-preface::before {
-  content: 'HAPPY NEW YEAR 2027';
+  content: var(--text-new-year);
   color: var(--ny-red);
 }
 

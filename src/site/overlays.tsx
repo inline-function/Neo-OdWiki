@@ -1,3 +1,4 @@
+import { TEXT } from '../texts/text'
 import { useEffect, useRef, useState } from 'react'
 import { canAccess, type AccessLevel } from './access'
 import { t } from './i18n'
@@ -9,18 +10,18 @@ import { IconSearch } from './ui'
 const CONSENT_SECTIONS = [
   {
     no: '01',
-    title: '虚构与改编',
-    text: '本作根据真实文本与故事改编，但和现实不完全一样。人物、对话、情节做过故事化处理，有些药理设定是虚构的。这些话只说一次，之后不再提醒。',
+    title: TEXT.ui["虚构与改编"].zh,
+    text: TEXT.ui["本作根据真实文本与故事改编，但和现实不完全一样。人物、对话、情节做过故事化处理，有些药理设定是虚构的。这些话只说一次，之后不再提醒。"].zh,
   },
   {
     no: '02',
-    title: '心理与内容警告',
-    text: '本作包含精神痛苦、自杀、自残、血腥、药物滥用和死亡的描写，也可能有强暗示、会触发不适的段落。如果你现在状态不太好，先想清楚要不要继续；难受的话，找身边信得过的人说一声。',
+    title: TEXT.ui["心理与内容警告"].zh,
+    text: TEXT.ui["本作包含精神痛苦、自杀、自残、血腥、药物滥用和死亡的描写，也可能有强暗示、会触发不适的段落。如果你现在状态不太好，先想清楚要不要继续；难受的话，找身边信得过的人说一声。"].zh,
   },
   {
     no: '03',
-    title: '隐私与边界',
-    text: '这里没有服务器，没有账号，不收集也不上传你输入的东西；进度和设置只留在本机浏览器，清除浏览器数据后会丢。页面上的药名、数字和做法都只是故事，不是让你照着做的指南；这里也不提供获取渠道。',
+    title: TEXT.ui["隐私与边界"].zh,
+    text: TEXT.ui["这里没有服务器，没有账号，不收集也不上传你输入的东西；进度和设置只留在本机浏览器，清除浏览器数据后会丢。页面上的药名、数字和做法都只是故事，不是让你照着做的指南；这里也不提供获取渠道。"].zh,
   },
 ]
 
@@ -35,9 +36,9 @@ export function ConsentModal() {
         <div className="win-bar" aria-hidden="true">
           <span className="win-title">{t('ODW // 游玩声明 v1 — odw.local/start')}</span>
           <span className="win-btns">
-            <i>_</i>
-            <i>□</i>
-            <i>×</i>
+            <i>{TEXT.overlays.ConsentModal}</i>
+            <i>{TEXT.overlays.ConsentModal_2}</i>
+            <i>{TEXT.overlays.ConsentModal_3}</i>
           </span>
         </div>
         <div className="win-body consent paper">
@@ -135,7 +136,7 @@ export function SearchOverlay({
         <div className="win-bar">
           <span className="win-title">{t('搜索 — odw.local')}</span>
           <button type="button" className="win-close" onClick={onClose} aria-label={t('关闭搜索')}>
-            ×
+            {TEXT.overlays.SearchOverlay}
           </button>
         </div>
         <div className="win-body search-panel">
@@ -151,7 +152,7 @@ export function SearchOverlay({
               spellCheck={false}
             />
             <button type="button" className="search-esc" onClick={onClose}>
-              ESC
+              {TEXT.overlays.SearchOverlay_2}
             </button>
           </div>
           <div className="search-results" role="listbox">
@@ -181,20 +182,20 @@ export function SearchOverlay({
                   <span className="sr-title">{hit.title}</span>
                   <span className="sr-meta">{hit.meta}</span>
                 </span>
-                <span className="sr-arrow">→</span>
+                <span className="sr-arrow">{TEXT.overlays.SearchOverlay_3}</span>
               </button>
             ))}
           </div>
           <div className="search-foot">
             <span>
-              <kbd>↑</kbd>
-              <kbd>↓</kbd> {t('选择')}
+              <kbd>{TEXT.overlays.SearchOverlay_4}</kbd>
+              <kbd>{TEXT.overlays.SearchOverlay_5}</kbd> {t('选择')}
             </span>
             <span>
-              <kbd>Enter</kbd> {t('打开')}
+              <kbd>{TEXT.overlays.SearchOverlay_6}</kbd> {t('打开')}
             </span>
             <span>
-              <kbd>Esc</kbd> {t('关闭')}
+              <kbd>{TEXT.overlays.SearchOverlay_7}</kbd> {t('关闭')}
             </span>
           </div>
         </div>

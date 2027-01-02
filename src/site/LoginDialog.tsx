@@ -1,3 +1,4 @@
+import { TEXT } from '../texts/text'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { AccessBadge } from './accessUi'
 import { t } from './i18n'
@@ -77,7 +78,7 @@ export function LoginDialog({
         <div className="win-bar">
           <span className="win-title">{t('odw.local // 站点登录')}</span>
           <button type="button" className="win-close" onClick={onClose} aria-label={t('关闭登录')}>
-            ×
+            {TEXT.LoginDialog.LoginDialog}
           </button>
         </div>
         <div className="win-body login-panel">
@@ -122,7 +123,7 @@ export function LoginDialog({
                     ref={inputRef}
                     value={username}
                     onChange={(e) => setUsername(e.target.value)}
-                    placeholder="resident_####"
+                    placeholder={TEXT.LoginDialog.LoginDialog_placeholder}
                     autoComplete="off"
                     spellCheck={false}
                   />
@@ -133,7 +134,7 @@ export function LoginDialog({
                     type="password"
                     value={code}
                     onChange={(e) => setCode(e.target.value)}
-                    placeholder="••••"
+                    placeholder={TEXT.LoginDialog.LoginDialog_placeholder_2}
                     autoComplete="off"
                   />
                 </label>

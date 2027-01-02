@@ -1,3 +1,4 @@
+import { TEXT } from '../texts/text'
 import { ACCESS_LABELS } from './access'
 import { asset } from './asset'
 import { getEntry } from './content'
@@ -25,13 +26,13 @@ export function TopStrip({
     <div className="top-strip">
       <div className="top-strip-inner">
         <span className="ts-left">
-          odw.local <span className="ts-dim">//</span> {t('档案站')} <span className="ts-dim">·</span>{' '}
+          {TEXT.chrome.TopStrip}<span className="ts-dim">{TEXT.chrome.TopStrip_2}</span> {t('档案站')} <span className="ts-dim">{TEXT.chrome.TopStrip_3}</span>{' '}
           {progress.login
             ? progress.login.level === 'Gamma'
               ? t('站务模式')
               : t('居民模式')
             : t('访客模式')}
-          <span className="ts-dim">/</span>
+          <span className="ts-dim">{TEXT.chrome.TopStrip_4}</span>
           <button type="button" className="ts-link" onClick={onLogin}>
             {progress.login ? t('账户') : t('登录')}
           </button>
@@ -41,11 +42,11 @@ export function TopStrip({
             type="button"
             className="ts-link"
             onClick={() => patchProgress({ locale: progress.locale === 'zh' ? 'en' : 'zh' })}
-            aria-label="Switch language"
+            aria-label={TEXT.chrome.TopStrip_aria_label}
           >
-            {progress.locale === 'zh' ? 'EN' : '中文'}
+            {progress.locale === 'zh' ? TEXT.chrome.TopStrip_5 : TEXT.chrome.TopStrip_6}
           </button>
-          <span className="ts-dim">/</span>
+          <span className="ts-dim">{TEXT.chrome.TopStrip_4}</span>
           <button
             type="button"
             className="ts-link ts-link-music"
@@ -54,7 +55,7 @@ export function TopStrip({
           >
             {t('音乐')}
           </button>
-          <span className="ts-dim">/</span>
+          <span className="ts-dim">{TEXT.chrome.TopStrip_4}</span>
           <a className="ts-link" href="#/settings">
             {t('设置')}
           </a>
@@ -66,7 +67,7 @@ export function TopStrip({
               aria-label={t('最小化窗口')}
               title={t('最小化窗口')}
             >
-              _
+              {TEXT.chrome.TopStrip_7}
             </button>
             <button
               type="button"
@@ -75,7 +76,7 @@ export function TopStrip({
               aria-label={fullscreen ? t('还原窗口') : t('最大化窗口')}
               title={fullscreen ? t('还原窗口') : t('最大化窗口')}
             >
-              {fullscreen ? '❐' : '□'}
+              {fullscreen ? TEXT.chrome.TopStrip_8 : TEXT.chrome.TopStrip_9}
             </button>
             <button
               type="button"
@@ -84,7 +85,7 @@ export function TopStrip({
               aria-label={t('关闭窗口')}
               title={t('关闭窗口')}
             >
-              ×
+              {TEXT.chrome.TopStrip_10}
             </button>
           </span>
         </span>
@@ -108,15 +109,15 @@ export function SiteHeader({ onSearch }: { onSearch: () => void }) {
             />
           </span>
           <span className="brand-text">
-            <span className="brand-name" data-text="OverdoseWiki">
-              OverdoseWiki
+            <span className="brand-name" data-text={TEXT.chrome.SiteHeader_data_text}>
+              {TEXT.chrome.SiteHeader}
             </span>
             <span className="brand-sub">{t('研究、减害、恢复')}</span>
           </span>
         </a>
         <button type="button" className="wiki-search" onClick={onSearch} aria-label={t('搜索档案')}>
           <span className="ws-placeholder">{t('搜索公告、新闻、部门…')}</span>
-          <span className="ws-key">/</span>
+          <span className="ws-key">{TEXT.chrome.SiteHeader_2}</span>
           <span className="ws-btn">
             <IconSearch size={13} /> {t('搜索')}
           </span>
@@ -126,15 +127,15 @@ export function SiteHeader({ onSearch }: { onSearch: () => void }) {
   )
 }
 
-const REF_CATS = ['药品', '主观效应', '文章'] as const
+const REF_CATS = ['药品', '主观效应', '文章', '报告'] as const
 
 const PRIMERS: { id: string; label: string }[] = [
-  { id: 'e-psychopathology', label: '精神病理学' },
-  { id: 'e-pharmacokinetics', label: '药代动力学' },
-  { id: 'e-pharmacodynamics', label: '药效动力学' },
-  { id: 'e-medicinal-chem', label: '药物化学' },
-  { id: 'e-cbt', label: '认知行为疗法' },
-  { id: 'e-psychodynamics', label: '精神动力学' },
+  { id: 'e-psychopathology', label: TEXT.ui["精神病理学"].zh },
+  { id: 'e-pharmacokinetics', label: TEXT.ui["药代动力学"].zh },
+  { id: 'e-pharmacodynamics', label: TEXT.ui["药效动力学"].zh },
+  { id: 'e-medicinal-chem', label: TEXT.ui["药物化学"].zh },
+  { id: 'e-cbt', label: TEXT.ui["认知行为疗法"].zh },
+  { id: 'e-psychodynamics', label: TEXT.ui["精神动力学"].zh },
 ]
 
 export function Sidebar({ route }: { route: Route }) {
@@ -153,7 +154,7 @@ export function Sidebar({ route }: { route: Route }) {
               aria-pressed={progress.locale === 'zh'}
               onClick={() => patchProgress({ locale: 'zh' })}
             >
-              中文
+              {TEXT.chrome.Sidebar}
             </button>
           </li>
           <li>
@@ -163,7 +164,7 @@ export function Sidebar({ route }: { route: Route }) {
               aria-pressed={progress.locale === 'en'}
               onClick={() => patchProgress({ locale: 'en' })}
             >
-              English
+              {TEXT.chrome.Sidebar_2}
             </button>
           </li>
         </ul>
@@ -251,10 +252,10 @@ export function Footer() {
           />
           <div>
             <div className="footer-name">
-              OverdoseWiki <span>· {t('药物档案站')}</span>
+              {TEXT.chrome.Footer}<span>{TEXT.chrome.footerSubtitleSeparator}{t('药物档案站')}</span>
             </div>
             <div className="footer-access" aria-live="polite">
-              {t('访问等级')} <strong>{progress.accessLevel}</strong> · {t(ACCESS_LABELS[progress.accessLevel])}
+              {t('访问等级')} <strong>{progress.accessLevel}</strong>{TEXT.chrome.Footer_2}{t(ACCESS_LABELS[progress.accessLevel])}
             </div>
           </div>
         </div>

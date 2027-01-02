@@ -1,3 +1,4 @@
+import { TEXT } from '../../../texts/text'
 import { useEffect, useMemo, useState } from 'react'
 import { asset } from '../../asset'
 import { t } from '../../i18n'
@@ -101,7 +102,7 @@ export function ThisPc({
           aria-label={t('返回上一级')}
           title={t('返回上一级')}
         >
-          ←
+          {TEXT.os_apps_ThisPc.ThisPc}
         </button>
         <nav className="os-crumbs" aria-label={t('当前位置')}>
           <button type="button" onClick={() => goTo([])}>
@@ -110,7 +111,7 @@ export function ThisPc({
           {trail?.map((node, index) => (
             <span key={node.id} className="os-crumb-group">
               <span className="os-crumb-sep" aria-hidden="true">
-                /
+                {TEXT.os_apps_ThisPc.ThisPc_2}
               </span>
               <button type="button" onClick={() => goTo(path.slice(0, index + 1))}>
                 {pick(node.name, locale)}

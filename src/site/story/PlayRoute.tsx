@@ -1,3 +1,4 @@
+import { TEXT, formatGameText } from '../../texts/text'
 import { useCallback, useEffect, useMemo, useRef, useState, type MouseEvent } from 'react'
 import { asset } from '../asset'
 import { ConsentModal } from '../overlays'
@@ -497,7 +498,7 @@ function StoryPlayer({ chapterId = 'higan' }: { chapterId?: string }) {
           <header className="play-hud">
             <div className="play-hud-inner">
               <a className="play-back" href="#/home">
-                ← {t('返回档案')}
+                {TEXT.story_PlayRoute.StoryPlayer}{t('返回档案')}
               </a>
               <div className="play-hud-center">
                 <span className="play-hud-pip" aria-hidden="true" />
@@ -652,7 +653,7 @@ function StoryPlayer({ chapterId = 'higan' }: { chapterId?: string }) {
     <header className="play-hud">
       <div className="play-hud-inner">
         <a className="play-back" href="#/home">
-          ← {t('返回档案')}
+          {TEXT.story_PlayRoute.renderHud}{t('返回档案')}
         </a>
         <div className="play-hud-center">
           <span className="play-hud-pip" aria-hidden="true" />
@@ -665,7 +666,7 @@ function StoryPlayer({ chapterId = 'higan' }: { chapterId?: string }) {
                 <>
                   <span className="play-hud-time">{sceneMeta.time}</span>
                   <span className="play-hud-sep" aria-hidden="true">
-                    /
+                    {TEXT.story_PlayRoute.renderHud_2}
                   </span>
                 </>
               )}
@@ -729,7 +730,7 @@ function StoryPlayer({ chapterId = 'higan' }: { chapterId?: string }) {
           {shown}
           {typing && (
             <span className="story-caret" aria-hidden="true">
-              ▌
+              {TEXT.story_PlayRoute.typed}
             </span>
           )}
         </span>
@@ -814,7 +815,7 @@ function StoryPlayer({ chapterId = 'higan' }: { chapterId?: string }) {
           <main className="play-cover-body">
             <div className="play-cover-block">
               <p className="play-cover-kicker">
-                {t('剧情档案')} / {chapterMeta.numberLabel}
+                {t('剧情档案')}{TEXT.story_PlayRoute.StoryPlayer_2}{chapterMeta.numberLabel}
               </p>
               <h1 className={`play-cover-title${Array.from(chapterMeta.title).length > 5 ? ' is-long' : ''}`}>
                 {chapterMeta.title}
@@ -833,7 +834,7 @@ function StoryPlayer({ chapterId = 'higan' }: { chapterId?: string }) {
                 >
                   {t('开始阅读')}
                   <span className="play-start-arrow" aria-hidden="true">
-                    ▶
+                    {TEXT.story_PlayRoute.StoryPlayer_3}
                   </span>
                 </button>
                 <a className="play-cover-back" href="#/home">
@@ -854,7 +855,7 @@ function StoryPlayer({ chapterId = 'higan' }: { chapterId?: string }) {
                 {t('终')}
               </div>
               <p className="play-end-kicker">
-                {chapterMeta.numberLabel} · {t('终')}
+                {chapterMeta.numberLabel}{TEXT.story_PlayRoute.StoryPlayer_4}{t('终')}
               </p>
               <h1 className="play-end-title">{chapterMeta.title}</h1>
               <div className="play-cover-rule" aria-hidden="true" />
@@ -863,8 +864,8 @@ function StoryPlayer({ chapterId = 'higan' }: { chapterId?: string }) {
               <div className="play-end-actions">
                 {nextChapter && nextChapterMeta && (
                   <a className="btn btn-enter play-end-next-btn" href={`#/play/${nextChapter.id}`}>
-                    {t('下一章')} · {nextChapterMeta.title}
-                    <span aria-hidden="true"> ▸</span>
+                    {t('下一章')}{TEXT.story_PlayRoute.StoryPlayer_4}{nextChapterMeta.title}
+                    <span aria-hidden="true">{TEXT.story_PlayRoute.StoryPlayer_5}</span>
                   </a>
                 )}
                 {!nextChapter && (
@@ -1001,7 +1002,7 @@ function StoryPlayer({ chapterId = 'higan' }: { chapterId?: string }) {
                 onClick={() => setMenuOpen(false)}
                 aria-label={t('关闭')}
               >
-                ×
+                {TEXT.story_PlayRoute.StoryPlayer_6}
               </button>
             </div>
             <div className="story-menu-chapter">{chapterLabel}</div>
@@ -1051,7 +1052,7 @@ function StoryPlayer({ chapterId = 'higan' }: { chapterId?: string }) {
                         className={progress.fontSize === size ? 'active' : undefined}
                         onClick={() => patchProgress({ fontSize: size })}
                       >
-                        {t(size === 'sm' ? '小' : size === 'md' ? '中' : '大')}
+                        {t(size === 'sm' ? TEXT.ui["小"].zh : size === 'md' ? TEXT.ui["中"].zh : TEXT.ui["大"].zh)}
                       </button>
                     ))}
                   </div>
@@ -1102,7 +1103,7 @@ function StoryPlayer({ chapterId = 'higan' }: { chapterId?: string }) {
                 onClick={() => setBacklogOpen(false)}
                 aria-label={t('关闭')}
               >
-                ×
+                {TEXT.story_PlayRoute.StoryPlayer_6}
               </button>
             </div>
             <div className="story-backlog-body">
@@ -1114,7 +1115,7 @@ function StoryPlayer({ chapterId = 'higan' }: { chapterId?: string }) {
                 >
                   {item.who !== 'narrator' ? (
                     <span className="story-log-who">
-                      {item.meta ? `${item.meta} · ` : ''}
+                      {item.meta ? formatGameText(TEXT.story_PlayRoute.StoryPlayer_7, [item.meta]) : ''}
                       {t(STORY_WHO_NAME[item.who])}
                     </span>
                   ) : (

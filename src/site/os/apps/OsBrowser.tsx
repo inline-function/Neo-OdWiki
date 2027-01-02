@@ -1,3 +1,4 @@
+import { TEXT } from '../../../texts/text'
 import { useEffect, useState, type FormEvent } from 'react'
 import { t } from '../../i18n'
 import { patchProgress, useProgress } from '../../store'
@@ -121,7 +122,7 @@ export function OsBrowser() {
             aria-label={t('关闭标签页')}
             title={t('关闭标签页')}
           >
-            ×
+            {TEXT.os_apps_OsBrowser.OsBrowser}
           </button>
         </div>
         <button
@@ -131,7 +132,7 @@ export function OsBrowser() {
           aria-label={t('新标签页')}
           title={t('新标签页')}
         >
-          +
+          {TEXT.os_apps_OsBrowser.OsBrowser_2}
         </button>
       </div>
 
@@ -220,7 +221,7 @@ export function OsBrowser() {
                     className="os-search-result"
                     onClick={() => navigate(CATALYST_URL)}
                   >
-                    <span className="os-search-result-title">Catalyst 1.4 — {t('旧网软件站')}</span>
+                    <span className="os-search-result-title">{TEXT.os_apps_OsBrowser.OsBrowser_3}{t('旧网软件站')}</span>
                     <span className="os-search-result-url">{CATALYST_URL}</span>
                     <span className="os-search-result-desc">
                       {t('一个适合旧系统的 Kotlin 脚本编辑器。')}
@@ -237,10 +238,10 @@ export function OsBrowser() {
           <div className="os-browser-page os-soft-page">
             <div className="os-page-url">{currentUrl}</div>
             <div className="os-soft-card">
-              <span className="os-soft-kicker">{t('旧网软件站')} // {t('开发工具')}</span>
-              <h2>Catalyst 1.4</h2>
+              <span className="os-soft-kicker">{t('旧网软件站')}{TEXT.os_apps_OsBrowser.OsBrowser_4}{t('开发工具')}</span>
+              <h2>{TEXT.os_apps_OsBrowser.OsBrowser_5}</h2>
               <p className="os-page-lead">{t('一个适合旧系统的 Kotlin 脚本编辑器。')}</p>
-              <p className="os-soft-meta">Kotlin Script · 14.2 MB · OldWeb Installer</p>
+              <p className="os-soft-meta">{TEXT.os_apps_OsBrowser.OsBrowser_6}</p>
               {progress.ideInstalled ? (
                 <div className="os-soft-installed">{t('已安装 Catalyst · 桌面已生成图标')}</div>
               ) : (

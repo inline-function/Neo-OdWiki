@@ -1,3 +1,4 @@
+import { TEXT } from '../../texts/text'
 import { useEffect, useState } from 'react'
 import { ConsentModal } from '../overlays'
 import { t } from '../i18n'
@@ -10,21 +11,21 @@ import './story.css'
 
 const PREVIEW_LINES: Partial<Record<StorySpeaker, Record<string, string>>> = {
   goto: {
-    main: '来得及。总是来得及的。',
-    soft: '来得及。总是来得及的。',
-    tired: '今天怎么样？吃了没？明天继续。',
+    main: TEXT.ui["来得及。总是来得及的。"].zh,
+    soft: TEXT.ui["来得及。总是来得及的。"].zh,
+    tired: TEXT.ui["今天怎么样？吃了没？明天继续。"].zh,
   },
   higan: {
-    main: '老师，你还好吗？今天都没回我……',
-    soft: '好舒服……像夏天舒爽的微风轻轻抚过身体。',
-    intense: '老师，如果我死了，你会难过多久？',
-    tired: '老师……我撑不住了。这次不用来找我了。',
+    main: TEXT.ui["老师，你还好吗？今天都没回我……"].zh,
+    soft: TEXT.ui["好舒服……像夏天舒爽的微风轻轻抚过身体。"].zh,
+    intense: TEXT.ui["老师，如果我死了，你会难过多久？"].zh,
+    tired: TEXT.ui["老师……我撑不住了。这次不用来找我了。"].zh,
   },
   ayaka: {
-    main: '大大！你居然就是群里的后藤老师！（崇拜ing）',
-    sad: '对不起……我不配。',
-    scared: '波奇，我房间里好多虫子……全是碎玻璃。',
-    blank: '我是疯子。（结论）',
+    main: TEXT.ui["大大！你居然就是群里的后藤老师！（崇拜ing）"].zh,
+    sad: TEXT.ui["对不起……我不配。"].zh,
+    scared: TEXT.ui["波奇，我房间里好多虫子……全是碎玻璃。"].zh,
+    blank: TEXT.ui["我是疯子。（结论）"].zh,
   },
 }
 
@@ -62,7 +63,7 @@ export function CastPreview() {
         <header className="play-hud">
           <div className="play-hud-inner">
             <a className="play-back" href="#/home">
-              ← {t('返回档案')}
+              {TEXT.story_CastPreview.CastPreview}{t('返回档案')}
             </a>
             <div className="play-hud-center">
               <span className="play-hud-pip" aria-hidden="true" />
@@ -70,7 +71,7 @@ export function CastPreview() {
             </div>
             <div className="play-hud-right">
               <a className="play-back" href="#/play">
-                {t('返回标题')} →
+                {t('返回标题')}{TEXT.story_CastPreview.CastPreview_2}
               </a>
             </div>
           </div>

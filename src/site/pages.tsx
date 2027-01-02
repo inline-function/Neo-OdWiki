@@ -1,3 +1,4 @@
+import { TEXT, formatGameText } from '../texts/text'
 import { useEffect, useState } from 'react'
 import { AccessBadge, AccessBlocked } from './accessUi'
 import { canAccess, entryAccessLevel, shouldHideFromListing } from './access'
@@ -63,9 +64,9 @@ function Blocks({ blocks }: { blocks: Block[] }) {
 }
 
 const DRUG_TAG_KINDS = [
-  { key: 'subjective' as const, label: '主观标签' },
-  { key: 'effect' as const, label: '效果标签' },
-  { key: 'structure' as const, label: '结构标签' },
+  { key: 'subjective' as const, label: TEXT.ui["主观标签"].zh },
+  { key: 'effect' as const, label: TEXT.ui["效果标签"].zh },
+  { key: 'structure' as const, label: TEXT.ui["结构标签"].zh },
 ]
 
 function DrugTags({ entry, variant }: { entry: Entry; variant: 'card' | 'full' }) {
@@ -111,7 +112,7 @@ function EntryCard({ entry }: { entry: Entry }) {
       <p className="e-summary">{entry.summary}</p>
       <div className="e-foot">
         <span>{entry.code}</span>
-        <span className="e-arrow">→</span>
+        <span className="e-arrow">{TEXT.pages.EntryCard}</span>
       </div>
     </a>
   )
@@ -119,27 +120,27 @@ function EntryCard({ entry }: { entry: Entry }) {
 
 const SITE_NEWS = [
   {
-    date: '2026.12.20',
-    title: '高原投票：逐出',
-    text: '一名居民 OD 后开车上路，被拦下后自称遭警察殴打，又发争议内容；高原一致投票将其逐出。',
+    date: TEXT.pages.SITE_NEWS_date,
+    title: TEXT.ui["高原投票：逐出"].zh,
+    text: TEXT.ui["一名居民 OD 后开车上路，被拦下后自称遭警察殴打，又发争议内容；高原一致投票将其逐出。"].zh,
     href: '#/news/2026-12-20',
   },
   {
-    date: '2026.04.12',
-    title: '紧急委员会处置公告',
-    text: '原编辑组成员 Sakura 被除名并逐出高原，紧急委员会随后闭会。',
+    date: TEXT.pages.SITE_NEWS_date_2,
+    title: TEXT.ui["紧急委员会处置公告"].zh,
+    text: TEXT.ui["原编辑组成员 Sakura 被除名并逐出高原，紧急委员会随后闭会。"].zh,
     href: '#/notice/2026-04',
   },
   {
-    date: '2026.04.10',
-    title: '禁毒视频点名「境外 OD 教程网」',
-    text: '视频点名“境外 OD 教程网”，圈里恐慌互责；模因部当日介入降噪。',
+    date: TEXT.pages.SITE_NEWS_date_3,
+    title: TEXT.ui["禁毒视频点名「境外 OD 教程网」"].zh,
+    text: TEXT.ui["视频点名“境外 OD 教程网”，圈里恐慌互责；模因部当日介入降噪。"].zh,
     href: '#/news/2026-04-10',
   },
   {
-    date: '2024.05.07',
-    title: '右美沙芬列管',
-    text: '右美沙芬被列入第二类精神药品目录；囤药、替代与迁移，从那天开始。',
+    date: TEXT.pages.SITE_NEWS_date_4,
+    title: TEXT.ui["右美沙芬列管"].zh,
+    text: TEXT.ui["右美沙芬被列入第二类精神药品目录；囤药、替代与迁移，从那天开始。"].zh,
     href: '#/news/2024-05-07',
   },
 ]
@@ -167,14 +168,14 @@ export function HomePage() {
         </div>
         <div className="hero-cta preface-cta">
           <a className="btn btn-enter btn-enter-lg" href="#/play">
-            <span aria-hidden="true">▶</span> {t('走入高原')}
+            <span aria-hidden="true">{TEXT.pages.HomePage}</span> {t('走入高原')}
           </a>
           <a
             className="btn btn-enter btn-enter-lg"
             href={asset('/springwind/index.html')}
             title={t('校园突围 · 射击游戏')}
           >
-            <span aria-hidden="true">▶</span> {t('稍尽春风')}
+            <span aria-hidden="true">{TEXT.pages.HomePage}</span> {t('稍尽春风')}
           </a>
           <button
             type="button"
@@ -264,7 +265,7 @@ export function HomePage() {
 
 export function EntriesPage({ initialCat }: { initialCat?: string } = {}) {
   const progress = useProgress()
-  const categories: Entry['category'][] = ['药品', '主观效应', '文章', '学科引论']
+  const categories: Entry['category'][] = ['药品', '主观效应', '文章', '报告', '学科引论']
   const active = categories.find((c) => c === initialCat) ?? null
   const shown = active ? [active] : categories
   return (
@@ -273,7 +274,7 @@ export function EntriesPage({ initialCat }: { initialCat?: string } = {}) {
         const items = ENTRIES.filter(
           (e) => e.category === cat && !shouldHideFromListing(entryAccessLevel(e), progress.accessLevel),
         )
-        if (items.length === 0) return null
+        if (items.length === 0 && !active) return null
         return (
           <section className="section" key={cat}>
             <div className="group-head">
@@ -281,6 +282,7 @@ export function EntriesPage({ initialCat }: { initialCat?: string } = {}) {
               <span className="group-line" />
               <span className="group-count">{String(items.length).padStart(2, '0')}</span>
             </div>
+            {items.length === 0 && <p>{t('该分类下暂无条目。')}</p>}
             <div className="card-grid">
               {items.map((e) => (
                 <EntryCard key={e.id} entry={e} />
@@ -309,9 +311,9 @@ export function EntryReader({ id }: { id?: string }) {
       <div className="reader-head">
         <nav className="reader-crumb" aria-label={t('面包屑')}>
           <a href="#/entries">{t('词条')}</a>
-          <span>/</span>
+          <span>{TEXT.pages.EntryReader}</span>
           <span>{entry.category}</span>
-          <span>/</span>
+          <span>{TEXT.pages.EntryReader}</span>
           <span className="mono">{entry.code}</span>
         </nav>
         <div className="reader-tags">
@@ -352,9 +354,9 @@ export function EntryReader({ id }: { id?: string }) {
               <div className="drug-art-list">
                 {entry.drugMeta.forms.map((form) => (
                   <figure className="drug-art" key={form.name}>
-                    <img src={asset(form.image)} alt={`${entry.title} ${form.name}`} width={192} height={192} />
+                    <img src={asset(form.image)} alt={formatGameText(TEXT.pages.EntryReader_alt, [entry.title, form.name])} width={192} height={192} />
                     <figcaption>
-                      {t(form.name)} · {entry.drugMeta?.code}
+                      {t(form.name)}{TEXT.pages.EntryReader_2}{entry.drugMeta?.code}
                     </figcaption>
                   </figure>
                 ))}
@@ -369,7 +371,7 @@ export function EntryReader({ id }: { id?: string }) {
       </div>
       <div className="reader-layout entry-reader-layout">
         <article className="paper">
-          <span className="paper-stamp">{t('词条')} · {entry.code}</span>
+          <span className="paper-stamp">{t('词条')}{TEXT.pages.EntryReader_2}{entry.code}</span>
           {!allowed && required ? (
             <AccessBlocked required={required} />
           ) : (
@@ -393,9 +395,9 @@ export function SettingsPage() {
     return () => window.clearTimeout(t)
   }, [confirmClear])
   const fonts: { value: FontSize; label: string }[] = [
-    { value: 'sm', label: '小' },
-    { value: 'md', label: '中' },
-    { value: 'lg', label: '大' },
+    { value: 'sm', label: TEXT.ui["小"].zh },
+    { value: 'md', label: TEXT.ui["中"].zh },
+    { value: 'lg', label: TEXT.ui["大"].zh },
   ]
   return (
     <>
@@ -415,7 +417,7 @@ export function SettingsPage() {
               <b>{t('正文字号')}</b>
               <span>
                 {t('当前：{size}', {
-                  size: t({ sm: '小', md: '中', lg: '大' }[progress.fontSize]),
+                  size: t({ sm: TEXT.ui["小"].zh, md: TEXT.ui["中"].zh, lg: TEXT.ui["大"].zh }[progress.fontSize]),
                 })}
               </span>
             </div>
@@ -457,14 +459,14 @@ export function SettingsPage() {
                 className={progress.locale === 'zh' ? 'active' : undefined}
                 onClick={() => patchProgress({ locale: 'zh' })}
               >
-                中文
+                {TEXT.pages.SettingsPage}
               </button>
               <button
                 type="button"
                 className={progress.locale === 'en' ? 'active' : undefined}
                 onClick={() => patchProgress({ locale: 'en' })}
               >
-                English
+                {TEXT.pages.SettingsPage_2}
               </button>
             </div>
           </div>
@@ -505,21 +507,21 @@ export function SettingsPage() {
           <p className="panel-desc">{t('界面快捷键。')}</p>
           <div className="key-list">
             <div>
-              <kbd>/</kbd>
-              <kbd>Ctrl</kbd>+<kbd>K</kbd>
+              <kbd>{TEXT.pages.SettingsPage_3}</kbd>
+              <kbd>{TEXT.pages.SettingsPage_4}</kbd>{TEXT.pages.SettingsPage_5}<kbd>{TEXT.pages.SettingsPage_6}</kbd>
               <span>{t('打开搜索')}</span>
             </div>
             <div>
-              <kbd>↑</kbd>
-              <kbd>↓</kbd>
+              <kbd>{TEXT.pages.SettingsPage_7}</kbd>
+              <kbd>{TEXT.pages.SettingsPage_8}</kbd>
               <span>{t('选择搜索结果')}</span>
             </div>
             <div>
-              <kbd>Enter</kbd>
+              <kbd>{TEXT.pages.SettingsPage_9}</kbd>
               <span>{t('打开选中的档案')}</span>
             </div>
             <div>
-              <kbd>Esc</kbd>
+              <kbd>{TEXT.pages.SettingsPage_10}</kbd>
               <span>{t('关闭搜索 / 释放 3D 场景鼠标')}</span>
             </div>
           </div>
@@ -538,14 +540,14 @@ export function SettingsPage() {
             <div className="row-label">
               <b>{t('音乐')}</b>
               <span>
-                {t('音乐由 Mettbowle 提供')} ·{' '}
+                {t('音乐由 Mettbowle 提供')}{TEXT.pages.SettingsPage_11}{' '}
                 <a
                   className="settings-credit-link"
                   href="https://b23.tv/9DB1rtH"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  https://b23.tv/9DB1rtH
+                  {TEXT.pages.SettingsPage_12}
                 </a>
               </span>
             </div>

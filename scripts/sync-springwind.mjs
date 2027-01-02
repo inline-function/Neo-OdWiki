@@ -40,3 +40,6 @@ for (const path of [
 ]) {
   await cp(join(root, 'public', path), join(outDir, path))
 }
+
+// 独立游戏更新后，只补充新增文案，不覆盖主站已经维护的文本。
+await import('./sync-texts.mjs')

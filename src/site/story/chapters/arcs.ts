@@ -1,3 +1,4 @@
+import { TEXT } from '../../../texts/text'
 import { ACT1_CHAPTERS } from './act1'
 import { ACT2_CHAPTERS } from './act2'
 import { FINALE_CHAPTERS } from './finale'
@@ -12,27 +13,27 @@ export const STORY_ARCS: StoryChapter[] = [
   {
     id: 'higan',
     order: 0,
-    numberLabel: '第一章 · 彼岸境篇',
-    title: '万物于我之中',
-    date: '2024.05 — 07',
+    numberLabel: TEXT.story_chapters_arcs.higan_numberLabel,
+    title: TEXT.ui["万物于我之中"].zh,
+    date: TEXT.story_chapters_arcs.higan_date,
     source: '四段式/正文/00_序章 + 第一幕 00–05',
     scenes: collect(PROLOGUE, ...ACT1_CHAPTERS),
   },
   {
     id: 'ayaka',
     order: 1,
-    numberLabel: '第二章 · 彩加篇',
-    title: '苦涩的颜料',
-    date: '2023.10 — 2024.05',
+    numberLabel: TEXT.story_chapters_arcs.ayaka_numberLabel,
+    title: TEXT.ui["苦涩的颜料"].zh,
+    date: TEXT.story_chapters_arcs.ayaka_date,
     source: '四段式/正文/第二幕 01–03',
     scenes: collect(...ACT2_CHAPTERS),
   },
   {
     id: 'goto',
     order: 2,
-    numberLabel: '第三章 · 后藤篇',
-    title: '虚数根',
-    date: '2026 — 之后',
+    numberLabel: TEXT.story_chapters_arcs.goto_numberLabel,
+    title: TEXT.ui["虚数根"].zh,
+    date: TEXT.story_chapters_arcs.goto_date,
     source: '四段式/正文/终章 + 尾声',
     scenes: collect(...FINALE_CHAPTERS),
   },

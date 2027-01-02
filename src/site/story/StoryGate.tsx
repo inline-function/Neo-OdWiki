@@ -1,3 +1,4 @@
+import { TEXT } from '../../texts/text'
 import { useEffect, useState } from 'react'
 import { asset } from '../asset'
 import { ConsentModal } from '../overlays'
@@ -47,7 +48,7 @@ export function StoryGate() {
         <header className="play-hud">
           <div className="play-hud-inner">
             <a className="play-back" href="#/home">
-              ← {t('返回档案')}
+              {TEXT.story_StoryGate.StoryGate}{t('返回档案')}
             </a>
             <div className="play-hud-center">
               <span className="play-hud-pip" aria-hidden="true" />
@@ -60,7 +61,7 @@ export function StoryGate() {
         <main className="gate-body">
           <div className="gate-card">
             <p className="catalog-kicker">
-              {t('剧情档案')} · {t('四段式')}
+              {t('剧情档案')}{TEXT.story_StoryGate.StoryGate_2}{t('四段式')}
             </p>
             <h1 className="catalog-title">{t('虚数根')}</h1>
             <div className="play-cover-rule" aria-hidden="true" />
@@ -68,13 +69,13 @@ export function StoryGate() {
             {resume && resumeMeta ? (
               <>
                 <p className="gate-resume">
-                  {resumeMeta.numberLabel} · {resumeMeta.title}
+                  {resumeMeta.numberLabel}{TEXT.story_StoryGate.StoryGate_2}{resumeMeta.title}
                 </p>
                 <div className="play-cover-actions">
                   <a className="btn btn-enter btn-enter-lg play-start-btn" href={`#/play/${resume.id}`}>
                     {t('继续')}
                     <span className="play-start-arrow" aria-hidden="true">
-                      ▶
+                      {TEXT.story_StoryGate.StoryGate_3}
                     </span>
                   </a>
                   {!confirmReset && (
@@ -108,7 +109,7 @@ export function StoryGate() {
                   <button type="button" className="btn btn-enter btn-enter-lg play-start-btn" onClick={startFresh}>
                     {t('开始阅读')}
                     <span className="play-start-arrow" aria-hidden="true">
-                      ▶
+                      {TEXT.story_StoryGate.StoryGate_3}
                     </span>
                   </button>
                   <a className="play-cover-back" href="#/home">

@@ -1141,7 +1141,7 @@ span.news-title:hover {
 }
 
 .wiki-preface::before {
-  content: 'PREFACE';
+  content: var(--text-preface);
   position: absolute;
   top: 6px;
   left: 26px;

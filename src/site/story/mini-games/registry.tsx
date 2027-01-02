@@ -1,3 +1,4 @@
+import { TEXT } from '../../../texts/text'
 import { useEffect, useRef, useState, type ComponentType } from 'react'
 import { t } from '../../i18n'
 import { STORY_WHO_NAME, STORY_WHO_TONE, type ChatImageConfig, type StoryFlags, type StoryMiniGameBeat } from '../types'
@@ -45,7 +46,7 @@ function ChatImage({ config, complete }: MiniGameProps<ChatImageConfig>) {
           <div className="mini-attach-reveal" aria-hidden="true">
             <span className="mini-attach-noise" />
             <span className="mini-attach-scan" />
-            <span className="mini-attach-mark">[ {t('已折叠')} ]</span>
+            <span className="mini-attach-mark">{TEXT.story_mini_games_registry.ChatImage}{t('已折叠')}{TEXT.story_mini_games_registry.ChatImage_2}</span>
           </div>
           <p className="mini-attach-note">{t('图片点开了。雾蒙蒙的一块，看不清里面有什么。')}</p>
           <div className="mini-attach-actions">
@@ -61,7 +62,7 @@ function ChatImage({ config, complete }: MiniGameProps<ChatImageConfig>) {
       ) : (
         <>
           <div className="mini-attach-placeholder" aria-hidden="true">
-            <span>▤</span>
+            <span>{TEXT.story_mini_games_registry.ChatImage_3}</span>
             <em>{t('1 张图片')}</em>
           </div>
           <p className="mini-attach-note">{t('要现在点开吗？')}</p>

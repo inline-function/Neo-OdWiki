@@ -1,3 +1,4 @@
+import { TEXT } from '../../texts/text'
 import { useRef, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react'
 import { t } from '../i18n'
 import { AppIcon } from './icons'
@@ -102,7 +103,7 @@ export function WindowFrame({
               onMinimize(win.id)
             }}
           >
-            _
+            {TEXT.os_WindowFrame.WindowFrame}
           </button>
           <button
             type="button"
@@ -113,7 +114,7 @@ export function WindowFrame({
               onToggleMaximize(win.id)
             }}
           >
-            {win.maximized ? '❐' : '□'}
+            {win.maximized ? TEXT.os_WindowFrame.WindowFrame_2 : TEXT.os_WindowFrame.WindowFrame_3}
           </button>
           <button
             type="button"
@@ -125,7 +126,7 @@ export function WindowFrame({
               onClose(win.id)
             }}
           >
-            ×
+            {TEXT.os_WindowFrame.WindowFrame_4}
           </button>
         </span>
       </header>

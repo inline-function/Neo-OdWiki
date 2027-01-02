@@ -1,3 +1,4 @@
+import { TEXT, formatGameText } from '../../texts/text'
 import { useEffect, useState } from 'react'
 import { asset } from '../asset'
 import { t } from '../i18n'
@@ -147,7 +148,7 @@ export function OsDesktop({
           <div className="os-start-menu" role="menu" aria-label={t('开始菜单')}>
             <div className="os-start-head">
               <span className="os-start-avatar" aria-hidden="true">
-                用
+                {TEXT.os_OsDesktop.OsDesktop}
               </span>
               <span className="os-start-user">
                 <strong>{t('用户')}</strong>
@@ -177,7 +178,7 @@ export function OsDesktop({
                 }}
               >
                 <span className="os-music-note" aria-hidden="true">
-                  ♪
+                  {TEXT.os_OsDesktop.OsDesktop_2}
                 </span>
                 <span>{music ? t('关闭音乐') : t('播放音乐')}</span>
               </button>
@@ -216,7 +217,7 @@ export function OsDesktop({
           aria-haspopup="menu"
         >
           <span className="os-start-logo" aria-hidden="true">
-            ▦
+            {TEXT.os_OsDesktop.OsDesktop_3}
           </span>
           <span className="os-start-label">{t('开始')}</span>
         </button>
@@ -227,11 +228,11 @@ export function OsDesktop({
               type="button"
               className="os-task-btn os-task-odw"
               onClick={onRestoreOdw}
-              title="OverdoseWiki"
-              aria-label="OverdoseWiki"
+              title={TEXT.os_OsDesktop.OsDesktop_title}
+              aria-label={TEXT.os_OsDesktop.OsDesktop_aria_label}
             >
               <img className="os-task-icon" src={asset('/favicon-36.png')} alt="" width={16} height={16} />
-              <span className="os-task-label">OverdoseWiki</span>
+              <span className="os-task-label">{TEXT.os_OsDesktop.OsDesktop_4}</span>
             </button>
           )}
           {apps.filter((app) => openIds.has(app.id)).map((app) => {
@@ -253,7 +254,7 @@ export function OsDesktop({
         </div>
 
         <div className="os-tray" aria-label={t('系统托盘')}>
-          <span className="os-tray-clock" title={`${dateText} ${timeText}`}>
+          <span className="os-tray-clock" title={formatGameText(TEXT.os_OsDesktop.OsDesktop_title_2, [dateText, timeText])}>
             <span className="os-tray-time">{timeText}</span>
             <span className="os-tray-date">{dateText}</span>
           </span>

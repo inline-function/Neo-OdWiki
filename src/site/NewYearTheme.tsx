@@ -1,3 +1,4 @@
+import { TEXT } from '../texts/text'
 import { useEffect, useState, type CSSProperties } from 'react'
 import { t } from './i18n'
 import {
@@ -159,7 +160,7 @@ export function NewYearBar() {
       <div className="ny-bar-inner">
         <span className="ny-bar-left">
           <span className="ny-bar-spark" aria-hidden="true">
-            ✦
+            {TEXT.NewYearTheme.NewYearBar}
           </span>
           {phase === 'countdown' ? (
             <>
@@ -172,9 +173,9 @@ export function NewYearBar() {
                   </>
                 )}
                 <span className="ny-num">{parts.hours}</span>
-                <span className="ny-sep">:</span>
+                <span className="ny-sep">{TEXT.NewYearTheme.NewYearBar_2}</span>
                 <span className="ny-num">{parts.minutes}</span>
-                <span className="ny-sep">:</span>
+                <span className="ny-sep">{TEXT.NewYearTheme.NewYearBar_2}</span>
                 <span className="ny-num">{parts.seconds}</span>
               </span>
               <span className="ny-sr">
@@ -189,7 +190,7 @@ export function NewYearBar() {
           )}
         </span>
         <span className="ny-bar-right" aria-hidden="true">
-          HAPPY NEW YEAR 2027
+          {TEXT.NewYearTheme.NewYearBar_3}
         </span>
       </div>
     </div>

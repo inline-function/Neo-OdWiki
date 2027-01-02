@@ -1,3 +1,4 @@
+import { TEXT, formatGameText } from './texts/text'
 import { useEffect, useState } from 'react'
 import './styles.css'
 import './site/scp.css'
@@ -42,7 +43,7 @@ function titleFor(route: Route, locale: Locale, accessLevel: AccessLevel): strin
       return t('词条 · OverdoseWiki')
     case 'entry': {
       const e = getEntry(route.id)
-      return `${e ? e.title : t('词条')} · OverdoseWiki`
+      return formatGameText(TEXT.app.titleFor, [e ? e.title : t('词条')])
     }
     case 'departments':
       return t('部门 · OverdoseWiki')
@@ -51,16 +52,16 @@ function titleFor(route: Route, locale: Locale, accessLevel: AccessLevel): strin
       if (!d || (d.hidden && !canAccess(departmentAccessLevel(d.id), accessLevel))) {
         return t('404 · OverdoseWiki')
       }
-      return `${localizeDepartment(d, locale).name} · OverdoseWiki`
+      return formatGameText(TEXT.app.titleFor, [localizeDepartment(d, locale).name])
     }
     case 'intro':
       return t('简介 · OverdoseWiki')
     case 'terminal':
       return canAccess('Gamma', accessLevel) ? t('理性部终端 · OverdoseWiki') : t('404 · OverdoseWiki')
     case 'notice':
-      return `${noticeTitle(route.id, locale)} · OverdoseWiki`
+      return formatGameText(TEXT.app.titleFor, [noticeTitle(route.id, locale)])
     case 'news':
-      return `${newsTitle(route.id, locale)} · OverdoseWiki`
+      return formatGameText(TEXT.app.titleFor, [newsTitle(route.id, locale)])
     case 'settings':
       return t('设置 · OverdoseWiki')
     case 'scene':

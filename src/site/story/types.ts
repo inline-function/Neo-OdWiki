@@ -1,3 +1,4 @@
+import { TEXT } from '../../texts/text'
 export type StoryWho =
   | 'narrator'
   | 'goto'
@@ -180,14 +181,14 @@ export interface StoryChapter {
 }
 
 export const STORY_WHO_NAME: Record<StorySpeaker, string> = {
-  goto: '后藤',
-  higan: '彼岸境',
-  ayaka: '彩加',
-  ayakaSister: '彩加姐姐',
-  sister: '姐姐',
-  police: '刑警',
-  youzai: '右仔',
-  xiaoyu: '小郁',
+  goto: TEXT.ui["后藤"].zh,
+  higan: TEXT.ui["彼岸境"].zh,
+  ayaka: TEXT.ui["彩加"].zh,
+  ayakaSister: TEXT.ui["彩加姐姐"].zh,
+  sister: TEXT.ui["姐姐"].zh,
+  police: TEXT.ui["刑警"].zh,
+  youzai: TEXT.ui["右仔"].zh,
+  xiaoyu: TEXT.ui["小郁"].zh,
 }
 
 export const STORY_WHO_TONE: Record<StorySpeaker, StoryWhoTone> = {

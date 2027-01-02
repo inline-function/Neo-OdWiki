@@ -1,3 +1,4 @@
+import { TEXT } from '../texts/text'
 import { useMemo } from 'react'
 import { AccessBadge, AccessBlocked } from './accessUi'
 import { canAccess, departmentAccessLevel } from './access'
@@ -25,9 +26,9 @@ export function DepartmentPage({ id }: { id?: string }) {
     <div className="dept-detail" data-id={dept.id} data-tone={dept.tone}>
       <nav className="reader-crumb" aria-label={t('面包屑')}>
         <a href="#/departments">{t('部门')}</a>
-        <span>/</span>
+        <span>{TEXT.DepartmentPage.DepartmentPage}</span>
         <span className="mono">{dept.code}</span>
-        <span>/</span>
+        <span>{TEXT.DepartmentPage.DepartmentPage}</span>
         <span>{dept.name}</span>
       </nav>
 
@@ -79,7 +80,7 @@ export function DepartmentPage({ id }: { id?: string }) {
       {dept.id === 'rationality' && (
         <div className="dept-ai-link">
           <span className="dept-ai-link-label">{t('D-04 留下的链接')}</span>
-          <a href="#/terminal">d-04://terminal</a>
+          <a href="#/terminal">{TEXT.DepartmentPage.DepartmentPage_2}</a>
           {progress.d04.step === 'stopped' && (
             <span className="dept-ai-link-note">{t('D-04 已停止运行。停用事由：[已封存]。')}</span>
           )}

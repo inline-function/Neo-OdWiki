@@ -1,3 +1,4 @@
+import { TEXT, formatGameText } from '../texts/text'
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent, type MouseEvent } from 'react'
 import { canAccess } from './access'
 import { t } from './i18n'
@@ -47,10 +48,10 @@ function getMissingReads(readEntries: string[]): ('e-58' | 'e-59')[] {
 }
 
 function stateCode(step: D04Step): string {
-  if (step === 'idle') return 'dormant'
-  if (step === 'final') return 'awaiting-decision'
-  if (step === 'stopped') return 'terminated'
-  return 'awake'
+  if (step === 'idle') return TEXT.RationalityTerminal.stateDormant
+  if (step === 'final') return TEXT.RationalityTerminal.stateAwaiting
+  if (step === 'stopped') return TEXT.RationalityTerminal.stateTerminated
+  return TEXT.RationalityTerminal.stateAwake
 }
 
 function estimateDelay(lines: OutputLine[]): number {
@@ -65,18 +66,18 @@ function estimateStagger(lines: OutputLine[]): number {
 }
 
 function formatReply(reply: D04Reply): OutputLine[] {
-  const output: OutputLine[] = reply.lines.map((text) => ({ kind: 'ai', text: `d-04> ${text}` }))
+  const output: OutputLine[] = reply.lines.map((text) => ({ kind: 'ai', text: formatGameText(TEXT.RationalityTerminal.output_text, [text]) }))
   reply.options?.forEach((label, i) => {
-    output.push({ kind: 'choice', text: `${i + 1}. ${label}` })
+    output.push({ kind: 'choice', text: formatGameText(TEXT.RationalityTerminal.formatReply_text, [i + 1, label]) })
   })
   reply.commands?.forEach(({ key, label }) => {
-    output.push({ kind: 'choice', text: `${key}  -  ${label}` })
+    output.push({ kind: 'choice', text: formatGameText(TEXT.RationalityTerminal.formatReply_text_2, [key, label]) })
   })
   return output
 }
 
 function formatAiLines(lines: string[]): OutputLine[] {
-  return lines.map((text) => ({ kind: 'ai', text: `d-04> ${text}` }))
+  return lines.map((text) => ({ kind: 'ai', text: formatGameText(TEXT.RationalityTerminal.formatAiLines_text, [text]) }))
 }
 
 export function RationalityTerminal() {
@@ -207,24 +208,24 @@ export function RationalityTerminal() {
     if (key === 'help' || key === '?') {
       response.push(
         { kind: 'output', text: t('可用指令：') },
-        { kind: 'output', text: `  help     ${t('显示可用指令')}` },
-        { kind: 'output', text: `  talk     ${t('唤醒 D-04 或继续当前对话')}` },
-        { kind: 'output', text: `  leave    ${t('暂时离开对话')}` },
-        { kind: 'output', text: `  status   ${t('查看 D-04 当前状态')}` },
-        { kind: 'output', text: `  whoami   ${t('查看当前访问身份')}` },
-        { kind: 'output', text: `  clear    ${t('清空终端输出')}` },
+        { kind: 'output', text: formatGameText(TEXT.RationalityTerminal.runCommand_text, [t('显示可用指令')]) },
+        { kind: 'output', text: formatGameText(TEXT.RationalityTerminal.runCommand_text_2, [t('唤醒 D-04 或继续当前对话')]) },
+        { kind: 'output', text: formatGameText(TEXT.RationalityTerminal.runCommand_text_3, [t('暂时离开对话')]) },
+        { kind: 'output', text: formatGameText(TEXT.RationalityTerminal.runCommand_text_4, [t('查看 D-04 当前状态')]) },
+        { kind: 'output', text: formatGameText(TEXT.RationalityTerminal.runCommand_text_5, [t('查看当前访问身份')]) },
+        { kind: 'output', text: formatGameText(TEXT.RationalityTerminal.runCommand_text_6, [t('清空终端输出')]) },
       )
     } else if (key === 'status') {
       response.push(
-        { kind: 'output', text: 'process : d-04.rationality' },
-        { kind: 'output', text: `state   : ${stateCode(currentStep)}` },
-        { kind: 'output', text: `access  : ${progress.accessLevel}` },
-        { kind: 'output', text: `last log: ${t('请停止运行本进程。')}` },
+        { kind: 'output', text: TEXT.RationalityTerminal.runCommand_text_7 },
+        { kind: 'output', text: formatGameText(TEXT.RationalityTerminal.runCommand_text_8, [stateCode(currentStep)]) },
+        { kind: 'output', text: formatGameText(TEXT.RationalityTerminal.runCommand_text_9, [progress.accessLevel]) },
+        { kind: 'output', text: formatGameText(TEXT.RationalityTerminal.runCommand_text_10, [t('请停止运行本进程。')]) },
       )
     } else if (key === 'whoami') {
       response.push(
-        { kind: 'output', text: `visitor : ${progress.login?.username ?? 'anonymous'}` },
-        { kind: 'output', text: `access  : ${progress.accessLevel}` },
+        { kind: 'output', text: formatGameText(TEXT.RationalityTerminal.runCommand_text_11, [progress.login?.username ?? TEXT.RationalityTerminal.anonymous]) },
+        { kind: 'output', text: formatGameText(TEXT.RationalityTerminal.runCommand_text_9, [progress.accessLevel]) },
       )
     } else if (key === 'leave') {
       if (currentStep === 'stopped') {
@@ -262,7 +263,7 @@ export function RationalityTerminal() {
       }
     } else if (currentStep === 'stopped') {
       response.push(
-        { kind: 'output', text: 'd-04: process terminated.' },
+        { kind: 'output', text: TEXT.RationalityTerminal.runCommand_text_12 },
         { kind: 'hint', text: t('输入 help 查看可用指令。') },
       )
     } else if (currentStep === 'idle') {
@@ -299,7 +300,7 @@ export function RationalityTerminal() {
           ...formatAiLines(answerSecond(answer, progress.locale, d04.firstAnswer)),
           {
             kind: 'system',
-            text: `[access] ${t('Delta 权限已签发：核心人员可见')}`,
+            text: formatGameText(TEXT.RationalityTerminal.runCommand_text_13, [t('Delta 权限已签发：核心人员可见')]),
           },
         ])
       }
@@ -326,7 +327,7 @@ export function RationalityTerminal() {
       }
     }
 
-    appendLines([{ kind: 'echo', text: `> ${command}` }, ...response])
+    appendLines([{ kind: 'echo', text: formatGameText(TEXT.RationalityTerminal.runCommand_text_14, [command]) }, ...response])
     if (delayed.length > 0) {
       revealDelayed(delayed, delayMs, staggerMs)
     }
@@ -382,7 +383,7 @@ export function RationalityTerminal() {
         <div className="terminal-head">
           <div className="terminal-head-left">
             <span className="terminal-head-dot" aria-hidden="true" />
-            <span>D-04://rationality/terminal</span>
+            <span>{TEXT.RationalityTerminal.RationalityTerminal}</span>
             <span className="terminal-head-sub">{t('理性部终端')}</span>
           </div>
           <div className="terminal-head-actions">
@@ -405,7 +406,7 @@ export function RationalityTerminal() {
           </div>
           <form className="terminal-prompt" onSubmit={handleSubmit}>
             <span className="terminal-prompt-sign" aria-hidden="true">
-              &gt;
+              {TEXT.RationalityTerminal.RationalityTerminal_2}
             </span>
             <input
               ref={inputRef}
@@ -429,7 +430,7 @@ export function RationalityTerminal() {
         </div>
         <div className="terminal-foot">
           <span>{t('Enter 执行 · ↑↓ 历史')}</span>
-          <span className="terminal-foot-meta">odw.local // d-04</span>
+          <span className="terminal-foot-meta">{TEXT.RationalityTerminal.RationalityTerminal_3}</span>
         </div>
       </div>
     </div>

@@ -1,3 +1,4 @@
+import { TEXT } from '../../texts/text'
 import { asset } from '../asset'
 import type { StorySpeaker } from './types'
 
@@ -45,13 +46,13 @@ export const SPEAKER_PORTRAIT: Partial<Record<StorySpeaker, SpeakerPortrait>> = 
 export const PORTRAIT_SPEAKERS: StorySpeaker[] = ['goto', 'higan', 'ayaka']
 
 export const EXPRESSION_LABEL: Record<string, string> = {
-  main: '默认',
-  soft: '温和',
-  intense: '执拗',
-  tired: '疲惫',
-  sad: '难过',
-  scared: '害怕',
-  blank: '空洞',
+  main: TEXT.ui["默认"].zh,
+  soft: TEXT.ui["温和"].zh,
+  intense: TEXT.ui["执拗"].zh,
+  tired: TEXT.ui["疲惫"].zh,
+  sad: TEXT.ui["难过"].zh,
+  scared: TEXT.ui["害怕"].zh,
+  blank: TEXT.ui["空洞"].zh,
 }
 
 export function getSpeakerExpressions(who: StorySpeaker): string[] {

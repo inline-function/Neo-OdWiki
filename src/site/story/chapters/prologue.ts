@@ -1,3 +1,4 @@
+import { TEXT } from '../../../texts/text'
 import type { StoryChapter } from '../types'
 
 // 源稿：项目资料/剧情/四段式/正文/00_序章_彩加之死.md
@@ -5,15 +6,15 @@ import type { StoryChapter } from '../types'
 export const PROLOGUE: StoryChapter = {
   id: 'prologue',
   order: 0,
-  numberLabel: '序章',
-  title: '彩加之死',
-  date: '2024.05.05',
+  numberLabel: TEXT.ui["序章"].zh,
+  title: TEXT.ui["彩加之死"].zh,
+  date: TEXT.story_chapters_prologue.prologue_date,
   source: '四段式/正文/00_序章_彩加之死.md',
   scenes: [
     {
       id: 'p-night',
-      label: '凌晨',
-      time: '03:00 — 05:00',
+      label: TEXT.ui["凌晨"].zh,
+      time: TEXT.ui["03:00 — 05:00"].zh,
       motif: 'apartment-night',
       inserts: [
           {
@@ -22,7 +23,7 @@ export const PROLOGUE: StoryChapter = {
             "from": "p04",
             "to": "p06",
             "art": "/media/story/inserts/ayaka-unfinished-window.png",
-            "alt": "彩加的画：一扇窗，窗外是傍晚的天，云是亮的，右下角空着一块。"
+            "alt": TEXT.story_chapters_prologue.ins_p_window_alt
           }
         ],
       beats: [
@@ -31,49 +32,49 @@ export const PROLOGUE: StoryChapter = {
           kind: 'line',
           mode: 'narration',
           who: 'narrator',
-          text: '2024年5月5日，凌晨三点到五点之间，彩加从十楼掉了下去。',
+          text: TEXT.story_chapters_prologue.p01_text,
         },
         {
           id: 'p02',
           kind: 'line',
           mode: 'narration',
           who: 'narrator',
-          text: '她只穿了一件T恤。',
+          text: TEXT.story_chapters_prologue.p02_text,
         },
         {
           id: 'p03',
           kind: 'line',
           mode: 'narration',
           who: 'narrator',
-          text: '前一天晚上，她还在玩一款很难的游戏。',
+          text: TEXT.story_chapters_prologue.p03_text,
         },
         {
           id: 'p04',
           kind: 'line',
           mode: 'narration',
           who: 'narrator',
-          text: '再往前一天，她发来一张画：一扇窗，窗外是傍晚的天，云是亮的。',
+          text: TEXT.story_chapters_prologue.p04_text,
         },
         {
           id: 'p05',
           kind: 'line',
           mode: 'narration',
           who: 'narrator',
-          text: '右下角空着一块，纸的白。',
+          text: TEXT.story_chapters_prologue.p05_text,
         },
         {
           id: 'p06',
           kind: 'line',
           mode: 'narration',
           who: 'narrator',
-          text: '没有配文。',
+          text: TEXT.story_chapters_prologue.p06_text,
         },
       ],
     },
     {
       id: 'p-chat',
-      label: '群消息',
-      time: '06:49',
+      label: TEXT.ui["群消息"].zh,
+      time: TEXT.ui["06:49"].zh,
       motif: 'chat-dawn',
       beats: [
         {
@@ -81,22 +82,22 @@ export const PROLOGUE: StoryChapter = {
           kind: 'line',
           mode: 'narration',
           who: 'narrator',
-          text: '六点四十九分，群里弹出一条消息。',
+          text: TEXT.story_chapters_prologue.p07_text,
         },
         {
           id: 'c01',
           kind: 'line',
           mode: 'message',
           who: 'ayakaSister',
-          text: '彩加她……她自杀了。',
-          meta: '06:49',
+          text: TEXT.story_chapters_prologue.c01_text,
+          meta: TEXT.ui["06:49"].zh,
         },
         {
           id: 'p08',
           kind: 'line',
           mode: 'narration',
           who: 'narrator',
-          text: '底下跟着一张图片。',
+          text: TEXT.story_chapters_prologue.p08_text,
         },
         {
           id: 'g01',
@@ -104,9 +105,9 @@ export const PROLOGUE: StoryChapter = {
           game: 'chat-image',
           config: {
             kind: 'chat-image',
-            time: '06:49',
+            time: TEXT.ui["06:49"].zh,
             sender: 'ayakaSister',
-            label: '图片',
+            label: TEXT.ui["图片"].zh,
           },
         },
         {
@@ -114,21 +115,21 @@ export const PROLOGUE: StoryChapter = {
           kind: 'line',
           mode: 'narration',
           who: 'narrator',
-          text: '很多人没有点开。',
+          text: TEXT.story_chapters_prologue.p09_text,
         },
         {
           id: 'p09b',
           kind: 'line',
           mode: 'narration',
           who: 'narrator',
-          text: '点开的人，也没有说话。',
+          text: TEXT.story_chapters_prologue.p09b_text,
         },
       ],
     },
     {
       id: 'p-police',
-      label: '刑警与姐姐',
-      time: '当天',
+      label: TEXT.ui["刑警与姐姐"].zh,
+      time: TEXT.ui["当天"].zh,
       motif: 'police',
       beats: [
         {
@@ -136,35 +137,35 @@ export const PROLOGUE: StoryChapter = {
           kind: 'line',
           mode: 'narration',
           who: 'narrator',
-          text: '刑警说："她今天不死，明天也会死。明天不死，后天也会死。"',
+          text: TEXT.story_chapters_prologue.p10_text,
         },
         {
           id: 'p11',
           kind: 'line',
           mode: 'narration',
           who: 'narrator',
-          text: '姐姐说："对不起。我没有照顾好她。"',
+          text: TEXT.story_chapters_prologue.p11_text,
         },
         {
           id: 'p12',
           kind: 'line',
           mode: 'narration',
           who: 'narrator',
-          text: '她又说："她妈妈问我，为什么不让她接她回家。"',
+          text: TEXT.story_chapters_prologue.p12_text,
         },
         {
           id: 'p13',
           kind: 'line',
           mode: 'narration',
           who: 'narrator',
-          text: '"因为，彩加害怕她妈妈。"',
+          text: TEXT.story_chapters_prologue.p13_text,
         },
       ],
     },
     {
       id: 'p-dawn',
-      label: '天亮',
-      time: '清晨',
+      label: TEXT.ui["天亮"].zh,
+      time: TEXT.ui["清晨"].zh,
       motif: 'dawn',
       beats: [
         {
@@ -172,21 +173,21 @@ export const PROLOGUE: StoryChapter = {
           kind: 'line',
           mode: 'narration',
           who: 'narrator',
-          text: '那天早上，天亮了。',
+          text: TEXT.story_chapters_prologue.p14_text,
         },
         {
           id: 'p15',
           kind: 'line',
           mode: 'narration',
           who: 'narrator',
-          text: '楼下的石砖路上，树影遮住了大半，只剩一小块红色，像谁打翻了颜料。',
+          text: TEXT.story_chapters_prologue.p15_text,
         },
       ],
     },
     {
       id: 'p-dusk',
-      label: '晚上',
-      time: '那天晚上',
+      label: TEXT.ui["晚上"].zh,
+      time: TEXT.ui["那天晚上"].zh,
       motif: 'dusk',
       beats: [
         {
@@ -194,7 +195,7 @@ export const PROLOGUE: StoryChapter = {
           kind: 'line',
           mode: 'narration',
           who: 'narrator',
-          text: '那天晚上，后藤点开了彼岸境的对话框。',
+          text: TEXT.story_chapters_prologue.p16_text,
         },
       ],
     },

@@ -1,3 +1,4 @@
+import { TEXT } from '../texts/text'
 import {
   DEPARTMENT_ACCESS,
   INTRO_ACCESS,
@@ -45,8 +46,8 @@ export function buildPageSearchIndex(): PageSearchHit[] {
   const locale = getLocale()
   const labels =
     locale === 'en'
-      ? { page: 'Page', intro: 'Intro', dept: 'Dept.', entry: 'Entry', notice: 'Notice', news: 'News' }
-      : { page: '页面', intro: '简介', dept: '部门', entry: '词条', notice: '公告', news: '新闻' }
+      ? { page: 'Page', intro: TEXT.searchIndex.labels_intro, dept: 'Dept.', entry: 'Entry', notice: 'Notice', news: 'News' }
+      : { page: TEXT.searchIndex.labels_page, intro: TEXT.ui["简介"].zh, dept: TEXT.ui["部门"].zh, entry: TEXT.ui["词条"].zh, notice: TEXT.searchIndex.labels_notice, news: TEXT.searchIndex.labels_news }
 
   const make = (
     id: string,

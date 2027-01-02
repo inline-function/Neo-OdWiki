@@ -1,3 +1,4 @@
+import { TEXT, formatGameText } from '../../texts/text'
 import { getEntry, type Block, type Entry } from '../content'
 import type { Locale } from '../i18n'
 
@@ -65,53 +66,53 @@ export interface MailMessage {
 
 export const ACCOUNT_MAIL: MailMessage = {
   id: 'm-account',
-  from: L('朋友', 'Friend'),
-  to: L('你', 'You'),
-  subject: L('试试这个账户', 'Try this account'),
-  date: L('今天', 'Today'),
+  from: L(TEXT.ui["朋友"].zh, TEXT.os_osData.m_account_from),
+  to: L(TEXT.os_osData.m_account_to, TEXT.os_osData.m_account_to_2),
+  subject: L(TEXT.ui["试试这个账户"].zh, TEXT.os_osData.m_account_subject),
+  date: L(TEXT.os_osData.m_account_date, TEXT.os_osData.m_account_date_2),
   body: L(
-    '我这边刚好有个闲置的居民账户，你拿去看看，应该能进高原的档案。\n\n账号：resident_0417\n通行码：0417\n\n别外传。',
-    'I happen to have a spare resident account. Try it—it should get you into the Plateau archive.\n\nUsername: resident_0417\nPasscode: 0417\n\nKeep it to yourself.',
+    TEXT.os_osData.m_account_body,
+    TEXT.os_osData.m_account_body_2,
   ),
-  link: { label: 'neo-od.wiki', href: '#/home' },
+  link: { label: TEXT.os_osData.m_account_link_label, href: '#/home' },
 }
 
 export const DEEP_MAIL: MailMessage = {
   id: 'm-deeper',
-  from: L('朋友', 'Friend'),
-  to: L('你', 'You'),
-  subject: L('更深的东西', 'Something Deeper'),
-  date: L('今天', 'Today'),
+  from: L(TEXT.ui["朋友"].zh, TEXT.os_osData.m_deeper_from),
+  to: L(TEXT.os_osData.m_deeper_to, TEXT.os_osData.m_deeper_to_2),
+  subject: L(TEXT.ui["更深的东西"].zh, TEXT.os_osData.m_deeper_subject),
+  date: L(TEXT.os_osData.m_deeper_date, TEXT.os_osData.m_deeper_date_2),
   body: L(
-    '你读完了那三篇吧。能看的应该都看完了。\n\n我想看看更深的东西——Gamma 级那些，可惜权限不够。\n\n你有没有办法？',
-    'You finished those three, didn’t you? That should be everything within reach.\n\nI want to see something deeper—the Gamma-level stuff—but my permissions are not enough.\n\nAny ideas?',
+    TEXT.os_osData.m_deeper_body,
+    TEXT.os_osData.m_deeper_body_2,
   ),
 }
 
 export const FRIEND_EPILOGUE_MAIL: MailMessage = {
   id: 'm-friend-after',
-  from: L('朋友', 'Friend'),
-  to: L('你', 'You'),
-  subject: L('那些信不是我写的', 'I didn’t write those messages'),
-  date: L('刚刚', 'Just now'),
+  from: L(TEXT.ui["朋友"].zh, TEXT.os_osData.m_friend_after_from),
+  to: L(TEXT.os_osData.m_friend_after_to, TEXT.os_osData.m_friend_after_to_2),
+  subject: L(TEXT.os_osData.m_friend_after_subject, TEXT.os_osData.m_friend_after_subject_2),
+  date: L(TEXT.os_osData.m_friend_after_date, TEXT.os_osData.m_friend_after_date_2),
   body: L(
-    '我邮箱前阵子一直登不上，刚才才找回来。\n\n发件箱里多了几封信，时间正好是你收到它们的那几分钟。\n\n那些不是我写的。\n\n如果你照着里面说的做了什么，先别慌。账号我已经改回来了。你那边没事吧？\n\n之前那个旧站确实是我发给你的。后面那些，不是。',
-    'My mailbox was locked out for a while. I only just got it back.\n\nThe sent folder had several messages in it, stamped at the exact minutes you received them.\n\nI did not write any of them.\n\nIf you did what they said, don’t panic. I have changed the password. Are you all right?\n\nThe old site really was from me. Everything after that was not.',
+    TEXT.os_osData.m_friend_after_body,
+    TEXT.os_osData.m_friend_after_body_2,
   ),
 }
 
 export const MAILS: MailMessage[] = [
   {
     id: 'm-friend',
-    from: L('朋友', 'Friend'),
-    to: L('你', 'You'),
-    subject: L('之前你问的那个站', 'That site you asked about'),
-    date: L('今天', 'Today'),
+    from: L(TEXT.ui["朋友"].zh, TEXT.os_osData.m_friend_from),
+    to: L(TEXT.os_osData.m_friend_to, TEXT.os_osData.m_friend_to_2),
+    subject: L(TEXT.os_osData.m_friend_subject, TEXT.os_osData.m_friend_subject_2),
+    date: L(TEXT.os_osData.m_friend_date, TEXT.os_osData.m_friend_date_2),
     body: L(
-      '翻旧收藏找到一个旧站：\n\n看起来很久没更新了，不确定还能不能打开。\n你做资料用的话可以看看，别到处转。',
-      "Found an old site while digging through my old bookmarks:\n\nLooks like it hasn't been updated in a long time. Not sure if it still opens.\nUseful for your research if you want to take a look — don't pass it around.",
+      TEXT.os_osData.m_friend_body,
+      TEXT.os_osData.m_friend_body_2,
     ),
-    link: { label: 'neo-od.wiki', href: '#/home' },
+    link: { label: TEXT.os_osData.m_friend_link_label, href: '#/home' },
   },
 ]
 
@@ -139,11 +140,11 @@ function blockText(block: Block): string {
     case 'quote':
       return block.cite ? `${block.text}\n—— ${block.cite}` : block.text
     case 'chat':
-      return `${block.speaker}: ${block.text}`
+      return formatGameText(TEXT.os_osData.blockText, [block.speaker, block.text])
     case 'choice':
       return block.options.map((option) => `- ${option}`).join('\n')
     case 'field':
-      return `${block.label}: ${block.text}`
+      return formatGameText(TEXT.os_osData.blockText, [block.label, block.text])
   }
 }
 
@@ -163,25 +164,25 @@ function buildDocumentNodes(entries: Entry[]): FsNode[] {
       name: L(fileName, fileName),
       kind: 'text',
       content: L(content, content),
-      meta: L('已读词条存档', 'Saved from a visited entry'),
+      meta: L(TEXT.os_osData.buildDocumentNodes_meta, TEXT.os_osData.buildDocumentNodes_meta_2),
     }
   })
 }
 
 const ENTRY_IMAGES: Record<string, { src: string; zh: string; en: string }[]> = {
   'e-dissociatives': [
-    { src: '/media/drugs/dxm-tablet.png', zh: '右美沙芬 片剂', en: 'Dextromethorphan Tablet' },
-    { src: '/media/drugs/dxm-syrup.png', zh: '右美沙芬 糖浆剂', en: 'Dextromethorphan Syrup' },
-    { src: '/media/drugs/amantadine-tablet.png', zh: '金刚烷胺 片剂', en: 'Amantadine Tablet' },
-    { src: '/media/drugs/amantadine-capsule.png', zh: '金刚烷胺 胶囊剂', en: 'Amantadine Capsule' },
+    { src: '/media/drugs/dxm-tablet.png', zh: TEXT.os_osData.ENTRY_IMAGES_e_dissociatives_zh, en: TEXT.os_osData.ENTRY_IMAGES_e_dissociatives_en },
+    { src: '/media/drugs/dxm-syrup.png', zh: TEXT.os_osData.ENTRY_IMAGES_e_dissociatives_zh_2, en: TEXT.os_osData.ENTRY_IMAGES_e_dissociatives_en_2 },
+    { src: '/media/drugs/amantadine-tablet.png', zh: TEXT.os_osData.ENTRY_IMAGES_e_dissociatives_zh_3, en: TEXT.os_osData.ENTRY_IMAGES_e_dissociatives_en_3 },
+    { src: '/media/drugs/amantadine-capsule.png', zh: TEXT.os_osData.ENTRY_IMAGES_e_dissociatives_zh_4, en: TEXT.os_osData.ENTRY_IMAGES_e_dissociatives_en_4 },
   ],
   'e-deliriants': [
-    { src: '/media/drugs/dimenhydrinate-tablet.png', zh: '茶苯海明 片剂', en: 'Dimenhydrinate Tablet' },
-    { src: '/media/drugs/dimenhydrinate-lozenge.png', zh: '茶苯海明 含片', en: 'Dimenhydrinate Lozenge' },
+    { src: '/media/drugs/dimenhydrinate-tablet.png', zh: TEXT.os_osData.ENTRY_IMAGES_e_deliriants_zh, en: TEXT.os_osData.ENTRY_IMAGES_e_deliriants_en },
+    { src: '/media/drugs/dimenhydrinate-lozenge.png', zh: TEXT.os_osData.ENTRY_IMAGES_e_deliriants_zh_2, en: TEXT.os_osData.ENTRY_IMAGES_e_deliriants_en_2 },
   ],
   'e-sedatives': [
-    { src: '/media/drugs/clonazepam-tablet.png', zh: '氯硝西泮 片剂', en: 'Clonazepam Tablet' },
-    { src: '/media/drugs/clonazepam-injection.png', zh: '氯硝西泮 注射液', en: 'Clonazepam Injection' },
+    { src: '/media/drugs/clonazepam-tablet.png', zh: TEXT.os_osData.ENTRY_IMAGES_e_sedatives_zh, en: TEXT.os_osData.ENTRY_IMAGES_e_sedatives_en },
+    { src: '/media/drugs/clonazepam-injection.png', zh: TEXT.os_osData.ENTRY_IMAGES_e_sedatives_zh_2, en: TEXT.os_osData.ENTRY_IMAGES_e_sedatives_en_2 },
   ],
 }
 
@@ -199,7 +200,7 @@ function buildImageNodes(entries: Entry[], locale: Locale): FsNode[] {
         kind: 'image',
         src: image.src,
         alt: L(alt, alt),
-        meta: L(`${entry.code} · ${entry.title}`, `${entry.code} · ${entry.title}`),
+        meta: L(formatGameText(TEXT.os_osData.buildImageNodes_meta, [entry.code, entry.title]), formatGameText(TEXT.os_osData.buildImageNodes_meta, [entry.code, entry.title])),
       })
     })
   })
@@ -220,35 +221,35 @@ export function getFsRoots(
   if (ideInstalled) {
     desktopChildren.push({
       id: 'fs-desktop-catalyst-lnk',
-      name: L('Catalyst.lnk', 'Catalyst.lnk'),
+      name: L(TEXT.os_osData.fs_desktop_catalyst_lnk_name, TEXT.os_osData.fs_desktop_catalyst_lnk_name),
       kind: 'shortcut',
       target: { type: 'app', appId: 'catalyst' },
       meta: L(
-        '快捷方式 · C:\\下载\\Catalyst\\Catalyst.exe',
-        'Shortcut · C:\\Downloads\\Catalyst\\Catalyst.exe',
+        TEXT.os_osData.fs_desktop_catalyst_lnk_meta,
+        TEXT.os_osData.fs_desktop_catalyst_lnk_meta_2,
       ),
-      content: L('打开 Catalyst IDE。', 'Open Catalyst IDE.'),
+      content: L(TEXT.os_osData.fs_desktop_catalyst_lnk_content, TEXT.os_osData.fs_desktop_catalyst_lnk_content_2),
     })
   }
 
   const catalystReadme = L(
     [
-      'Catalyst',
+      TEXT.os_osData.catalystReadme,
       '',
-      '来源：oldweb.soft/catalyst',
-      '状态：已安装',
+      TEXT.os_osData.catalystReadme_2,
+      TEXT.os_osData.catalystReadme_3,
       '',
-      '从旧网下载的后台工具。它可以连接站点后台，向权限表写入一条伽马级记录。',
-      '不要在来历不明的终端里运行你不认识的脚本。',
+      TEXT.os_osData.catalystReadme_4,
+      TEXT.os_osData.catalystReadme_5,
     ].join('\n'),
     [
-      'Catalyst',
+      TEXT.os_osData.catalystReadme,
       '',
-      'Source: oldweb.soft/catalyst',
-      'Status: installed',
+      TEXT.os_osData.catalystReadme_6,
+      TEXT.os_osData.catalystReadme_7,
       '',
-      'A backend tool downloaded from the old web. It can connect to the site backend and write a Gamma-level entry into the permissions table.',
-      'Do not run scripts you do not recognise in a terminal you do not trust.',
+      TEXT.os_osData.catalystReadme_8,
+      TEXT.os_osData.catalystReadme_9,
     ].join('\n'),
   )
 
@@ -256,26 +257,26 @@ export function getFsRoots(
     ? [
         {
           id: 'fs-downloads-catalyst',
-          name: L('Catalyst', 'Catalyst'),
+          name: L(TEXT.os_osData.fs_downloads_catalyst_name, TEXT.os_osData.fs_downloads_catalyst_name),
           kind: 'folder',
           children: [
             {
               id: 'fs-catalyst-exe',
-              name: L('Catalyst.exe', 'Catalyst.exe'),
+              name: L(TEXT.os_osData.fs_catalyst_exe_name, TEXT.os_osData.fs_catalyst_exe_name),
               kind: 'app',
               appId: 'catalyst',
-              meta: L('应用程序 · Catalyst IDE', 'Application · Catalyst IDE'),
+              meta: L(TEXT.os_osData.fs_catalyst_exe_meta, TEXT.os_osData.fs_catalyst_exe_meta_2),
               content: L(
-                'Catalyst IDE。从旧网下载的站点后台工具。',
-                'Catalyst IDE. A site-backend tool downloaded from the old web.',
+                TEXT.os_osData.fs_catalyst_exe_content,
+                TEXT.os_osData.fs_catalyst_exe_content_2,
               ),
             },
             {
               id: 'fs-catalyst-readme',
-              name: L('说明.txt', 'README.txt'),
+              name: L(TEXT.os_osData.fs_catalyst_readme_name, TEXT.os_osData.fs_catalyst_readme_name_2),
               kind: 'text',
               content: catalystReadme,
-              meta: L('文本文件', 'Text file'),
+              meta: L(TEXT.os_osData.fs_catalyst_readme_meta, TEXT.os_osData.fs_catalyst_readme_meta_2),
             },
           ],
         },
@@ -284,24 +285,24 @@ export function getFsRoots(
 
   const drive: FsNode = {
     id: 'fs-c',
-    name: L('本地磁盘 (C:)', 'Local Disk (C:)'),
+    name: L(TEXT.os_osData.fs_c_name, TEXT.os_osData.fs_c_name_2),
     kind: 'drive',
-    meta: L('本地计算机', 'Local computer'),
+    meta: L(TEXT.os_osData.fs_c_meta, TEXT.os_osData.fs_c_meta_2),
     children: [
       {
         id: 'fs-desktop',
-        name: L('桌面', 'Desktop'),
+        name: L(TEXT.ui["桌面"].zh, TEXT.os_osData.fs_desktop_name),
         kind: 'folder',
         children: desktopChildren,
       },
       {
         id: 'fs-documents',
-        name: L('文档', 'Documents'),
+        name: L(TEXT.os_osData.fs_documents_name, TEXT.os_osData.fs_documents_name_2),
         kind: 'folder',
         children: [
           {
             id: 'fs-docs-odw',
-            name: L('高原档案', 'Plateau Archive'),
+            name: L(TEXT.os_osData.fs_docs_odw_name, TEXT.os_osData.fs_docs_odw_name_2),
             kind: 'folder',
             children: buildDocumentNodes(entries),
           },
@@ -309,12 +310,12 @@ export function getFsRoots(
       },
       {
         id: 'fs-pictures',
-        name: L('图片', 'Pictures'),
+        name: L(TEXT.ui["图片"].zh, TEXT.os_osData.fs_pictures_name),
         kind: 'folder',
         children: [
           {
             id: 'fs-pics-odw',
-            name: L('高原档案', 'Plateau Archive'),
+            name: L(TEXT.os_osData.fs_pics_odw_name, TEXT.os_osData.fs_pics_odw_name_2),
             kind: 'folder',
             children: buildImageNodes(entries, locale),
           },
@@ -322,7 +323,7 @@ export function getFsRoots(
       },
       {
         id: 'fs-downloads',
-        name: L('下载', 'Downloads'),
+        name: L(TEXT.os_osData.fs_downloads_name, TEXT.os_osData.fs_downloads_name_2),
         kind: 'folder',
         children: downloadChildren,
       },

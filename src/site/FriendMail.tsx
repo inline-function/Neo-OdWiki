@@ -1,3 +1,4 @@
+import { TEXT } from '../texts/text'
 import { useEffect } from 'react'
 import {
   canAccess,
@@ -60,7 +61,7 @@ export function FriendMail({ onCloseSite }: { onCloseSite: () => void }) {
         <span className="mail-notify-tag">{t('新邮件')}</span>
         <span className="mail-notify-from">{t('朋友')}</span>
         <button type="button" className="mail-notify-close" onClick={dismiss} aria-label={t('关闭通知')}>
-          ×
+          {TEXT.FriendMail.FriendMail}
         </button>
       </div>
       <div className="mail-notify-subject">{t('试试这个账户')}</div>
